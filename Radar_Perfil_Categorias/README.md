@@ -26,7 +26,7 @@ Cuando comparas pocos elementos (de 2 a 8) en varias medidas que no comparten un
 
 ## Cómo está hecho
 
-Vega puro: `fold` pasa las cinco medidas a filas y `joinaggregate` escala cada eje entre 0 y la mejor categoría. Cada categoría es un grupo con su polígono (`line` cerrada), la media en gris discontinuo y su punto lleno donde es la mejor. La etiqueta de cada eje lleva el valor ya formateado por Power BI. Los paneles se reparten en 2 columnas hasta 4 categorías. El visual del paquete filtra el año 2024; la vista previa muestra ese año de Contoso Retail.
+Vega puro: `fold` pasa las cinco medidas a filas y `joinaggregate` escala cada eje entre 0 y la mejor categoría. Cada categoría es un grupo con su polígono (`line` cerrada), la media en gris discontinuo y su punto lleno donde es la mejor. La etiqueta de cada eje lleva el valor ya formateado por Power BI. Los paneles se reparten en 2 columnas hasta 4 categorías. Un clic en un vértice filtra el informe por esa categoría y atenúa las demás (Ctrl o Mayús suma). El visual del paquete filtra el año 2024; la vista previa muestra ese año de Contoso Retail.
 
 ## Los datos del ejemplo
 
