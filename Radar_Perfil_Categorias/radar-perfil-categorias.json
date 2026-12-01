@@ -11,9 +11,10 @@
     "interactivity": {
       "tooltip": true,
       "contextMenu": true,
-      "selection": false,
+      "selection": true,
       "highlight": false,
-      "dataPointLimit": 50
+      "dataPointLimit": 50,
+      "selectionMode": "advanced"
     },
     "information": {
       "uuid": "ded0d7d2-5bc5-454c-b2d3-498eb7ee495e",
@@ -92,62 +93,77 @@
         "__3__",
         "__4__",
         "__5__"
-      ]
+      ],
+      "description": "The measures that form the radar axes, in drawing order (list -> array)."
     },
     {
-      "name": "footerH",
+      "name": "LAYOUT_FooterHeight",
+      "description": "Height of the bottom row with the reading note, in px.",
       "value": 18
     },
     {
-      "name": "titleH",
+      "name": "LAYOUT_TitleHeight",
+      "description": "Height of each panel title (category and its strengths), in px.",
       "value": 40
     },
     {
-      "name": "nCats",
+      "name": "DATA_CategoryCount",
+      "description": "Number of categories: one radar panel each.",
       "update": "data('catCount').length ? max(1, data('catCount')[0].n) : 1"
     },
     {
-      "name": "gridCols",
-      "update": "nCats <= 2 ? nCats : (nCats <= 4 ? 2 : (nCats <= 6 ? 3 : 4))"
+      "name": "LAYOUT_GridColumns",
+      "description": "Columns of the panel grid for the category count: 2 up to 4 categories, 3 up to 6, then 4.",
+      "update": "DATA_CategoryCount <= 2 ? DATA_CategoryCount : (DATA_CategoryCount <= 4 ? 2 : (DATA_CategoryCount <= 6 ? 3 : 4))"
     },
     {
-      "name": "gridR",
-      "update": "min(width / gridCols - 230, (height - footerH) / ceil(nCats / gridCols) - titleH - 84) / 2"
+      "name": "LAYOUT_GridRadius",
+      "description": "Radius a radar would get in the panel grid; under 60 px the visual overlays every category in one radar.",
+      "update": "min(width / LAYOUT_GridColumns - 230, (height - LAYOUT_FooterHeight) / ceil(DATA_CategoryCount / LAYOUT_GridColumns) - LAYOUT_TitleHeight - 84) / 2"
     },
     {
-      "name": "overlay",
-      "update": "gridR < 60"
+      "name": "LAYOUT_Overlay",
+      "description": "True when the panels would be too small: every category is drawn in one radar with a legend.",
+      "update": "LAYOUT_GridRadius < 60"
     },
     {
-      "name": "cols",
-      "update": "overlay ? 1 : gridCols"
+      "name": "LAYOUT_Columns",
+      "description": "Columns actually used: 1 in overlay mode, else the grid columns.",
+      "update": "LAYOUT_Overlay ? 1 : LAYOUT_GridColumns"
     },
     {
-      "name": "rows",
-      "update": "overlay ? 1 : ceil(nCats / cols)"
+      "name": "LAYOUT_Rows",
+      "description": "Rows actually used by the panels.",
+      "update": "LAYOUT_Overlay ? 1 : ceil(DATA_CategoryCount / LAYOUT_Columns)"
     },
     {
-      "name": "cellW",
-      "update": "width / cols"
+      "name": "LAYOUT_CellWidth",
+      "description": "Width of one panel.",
+      "update": "width / LAYOUT_Columns"
     },
     {
-      "name": "cellH",
-      "update": "(height - footerH) / rows"
+      "name": "LAYOUT_CellHeight",
+      "description": "Height of one panel.",
+      "update": "(height - LAYOUT_FooterHeight) / LAYOUT_Rows"
     },
     {
-      "name": "legendH",
-      "update": "overlay && width < 560 ? nCats * 20 + 10 : 0"
+      "name": "LAYOUT_LegendHeight",
+      "description": "Height of the category legend in overlay mode on a narrow visual; 0 otherwise.",
+      "update": "LAYOUT_Overlay && width < 560 ? DATA_CategoryCount * 20 + 10 : 0"
     },
     {
-      "name": "radius",
-      "update": "overlay ? max(20, min(width / 2 - 85, (height - footerH - legendH - 76) / 2)) : max(20, gridR)"
+      "name": "LAYOUT_Radius",
+      "description": "Radius of each radar, in px.",
+      "update": "LAYOUT_Overlay ? max(20, min(width / 2 - 85, (height - LAYOUT_FooterHeight - LAYOUT_LegendHeight - 76) / 2)) : max(20, LAYOUT_GridRadius)"
     },
     {
-      "name": "nMetrics",
+      "name": "DATA_MetricCount",
+      "description": "Number of axes: the length of UI_Metrics.",
       "update": "length(UI_Metrics)"
     },
     {
-      "name": "hoverMetric",
+      "name": "STATE_HoverMetric",
+      "description": "Axis under the pointer: its vertices grow and its label goes bold in every panel.",
       "value": null,
       "on": [
         {
@@ -159,11 +175,51 @@
           "update": "null"
         }
       ]
+    },
+    {
+      "name": "STATE_AnySelected",
+      "description": "True when a click selected a category (Deneb __selected__): the other panels fade.",
+      "update": "length(data('selectedRows')) > 0"
+    },
+    {
+      "name": "STATE_CrossFilter",
+      "description": "Click on a vertex filters the report by that category (Ctrl or Shift adds); a click elsewhere clears it.",
+      "value": [],
+      "on": [
+        {
+          "events": {
+            "source": "scope",
+            "type": "mouseup",
+            "markname": "vertex"
+          },
+          "update": "pbiCrossFilterApply(event, \"datum['__0__'] == '\" + datum.Category + \"'\", {limit: 50, multiSelect: ['ctrl', 'shift']})"
+        },
+        {
+          "events": {
+            "source": "view",
+            "type": "mouseup",
+            "filter": [
+              "!event.item || event.item.mark.name != 'vertex'"
+            ]
+          },
+          "update": "pbiCrossFilterClear()"
+        }
+      ]
     }
   ],
   "data": [
     {
       "name": "dataset"
+    },
+    {
+      "name": "selectedRows",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.__selected__ === 'on'"
+        }
+      ]
     },
     {
       "name": "catCount",
@@ -274,7 +330,7 @@
         {
           "type": "formula",
           "as": "angle",
-          "expr": "2 * PI * datum.idx / nMetrics - PI / 2"
+          "expr": "2 * PI * datum.idx / DATA_MetricCount - PI / 2"
         },
         {
           "type": "collect",
@@ -373,22 +429,22 @@
         {
           "type": "formula",
           "as": "ex",
-          "expr": "cos(datum.angle) * radius"
+          "expr": "cos(datum.angle) * LAYOUT_Radius"
         },
         {
           "type": "formula",
           "as": "ey",
-          "expr": "sin(datum.angle) * radius"
+          "expr": "sin(datum.angle) * LAYOUT_Radius"
         },
         {
           "type": "formula",
           "as": "lx",
-          "expr": "cos(datum.angle) * (radius + 12)"
+          "expr": "cos(datum.angle) * (LAYOUT_Radius + 12)"
         },
         {
           "type": "formula",
           "as": "ly",
-          "expr": "sin(datum.angle) * (radius + 12)"
+          "expr": "sin(datum.angle) * (LAYOUT_Radius + 12)"
         },
         {
           "type": "formula",
@@ -443,35 +499,44 @@
       "encode": {
         "update": {
           "x": {
-            "signal": "overlay ? 0 : ((datum.pos - 1) % cols) * cellW"
+            "signal": "LAYOUT_Overlay ? 0 : ((datum.pos - 1) % LAYOUT_Columns) * LAYOUT_CellWidth"
           },
           "y": {
-            "signal": "overlay ? 0 : floor((datum.pos - 1) / cols) * cellH"
+            "signal": "LAYOUT_Overlay ? 0 : floor((datum.pos - 1) / LAYOUT_Columns) * LAYOUT_CellHeight"
           },
           "width": {
-            "signal": "cellW"
+            "signal": "LAYOUT_CellWidth"
           },
           "height": {
-            "signal": "cellH"
+            "signal": "LAYOUT_CellHeight"
           }
         }
       },
       "signals": [
         {
-          "name": "cx",
-          "update": "cellW / 2"
+          "name": "LAYOUT_CenterX",
+          "description": "Horizontal centre of the radar inside its panel.",
+          "update": "LAYOUT_CellWidth / 2"
         },
         {
-          "name": "cy",
-          "update": "overlay ? legendH + (cellH - legendH) / 2 + 8 : titleH + 40 + (cellH - titleH - 66) / 2"
+          "name": "LAYOUT_CenterY",
+          "description": "Vertical centre of the radar inside its panel, below the panel title.",
+          "update": "LAYOUT_Overlay ? LAYOUT_LegendHeight + (LAYOUT_CellHeight - LAYOUT_LegendHeight) / 2 + 8 : LAYOUT_TitleHeight + 40 + (LAYOUT_CellHeight - LAYOUT_TitleHeight - 66) / 2"
         },
         {
-          "name": "first",
+          "name": "INTERNAL_IsFirstPanel",
+          "description": "True for the first panel: in overlay mode only it draws the grid, the mean and the axis names.",
           "update": "parent.pos === 1"
         },
         {
-          "name": "cat",
+          "name": "DATA_PanelCategory",
+          "description": "Category drawn by this panel.",
           "update": "parent.Category"
+        },
+        {
+          "name": "STATE_PanelDimmed",
+          "description": "True when another category is selected: this panel fades.",
+          "update": "STATE_AnySelected && parent.__selected__ !== 'on'"
         }
       ],
       "data": [
@@ -481,7 +546,7 @@
           "transform": [
             {
               "type": "filter",
-              "expr": "datum.Category === cat"
+              "expr": "datum.Category === DATA_PanelCategory"
             }
           ]
         }
@@ -493,7 +558,7 @@
           "encode": {
             "update": {
               "x": {
-                "signal": "cx"
+                "signal": "LAYOUT_CenterX"
               },
               "y": {
                 "value": 16
@@ -502,10 +567,10 @@
                 "value": "center"
               },
               "text": {
-                "signal": "overlay ? '' : parent.Category"
+                "signal": "LAYOUT_Overlay ? '' : parent.Category"
               },
               "limit": {
-                "signal": "cellW - 16"
+                "signal": "LAYOUT_CellWidth - 16"
               },
               "fontSize": {
                 "value": 13
@@ -525,7 +590,7 @@
           "encode": {
             "update": {
               "x": {
-                "signal": "cx"
+                "signal": "LAYOUT_CenterX"
               },
               "y": {
                 "value": 32
@@ -534,10 +599,10 @@
                 "value": "center"
               },
               "text": {
-                "signal": "overlay ? '' : (parent.best ? 'La mejor en: ' + parent.best : 'No es la mejor en ningún eje')"
+                "signal": "LAYOUT_Overlay ? '' : (parent.best ? 'La mejor en: ' + parent.best : 'No es la mejor en ningún eje')"
               },
               "limit": {
-                "signal": "cellW - 16"
+                "signal": "LAYOUT_CellWidth - 16"
               },
               "fontSize": {
                 "value": 10.5
@@ -553,10 +618,10 @@
           "encode": {
             "update": {
               "x": {
-                "signal": "cx"
+                "signal": "LAYOUT_CenterX"
               },
               "y": {
-                "signal": "cy"
+                "signal": "LAYOUT_CenterY"
               }
             }
           },
@@ -582,7 +647,7 @@
                     "value": "#d5d9de"
                   },
                   "strokeOpacity": {
-                    "signal": "!overlay || first ? 1 : 0"
+                    "signal": "!LAYOUT_Overlay || INTERNAL_IsFirstPanel ? 1 : 0"
                   },
                   "strokeWidth": {
                     "value": 0.8
@@ -611,7 +676,7 @@
                     "value": "#d5d9de"
                   },
                   "strokeOpacity": {
-                    "signal": "!overlay || first ? 1 : 0"
+                    "signal": "!LAYOUT_Overlay || INTERNAL_IsFirstPanel ? 1 : 0"
                   },
                   "strokeWidth": {
                     "value": 0.8
@@ -640,7 +705,7 @@
                     "value": "#d5d9de"
                   },
                   "strokeOpacity": {
-                    "signal": "!overlay || first ? 1 : 0"
+                    "signal": "!LAYOUT_Overlay || INTERNAL_IsFirstPanel ? 1 : 0"
                   },
                   "strokeWidth": {
                     "value": 0.8
@@ -669,7 +734,7 @@
                     "value": "#d5d9de"
                   },
                   "strokeOpacity": {
-                    "signal": "!overlay || first ? 1 : 0"
+                    "signal": "!LAYOUT_Overlay || INTERNAL_IsFirstPanel ? 1 : 0"
                   },
                   "strokeWidth": {
                     "value": 1.2
@@ -701,7 +766,7 @@
                     "value": "#d5d9de"
                   },
                   "strokeOpacity": {
-                    "signal": "!overlay || first ? 1 : 0"
+                    "signal": "!LAYOUT_Overlay || INTERNAL_IsFirstPanel ? 1 : 0"
                   },
                   "strokeWidth": {
                     "value": 0.8
@@ -718,10 +783,10 @@
               "encode": {
                 "update": {
                   "x": {
-                    "signal": "cos(datum.angle) * datum.rMean * radius"
+                    "signal": "cos(datum.angle) * datum.rMean * LAYOUT_Radius"
                   },
                   "y": {
-                    "signal": "sin(datum.angle) * datum.rMean * radius"
+                    "signal": "sin(datum.angle) * datum.rMean * LAYOUT_Radius"
                   },
                   "interpolate": {
                     "value": "linear-closed"
@@ -730,7 +795,7 @@
                     "value": "#7b8590"
                   },
                   "strokeOpacity": {
-                    "signal": "!overlay || first ? 1 : 0"
+                    "signal": "!LAYOUT_Overlay || INTERNAL_IsFirstPanel ? 1 : 0"
                   },
                   "strokeWidth": {
                     "value": 1.2
@@ -754,25 +819,28 @@
               "encode": {
                 "update": {
                   "x": {
-                    "signal": "cos(datum.angle) * datum.r * radius"
+                    "signal": "cos(datum.angle) * datum.r * LAYOUT_Radius"
                   },
                   "y": {
-                    "signal": "sin(datum.angle) * datum.r * radius"
+                    "signal": "sin(datum.angle) * datum.r * LAYOUT_Radius"
                   },
                   "interpolate": {
                     "value": "linear-closed"
                   },
                   "fill": {
-                    "signal": "scale('color', cat)"
+                    "signal": "scale('color', DATA_PanelCategory)"
                   },
                   "fillOpacity": {
-                    "signal": "overlay ? 0.1 : 0.22"
+                    "signal": "STATE_PanelDimmed ? 0.04 : (LAYOUT_Overlay ? 0.1 : 0.22)"
                   },
                   "stroke": {
-                    "signal": "scale('color', cat)"
+                    "signal": "scale('color', DATA_PanelCategory)"
                   },
                   "strokeWidth": {
                     "value": 2
+                  },
+                  "strokeOpacity": {
+                    "signal": "STATE_PanelDimmed ? 0.25 : 1"
                   }
                 }
               }
@@ -786,19 +854,19 @@
               "encode": {
                 "update": {
                   "x": {
-                    "signal": "cos(datum.angle) * datum.r * radius"
+                    "signal": "cos(datum.angle) * datum.r * LAYOUT_Radius"
                   },
                   "y": {
-                    "signal": "sin(datum.angle) * datum.r * radius"
+                    "signal": "sin(datum.angle) * datum.r * LAYOUT_Radius"
                   },
                   "size": {
-                    "signal": "hoverMetric === datum.metric ? 110 : (datum.best ? 60 : 34)"
+                    "signal": "STATE_HoverMetric === datum.metric ? 110 : (datum.best ? 60 : 34)"
                   },
                   "fill": {
-                    "signal": "datum.best ? scale('color', cat) : '#ffffff'"
+                    "signal": "datum.best ? scale('color', DATA_PanelCategory) : '#ffffff'"
                   },
                   "stroke": {
-                    "signal": "scale('color', cat)"
+                    "signal": "scale('color', DATA_PanelCategory)"
                   },
                   "strokeWidth": {
                     "value": 1.6
@@ -807,7 +875,10 @@
                     "value": "pointer"
                   },
                   "tooltip": {
-                    "signal": "{'title': datum.Category + ' · ' + datum.metric, 'Valor': datum.label, 'Frente a la mejor': format(datum.vMax ? datum.v / datum.vMax : 0, '.0%'), 'Media de las categorías': datum.isPct ? format(datum.vMean, '.1%') : pbiFormatAutoUnit(datum.vMean, '#,0.0')}"
+                    "signal": "{'title': datum.Category + ' · ' + datum.metric, 'Valor': datum.label, 'Frente a la mejor': format(datum.vMax ? datum.v / datum.vMax : 0, '.0%'), 'Brecha con la media (pp / %)': datum.isPct ? format((datum.v - datum.vMean) * 100, '+.1f') + ' pp' : (datum.vMean ? format(datum.v / datum.vMean - 1, '+.0%') : '—')}"
+                  },
+                  "opacity": {
+                    "signal": "STATE_PanelDimmed ? 0.3 : 1"
                   }
                 }
               }
@@ -821,10 +892,10 @@
               "encode": {
                 "update": {
                   "x": {
-                    "signal": "cos(datum.angle) * (radius + 10)"
+                    "signal": "cos(datum.angle) * (LAYOUT_Radius + 10)"
                   },
                   "y": {
-                    "signal": "sin(datum.angle) * (radius + 10) + (sin(datum.angle) < -0.5 ? (overlay ? -18 : -30) : (sin(datum.angle) > 0.5 ? 2 : -6))"
+                    "signal": "sin(datum.angle) * (LAYOUT_Radius + 10) + (sin(datum.angle) < -0.5 ? (LAYOUT_Overlay ? -18 : -30) : (sin(datum.angle) > 0.5 ? 2 : -6))"
                   },
                   "align": {
                     "signal": "abs(cos(datum.angle)) < 0.2 ? 'center' : (cos(datum.angle) > 0 ? 'left' : 'right')"
@@ -833,7 +904,7 @@
                     "value": "top"
                   },
                   "text": {
-                    "signal": "overlay ? (first ? datum.metric : '') : [datum.metric, datum.label]"
+                    "signal": "LAYOUT_Overlay ? (INTERNAL_IsFirstPanel ? datum.metric : '') : [datum.metric, datum.label]"
                   },
                   "lineHeight": {
                     "value": 13
@@ -845,10 +916,10 @@
                     "value": 10.5
                   },
                   "fontWeight": {
-                    "signal": "hoverMetric === datum.metric ? 700 : 400"
+                    "signal": "STATE_HoverMetric === datum.metric ? 700 : 400"
                   },
                   "fill": {
-                    "signal": "hoverMetric === datum.metric ? '#1f2933' : '#5b6672'"
+                    "signal": "STATE_HoverMetric === datum.metric ? '#1f2933' : '#5b6672'"
                   }
                 }
               }
@@ -882,7 +953,7 @@
             "field": "Category"
           },
           "opacity": {
-            "signal": "overlay ? 1 : 0"
+            "signal": "LAYOUT_Overlay ? 1 : 0"
           }
         }
       }
@@ -905,7 +976,7 @@
             "value": "middle"
           },
           "text": {
-            "signal": "overlay ? datum.Category : ''"
+            "signal": "LAYOUT_Overlay ? datum.Category : ''"
           },
           "limit": {
             "value": 170
