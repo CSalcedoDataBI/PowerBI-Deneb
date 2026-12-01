@@ -7,7 +7,7 @@ pregunta es **cuándo** y no **cuánto**.
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/calendar-heatmap>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/calendar-heatmap.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Lo que tiene de particular
 

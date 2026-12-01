@@ -5,7 +5,7 @@
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/radar-perfil-categorias>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/radar-perfil-categorias.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Cuándo usarlo
 

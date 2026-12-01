@@ -12,8 +12,23 @@
 
 <p align="center"><a href="Multiples_Tarjetas/"><img src="Multiples_Tarjetas/Files/Explorador_de_KPIs_por_Categoria.gif" width="100%" alt="Múltiples tarjetas: explorador de KPIs por categoría"></a></p>
 
+## 🎞️ En movimiento
+
+Los visuales más llamativos, tal como responden al pasar el cursor o hacer clic. Haz clic en uno para abrir su ficha en csalcedodatabi.com, con el spec listo para copiar.
+
+<table>
+<tr><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/treemap-ventas-subcategoria/"><img src="Treemap_Ventas_Subcategoria/demo.gif" width="100%" alt="Treemap de ventas por subcategoría en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/treemap-ventas-subcategoria/">Treemap de ventas por subcategoría</a></b></td><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/sankey-canal-segmento-categoria/"><img src="Sankey_Canal_Segmento_Categoria/demo.gif" width="100%" alt="Sankey canal → segmento → categoría en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/sankey-canal-segmento-categoria/">Sankey canal → segmento → categoría</a></b></td></tr>
+<tr><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/radar-perfil-categorias/"><img src="Radar_Perfil_Categorias/demo.gif" width="100%" alt="Radar del perfil de categorías en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/radar-perfil-categorias/">Radar del perfil de categorías</a></b></td><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/calendar-heatmap/"><img src="Calendar_Heatmap/demo.gif" width="100%" alt="Mapa de calor de calendario en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/calendar-heatmap/">Mapa de calor de calendario</a></b></td></tr>
+<tr><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/ranking-bump-chart/"><img src="Ranking_Bump_Chart/demo.gif" width="100%" alt="Ranking bump chart en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/ranking-bump-chart/">Ranking bump chart</a></b></td><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/mapa-mundial-ventas-pais/"><img src="Mapa_Mundial_Ventas_Pais/demo.gif" width="100%" alt="Mapa mundial de ventas por país en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/mapa-mundial-ventas-pais/">Mapa mundial de ventas por país</a></b></td></tr>
+<tr><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/tarjetas-bullet-ibcs/"><img src="Tarjetas_Bullet_IBCS/demo.gif" width="100%" alt="Tarjetas bullet IBCS en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/tarjetas-bullet-ibcs/">Tarjetas bullet IBCS</a></b></td><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/grilla-termometros-ibcs/"><img src="Grilla_Termometros_IBCS/demo.gif" width="100%" alt="Grilla de termómetros IBCS en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/grilla-termometros-ibcs/">Grilla de termómetros IBCS</a></b></td></tr>
+<tr><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/linea-elegante-interanual/"><img src="Linea_Elegante_Interanual/demo.gif" width="100%" alt="Línea elegante interanual en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/linea-elegante-interanual/">Línea elegante interanual</a></b></td><td align="center" width="50%"><a href="https://csalcedodatabi.com/deneb/combo-barras-linea/"><img src="Combo_Barras_Linea/demo.gif" width="100%" alt="Combo barras y línea en movimiento"></a><br><b><a href="https://csalcedodatabi.com/deneb/combo-barras-linea/">Combo barras y línea</a></b></td></tr>
+</table>
+
+---
+
 ## 📖 Table of Contents
 
+- [🎞️ En movimiento](#️-en-movimiento)
 - [🖼️ Galería](#️-galería)
 - [✨ What's Inside](#-whats-inside)
 - [🚀 Quick Start](#-quick-start)

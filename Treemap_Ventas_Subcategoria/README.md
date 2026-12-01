@@ -5,7 +5,7 @@
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/treemap-ventas-subcategoria>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/treemap-ventas-subcategoria.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Cuándo usarlo
 

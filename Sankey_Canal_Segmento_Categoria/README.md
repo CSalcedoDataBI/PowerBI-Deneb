@@ -5,7 +5,7 @@
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/sankey-canal-segmento-categoria>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/sankey-canal-segmento-categoria.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Cuándo usarlo
 
