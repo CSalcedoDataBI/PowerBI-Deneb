@@ -7,7 +7,7 @@ magnitud.
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/ranking-bump-chart>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/ranking-bump-chart.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Lo que tiene de particular
 

@@ -7,7 +7,7 @@ quedar; esta es la versión limpia.
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/combo-barras-linea>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/combo-barras-linea.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Lo que tiene de particular
 

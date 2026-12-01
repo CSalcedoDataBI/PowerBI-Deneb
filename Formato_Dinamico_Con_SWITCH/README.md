@@ -7,6 +7,10 @@ repetir esa lógica dentro del gráfico.
 Acompaña al artículo [Formato dinámico con SWITCH en Power BI y
 Deneb](https://csalcedodatabi.com/blog/formato-dinamico-switch-deneb/).
 
+Ficha y vista previa en vivo: <https://csalcedodatabi.com/deneb/formato-dinamico-switch>
+
+![Vista previa en movimiento](demo.gif)
+
 ## Qué hay aquí
 
 | Archivo | Qué es |
