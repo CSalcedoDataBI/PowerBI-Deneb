@@ -5,7 +5,7 @@
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/mapa-mundial-ventas-pais>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/mapa-mundial-ventas-pais.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Cuándo usarlo
 

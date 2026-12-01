@@ -7,7 +7,7 @@ lleva su valor y la variación interanual escritos junto a la línea.
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/linea-elegante-interanual>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/linea-elegante-interanual.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Lo que tiene de particular
 

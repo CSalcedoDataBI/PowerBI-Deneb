@@ -5,7 +5,7 @@
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/ibcs-tendencia-ano-anterior>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/ibcs-tendencia-ano-anterior.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Cuándo usarlo
 

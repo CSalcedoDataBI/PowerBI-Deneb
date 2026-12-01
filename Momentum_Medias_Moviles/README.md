@@ -5,7 +5,7 @@
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/momentum-medias-moviles>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/momentum-medias-moviles.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Cuándo usarlo
 
