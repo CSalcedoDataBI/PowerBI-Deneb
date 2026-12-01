@@ -1,0 +1,953 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Radar en paneles: un perfil por categoría sobre cinco indicadores, cada eje escalado al mejor de todas, con la media en gris discontinuo detrás. Responde en qué destaca cada categoría y dónde se queda por debajo de las demás. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/radar-perfil-categorias",
+  "usermeta": {
+    "deneb": {
+      "build": "1.9.0",
+      "metaVersion": 1,
+      "provider": "vega",
+      "providerVersion": "5.30.0"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": false,
+      "highlight": false,
+      "dataPointLimit": 50
+    },
+    "information": {
+      "uuid": "ded0d7d2-5bc5-454c-b2d3-498eb7ee495e",
+      "generated": "2026-12-01T06:47:06.958Z",
+      "name": "Radar de perfil por categoría",
+      "description": "Category Profile Radar. Pure Vega, no custom DAX. Ficha y vista previa en vivo: https://csalcedodatabi.com/deneb/radar-perfil-categorias. Autor: Cristobal Salcedo Beltrán.",
+      "author": "Cristobal Salcedo Beltrán"
+    },
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "CategoryName",
+        "description": "Un panel por valor (categoría, tienda, vendedor…). Lo ideal: de 2 a 8.",
+        "type": "text",
+        "kind": "column"
+      },
+      {
+        "key": "__1__",
+        "name": "Total Sales",
+        "description": "Primer eje (arriba).",
+        "type": "numeric",
+        "kind": "measure"
+      },
+      {
+        "key": "__2__",
+        "name": "Margin %",
+        "description": "Segundo eje.",
+        "type": "numeric",
+        "kind": "measure"
+      },
+      {
+        "key": "__3__",
+        "name": "Average Order Value",
+        "description": "Tercer eje.",
+        "type": "numeric",
+        "kind": "measure"
+      },
+      {
+        "key": "__4__",
+        "name": "Distinct Customers",
+        "description": "Cuarto eje.",
+        "type": "numeric",
+        "kind": "measure"
+      },
+      {
+        "key": "__5__",
+        "name": "Sales YoY %",
+        "description": "Quinto eje. Para cambiar los ejes, cambia las medidas y la lista `UI_Metrics`.",
+        "type": "numeric",
+        "kind": "measure"
+      }
+    ]
+  },
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "padding": 0,
+  "autosize": {
+    "type": "none",
+    "contains": "padding"
+  },
+  "config": {
+    "text": {
+      "font": "Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif"
+    }
+  },
+  "signals": [
+    {
+      "name": "UI_Metrics",
+      "value": [
+        "__1__",
+        "__2__",
+        "__3__",
+        "__4__",
+        "__5__"
+      ]
+    },
+    {
+      "name": "footerH",
+      "value": 18
+    },
+    {
+      "name": "titleH",
+      "value": 40
+    },
+    {
+      "name": "nCats",
+      "update": "data('catCount').length ? max(1, data('catCount')[0].n) : 1"
+    },
+    {
+      "name": "gridCols",
+      "update": "nCats <= 2 ? nCats : (nCats <= 4 ? 2 : (nCats <= 6 ? 3 : 4))"
+    },
+    {
+      "name": "gridR",
+      "update": "min(width / gridCols - 230, (height - footerH) / ceil(nCats / gridCols) - titleH - 84) / 2"
+    },
+    {
+      "name": "overlay",
+      "update": "gridR < 60"
+    },
+    {
+      "name": "cols",
+      "update": "overlay ? 1 : gridCols"
+    },
+    {
+      "name": "rows",
+      "update": "overlay ? 1 : ceil(nCats / cols)"
+    },
+    {
+      "name": "cellW",
+      "update": "width / cols"
+    },
+    {
+      "name": "cellH",
+      "update": "(height - footerH) / rows"
+    },
+    {
+      "name": "legendH",
+      "update": "overlay && width < 560 ? nCats * 20 + 10 : 0"
+    },
+    {
+      "name": "radius",
+      "update": "overlay ? max(20, min(width / 2 - 85, (height - footerH - legendH - 76) / 2)) : max(20, gridR)"
+    },
+    {
+      "name": "nMetrics",
+      "update": "length(UI_Metrics)"
+    },
+    {
+      "name": "hoverMetric",
+      "value": null,
+      "on": [
+        {
+          "events": "@vertex:pointerover, @axisLabel:pointerover",
+          "update": "datum.metric"
+        },
+        {
+          "events": "@vertex:pointerout, @axisLabel:pointerout",
+          "update": "null"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "catCount",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "distinct"
+          ],
+          "fields": [
+            "__0__"
+          ],
+          "as": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "Category",
+          "expr": "'' + datum['__0__']"
+        },
+        {
+          "type": "fold",
+          "fields": [
+            "__1__",
+            "__2__",
+            "__3__",
+            "__4__",
+            "__5__"
+          ],
+          "as": [
+            "metric",
+            "raw"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "v",
+          "expr": "toNumber(datum.raw)"
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.v) && isFinite(datum.v)"
+        },
+        {
+          "type": "formula",
+          "as": "idx",
+          "expr": "indexof(UI_Metrics, datum.metric)"
+        },
+        {
+          "type": "formula",
+          "as": "isPct",
+          "expr": "indexof(datum.metric, '%') >= 0"
+        },
+        {
+          "type": "formula",
+          "as": "label",
+          "expr": "isValid(datum[datum.metric + '__formatted']) ? datum[datum.metric + '__formatted'] : (datum.isPct ? format(datum.v, '.1%') : pbiFormatAutoUnit(datum.v, '#,0.0'))"
+        },
+        {
+          "type": "joinaggregate",
+          "groupby": [
+            "metric"
+          ],
+          "ops": [
+            "max",
+            "min",
+            "mean"
+          ],
+          "fields": [
+            "v",
+            "v",
+            "v"
+          ],
+          "as": [
+            "vMax",
+            "vMin",
+            "vMean"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "lo",
+          "expr": "min(0, datum.vMin)"
+        },
+        {
+          "type": "formula",
+          "as": "r",
+          "expr": "datum.vMax > datum.lo ? (datum.v - datum.lo) / (datum.vMax - datum.lo) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "rMean",
+          "expr": "datum.vMax > datum.lo ? (datum.vMean - datum.lo) / (datum.vMax - datum.lo) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "best",
+          "expr": "datum.v === datum.vMax"
+        },
+        {
+          "type": "formula",
+          "as": "angle",
+          "expr": "2 * PI * datum.idx / nMetrics - PI / 2"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "idx"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cats",
+      "source": "long",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.idx === 0"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "v",
+            "order": "descending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "pos"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "strengths",
+      "source": "long",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.best"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "Category"
+          ],
+          "ops": [
+            "values"
+          ],
+          "fields": [
+            "metric"
+          ],
+          "as": [
+            "items"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "text",
+          "expr": "join(pluck(datum.items, 'metric'), ' · ')"
+        }
+      ]
+    },
+    {
+      "name": "panels",
+      "source": "cats",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "strengths",
+          "key": "Category",
+          "fields": [
+            "Category"
+          ],
+          "values": [
+            "text"
+          ],
+          "as": [
+            "best"
+          ],
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "spokes",
+      "source": "long",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "metric",
+            "idx",
+            "angle"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "ex",
+          "expr": "cos(datum.angle) * radius"
+        },
+        {
+          "type": "formula",
+          "as": "ey",
+          "expr": "sin(datum.angle) * radius"
+        },
+        {
+          "type": "formula",
+          "as": "lx",
+          "expr": "cos(datum.angle) * (radius + 12)"
+        },
+        {
+          "type": "formula",
+          "as": "ly",
+          "expr": "sin(datum.angle) * (radius + 12)"
+        },
+        {
+          "type": "formula",
+          "as": "align",
+          "expr": "abs(cos(datum.angle)) < 0.2 ? 'center' : (cos(datum.angle) > 0 ? 'left' : 'right')"
+        },
+        {
+          "type": "formula",
+          "as": "baseline",
+          "expr": "sin(datum.angle) < -0.5 ? 'bottom' : (sin(datum.angle) > 0.5 ? 'top' : 'middle')"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "idx"
+          }
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "color",
+      "type": "ordinal",
+      "domain": {
+        "data": "cats",
+        "field": "Category",
+        "sort": {
+          "field": "pos",
+          "op": "min"
+        }
+      },
+      "range": [
+        "#0f6b5c",
+        "#c2410c",
+        "#2563a8",
+        "#7c3aed",
+        "#b7791f",
+        "#0e7490",
+        "#be185d",
+        "#4d7c0f"
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "panel",
+      "from": {
+        "data": "panels"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "overlay ? 0 : ((datum.pos - 1) % cols) * cellW"
+          },
+          "y": {
+            "signal": "overlay ? 0 : floor((datum.pos - 1) / cols) * cellH"
+          },
+          "width": {
+            "signal": "cellW"
+          },
+          "height": {
+            "signal": "cellH"
+          }
+        }
+      },
+      "signals": [
+        {
+          "name": "cx",
+          "update": "cellW / 2"
+        },
+        {
+          "name": "cy",
+          "update": "overlay ? legendH + (cellH - legendH) / 2 + 8 : titleH + 40 + (cellH - titleH - 66) / 2"
+        },
+        {
+          "name": "first",
+          "update": "parent.pos === 1"
+        },
+        {
+          "name": "cat",
+          "update": "parent.Category"
+        }
+      ],
+      "data": [
+        {
+          "name": "mine",
+          "source": "long",
+          "transform": [
+            {
+              "type": "filter",
+              "expr": "datum.Category === cat"
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "cx"
+              },
+              "y": {
+                "value": 16
+              },
+              "align": {
+                "value": "center"
+              },
+              "text": {
+                "signal": "overlay ? '' : parent.Category"
+              },
+              "limit": {
+                "signal": "cellW - 16"
+              },
+              "fontSize": {
+                "value": 13
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "signal": "scale('color', parent.Category)"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "cx"
+              },
+              "y": {
+                "value": 32
+              },
+              "align": {
+                "value": "center"
+              },
+              "text": {
+                "signal": "overlay ? '' : (parent.best ? 'La mejor en: ' + parent.best : 'No es la mejor en ningún eje')"
+              },
+              "limit": {
+                "signal": "cellW - 16"
+              },
+              "fontSize": {
+                "value": 10.5
+              },
+              "fill": {
+                "value": "#5b6672"
+              }
+            }
+          }
+        },
+        {
+          "type": "group",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "cx"
+              },
+              "y": {
+                "signal": "cy"
+              }
+            }
+          },
+          "marks": [
+            {
+              "type": "line",
+              "from": {
+                "data": "spokes"
+              },
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "datum.ex * 0.25"
+                  },
+                  "y": {
+                    "signal": "datum.ey * 0.25"
+                  },
+                  "interpolate": {
+                    "value": "linear-closed"
+                  },
+                  "stroke": {
+                    "value": "#d5d9de"
+                  },
+                  "strokeOpacity": {
+                    "signal": "!overlay || first ? 1 : 0"
+                  },
+                  "strokeWidth": {
+                    "value": 0.8
+                  }
+                }
+              }
+            },
+            {
+              "type": "line",
+              "from": {
+                "data": "spokes"
+              },
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "datum.ex * 0.5"
+                  },
+                  "y": {
+                    "signal": "datum.ey * 0.5"
+                  },
+                  "interpolate": {
+                    "value": "linear-closed"
+                  },
+                  "stroke": {
+                    "value": "#d5d9de"
+                  },
+                  "strokeOpacity": {
+                    "signal": "!overlay || first ? 1 : 0"
+                  },
+                  "strokeWidth": {
+                    "value": 0.8
+                  }
+                }
+              }
+            },
+            {
+              "type": "line",
+              "from": {
+                "data": "spokes"
+              },
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "datum.ex * 0.75"
+                  },
+                  "y": {
+                    "signal": "datum.ey * 0.75"
+                  },
+                  "interpolate": {
+                    "value": "linear-closed"
+                  },
+                  "stroke": {
+                    "value": "#d5d9de"
+                  },
+                  "strokeOpacity": {
+                    "signal": "!overlay || first ? 1 : 0"
+                  },
+                  "strokeWidth": {
+                    "value": 0.8
+                  }
+                }
+              }
+            },
+            {
+              "type": "line",
+              "from": {
+                "data": "spokes"
+              },
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "datum.ex * 1"
+                  },
+                  "y": {
+                    "signal": "datum.ey * 1"
+                  },
+                  "interpolate": {
+                    "value": "linear-closed"
+                  },
+                  "stroke": {
+                    "value": "#d5d9de"
+                  },
+                  "strokeOpacity": {
+                    "signal": "!overlay || first ? 1 : 0"
+                  },
+                  "strokeWidth": {
+                    "value": 1.2
+                  }
+                }
+              }
+            },
+            {
+              "type": "rule",
+              "from": {
+                "data": "spokes"
+              },
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {
+                    "value": 0
+                  },
+                  "y": {
+                    "value": 0
+                  },
+                  "x2": {
+                    "field": "ex"
+                  },
+                  "y2": {
+                    "field": "ey"
+                  },
+                  "stroke": {
+                    "value": "#d5d9de"
+                  },
+                  "strokeOpacity": {
+                    "signal": "!overlay || first ? 1 : 0"
+                  },
+                  "strokeWidth": {
+                    "value": 0.8
+                  }
+                }
+              }
+            },
+            {
+              "type": "line",
+              "from": {
+                "data": "mine"
+              },
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "cos(datum.angle) * datum.rMean * radius"
+                  },
+                  "y": {
+                    "signal": "sin(datum.angle) * datum.rMean * radius"
+                  },
+                  "interpolate": {
+                    "value": "linear-closed"
+                  },
+                  "stroke": {
+                    "value": "#7b8590"
+                  },
+                  "strokeOpacity": {
+                    "signal": "!overlay || first ? 1 : 0"
+                  },
+                  "strokeWidth": {
+                    "value": 1.2
+                  },
+                  "strokeDash": {
+                    "value": [
+                      4,
+                      3
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "line",
+              "name": "shape",
+              "from": {
+                "data": "mine"
+              },
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "cos(datum.angle) * datum.r * radius"
+                  },
+                  "y": {
+                    "signal": "sin(datum.angle) * datum.r * radius"
+                  },
+                  "interpolate": {
+                    "value": "linear-closed"
+                  },
+                  "fill": {
+                    "signal": "scale('color', cat)"
+                  },
+                  "fillOpacity": {
+                    "signal": "overlay ? 0.1 : 0.22"
+                  },
+                  "stroke": {
+                    "signal": "scale('color', cat)"
+                  },
+                  "strokeWidth": {
+                    "value": 2
+                  }
+                }
+              }
+            },
+            {
+              "type": "symbol",
+              "name": "vertex",
+              "from": {
+                "data": "mine"
+              },
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "cos(datum.angle) * datum.r * radius"
+                  },
+                  "y": {
+                    "signal": "sin(datum.angle) * datum.r * radius"
+                  },
+                  "size": {
+                    "signal": "hoverMetric === datum.metric ? 110 : (datum.best ? 60 : 34)"
+                  },
+                  "fill": {
+                    "signal": "datum.best ? scale('color', cat) : '#ffffff'"
+                  },
+                  "stroke": {
+                    "signal": "scale('color', cat)"
+                  },
+                  "strokeWidth": {
+                    "value": 1.6
+                  },
+                  "cursor": {
+                    "value": "pointer"
+                  },
+                  "tooltip": {
+                    "signal": "{'title': datum.Category + ' · ' + datum.metric, 'Valor': datum.label, 'Frente a la mejor': format(datum.vMax ? datum.v / datum.vMax : 0, '.0%'), 'Media de las categorías': datum.isPct ? format(datum.vMean, '.1%') : pbiFormatAutoUnit(datum.vMean, '#,0.0')}"
+                  }
+                }
+              }
+            },
+            {
+              "type": "text",
+              "name": "axisLabel",
+              "from": {
+                "data": "mine"
+              },
+              "encode": {
+                "update": {
+                  "x": {
+                    "signal": "cos(datum.angle) * (radius + 10)"
+                  },
+                  "y": {
+                    "signal": "sin(datum.angle) * (radius + 10) + (sin(datum.angle) < -0.5 ? (overlay ? -18 : -30) : (sin(datum.angle) > 0.5 ? 2 : -6))"
+                  },
+                  "align": {
+                    "signal": "abs(cos(datum.angle)) < 0.2 ? 'center' : (cos(datum.angle) > 0 ? 'left' : 'right')"
+                  },
+                  "baseline": {
+                    "value": "top"
+                  },
+                  "text": {
+                    "signal": "overlay ? (first ? datum.metric : '') : [datum.metric, datum.label]"
+                  },
+                  "lineHeight": {
+                    "value": 13
+                  },
+                  "limit": {
+                    "value": 130
+                  },
+                  "fontSize": {
+                    "value": 10.5
+                  },
+                  "fontWeight": {
+                    "signal": "hoverMetric === datum.metric ? 700 : 400"
+                  },
+                  "fill": {
+                    "signal": "hoverMetric === datum.metric ? '#1f2933' : '#5b6672'"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "cats"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "signal": "16 + (datum.pos - 1) * 20"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 80
+          },
+          "fill": {
+            "scale": "color",
+            "field": "Category"
+          },
+          "opacity": {
+            "signal": "overlay ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "cats"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 22
+          },
+          "y": {
+            "signal": "16 + (datum.pos - 1) * 20"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "overlay ? datum.Category : ''"
+          },
+          "limit": {
+            "value": 170
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 600
+          },
+          "fill": {
+            "scale": "color",
+            "field": "Category"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 6"
+          },
+          "y": {
+            "signal": "height - 6"
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "value": "Cada eje: 100 % = la mejor categoría · gris discontinuo = media"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fill": {
+            "value": "#7b8590"
+          }
+        }
+      }
+    }
+  ]
+}
