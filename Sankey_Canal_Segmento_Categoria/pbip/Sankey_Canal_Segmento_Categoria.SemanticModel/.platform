@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sankey_Canal_Segmento_Categoria"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "42230625-d817-47e3-a930-8a86c8d986f3"
+  }
+}
