@@ -11,6 +11,8 @@ Clic en un tile para **filtrar el resto del informe**.
 
 Ficha y vista previa en vivo: <https://csalcedodatabi.com/deneb/grilla-termometros-ibcs>
 
+![Vista previa en movimiento](demo.gif)
+
 ---
 
 ## Abre y pinta — sin refrescar nada

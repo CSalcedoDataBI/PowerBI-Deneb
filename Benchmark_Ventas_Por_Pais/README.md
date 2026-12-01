@@ -5,7 +5,7 @@
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/benchmark-ventas-por-pais>
 
-![Vista previa](https://csalcedodatabi.com/deneb/previews/benchmark-ventas-por-pais.webp)
+![Vista previa en movimiento](demo.gif)
 
 ## Cuándo usarlo
 

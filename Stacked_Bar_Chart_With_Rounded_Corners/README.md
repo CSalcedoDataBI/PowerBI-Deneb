@@ -2,6 +2,10 @@
 
 Based on an official Vega-Lite example and adapted for use in Deneb within Power BI, it should be noted that cross-filtering interactivity is limited when using 'aggregate'. Author: Cristobal Salcedo Beltran. Contact: contacto@csalcedodatabi.com.
 
+Ficha y vista previa en vivo: <https://csalcedodatabi.com/deneb/stacked-bar-chart-with-rounded-corners>
+
+![Vista previa en movimiento](demo.gif)
+
 ## El spec
 
 - [`Files/Template_Stacked_Bar_Chart_With_Rounded_Corners.json`](Files/Template_Stacked_Bar_Chart_With_Rounded_Corners.json)
