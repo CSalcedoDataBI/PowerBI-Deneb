@@ -1,0 +1,220 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ded0cb42e71fdcf24875",
+  "position": {
+    "x": 185.5072463768116,
+    "y": 18.55072463768116,
+    "z": 0,
+    "height": 664.9721293199553,
+    "width": 951.7948717948717,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grouped Bar Chart"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "Grouped Bar Chart.category",
+              "nativeQueryRef": "category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grouped Bar Chart"
+                    }
+                  },
+                  "Property": "group"
+                }
+              },
+              "queryRef": "Grouped Bar Chart.group",
+              "nativeQueryRef": "group"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grouped Bar Chart"
+                    }
+                  },
+                  "Property": "Measure"
+                }
+              },
+              "queryRef": "Grouped Bar Chart.Measure",
+              "nativeQueryRef": "Measure"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Grouped Bar Chart"
+                  }
+                },
+                "Property": "category"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "display": [
+        {
+          "properties": {}
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"description\": \"Gráfico de barras agrupadas con filtrado cruzado. Basado en el ejemplo oficial de Vega-Lite y adaptado para Deneb en Power BI, con dos categorías y una medida, e interactividad de cross-filter. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/group-bar-chart-with-cross-filtering\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"title\": {\n    \"text\": \"Grouped Bar Chart With Cross-filtering\",\n    \"fontSize\": 40\n  },\n  \"transform\": [\n    {\n      \"window\": [\n        {\n          \"op\": \"rank\",\n          \"as\": \"rank\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"Measure\",\n          \"order\": \"ascending\"\n        }\n      ],\n      \"groupby\": [\n        \"category\"\n      ]\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"average\",\n          \"field\": \"Measure\",\n          \"as\": \"Avg_Measure\"\n        }\n      ],\n      \"frame\": [\n        null,\n        null\n      ]\n    }\n  ],\n  \"layer\": [\n    {\n      \"mark\": \"bar\",\n      \"encoding\": {\n        \"color\": {\n          \"field\": \"group\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"range\": [\n              \"#aec7e8\",\n              \"#ffbb78\",\n              \"#98df8a\"\n            ]\n          }\n        },\n        \"xOffset\": {\n          \"field\": \"rank\"\n        },\n        \"opacity\": {\n          \"condition\": {\n            \"test\": {\n              \"field\": \"__selected__\",\n              \"equal\": \"off\"\n            },\n            \"value\": 0.3\n          },\n          \"value\": 1\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"dy\": {\n          \"expr\": \"datum.Measure>datum.Avg_Measure?12:-12\"\n        },\n        \"color\": {\n          \"expr\": \"datum.Measure>datum.Avg_Measure? ''white'':''black''\"\n        },\n        \"fontSize\": 18\n      },\n      \"encoding\": {\n        \"xOffset\": {\n          \"field\": \"rank\"\n        },\n        \"text\": {\n          \"value\": {\n            \"expr\": \"datum.Measure__formatted\"\n          }\n        }\n      }\n    }\n  ],\n  \"encoding\": {\n    \"x\": {\n      \"field\": \"category\"\n    },\n    \"y\": {\n      \"field\": \"Measure\",\n      \"type\": \"quantitative\",\n      \"title\": \"Value\"\n    }\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"axisX\": {\n    \"titleFontSize\": 30,\n    \"labelAngle\": 0,\n    \"labelFontSize\": 25\n  },\n  \"axisY\": {\n    \"titleFontSize\": 25,\n    \"grid\": false,\n    \"labels\": false,\n    \"ticks\": false,\n    \"domain\": false\n  }\n}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5.16.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.6.2.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "override": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "debugTableRowsPerPage": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "showViewportMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "previewScrollbars": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
