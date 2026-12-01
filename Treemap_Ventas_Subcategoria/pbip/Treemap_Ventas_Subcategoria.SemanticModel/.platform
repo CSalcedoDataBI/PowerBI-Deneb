@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Treemap_Ventas_Subcategoria"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cc631167-7542-4160-a423-180ad472cb3c"
+  }
+}

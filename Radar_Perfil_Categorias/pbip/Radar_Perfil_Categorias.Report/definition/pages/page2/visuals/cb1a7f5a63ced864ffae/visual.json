@@ -1,0 +1,316 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cb1a7f5a63ced864ffae",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 680,
+    "width": 1240,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "CategoryName"
+                }
+              },
+              "queryRef": "DimProduct.CategoryName",
+              "nativeQueryRef": "CategoryName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Total Sales"
+                }
+              },
+              "queryRef": "Metric.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Margin %"
+                }
+              },
+              "queryRef": "Metric.Margin %",
+              "nativeQueryRef": "Margin %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Average Order Value"
+                }
+              },
+              "queryRef": "Metric.Average Order Value",
+              "nativeQueryRef": "Average Order Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Distinct Customers"
+                }
+              },
+              "queryRef": "Metric.Distinct Customers",
+              "nativeQueryRef": "Distinct Customers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Sales YoY %"
+                }
+              },
+              "queryRef": "Metric.Sales YoY %",
+              "nativeQueryRef": "Sales YoY %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"description\": \"¿En qué destaca cada categoría y dónde se queda por debajo? Cada panel es el perfil de una categoría sobre cinco indicadores, con la media de todas en gris detrás. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/radar-perfil-categorias\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"none\",\n    \"contains\": \"padding\"\n  },\n  \"config\": {\n    \"text\": {\n      \"font\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\"\n    }\n  },\n  \"signals\": [\n    {\n      \"name\": \"UI_Metrics\",\n      \"value\": [\n        \"Total Sales\",\n        \"Margin %\",\n        \"Average Order Value\",\n        \"Distinct Customers\",\n        \"Sales YoY %\"\n      ]\n    },\n    {\n      \"name\": \"footerH\",\n      \"value\": 18\n    },\n    {\n      \"name\": \"titleH\",\n      \"value\": 40\n    },\n    {\n      \"name\": \"nCats\",\n      \"update\": \"data(''catCount'').length ? max(1, data(''catCount'')[0].n) : 1\"\n    },\n    {\n      \"name\": \"gridCols\",\n      \"update\": \"nCats <= 2 ? nCats : (nCats <= 4 ? 2 : (nCats <= 6 ? 3 : 4))\"\n    },\n    {\n      \"name\": \"gridR\",\n      \"update\": \"min(width / gridCols - 230, (height - footerH) / ceil(nCats / gridCols) - titleH - 84) / 2\"\n    },\n    {\n      \"name\": \"overlay\",\n      \"update\": \"gridR < 60\"\n    },\n    {\n      \"name\": \"cols\",\n      \"update\": \"overlay ? 1 : gridCols\"\n    },\n    {\n      \"name\": \"rows\",\n      \"update\": \"overlay ? 1 : ceil(nCats / cols)\"\n    },\n    {\n      \"name\": \"cellW\",\n      \"update\": \"width / cols\"\n    },\n    {\n      \"name\": \"cellH\",\n      \"update\": \"(height - footerH) / rows\"\n    },\n    {\n      \"name\": \"legendH\",\n      \"update\": \"overlay && width < 560 ? nCats * 20 + 10 : 0\"\n    },\n    {\n      \"name\": \"radius\",\n      \"update\": \"overlay ? max(20, min(width / 2 - 85, (height - footerH - legendH - 76) / 2)) : max(20, gridR)\"\n    },\n    {\n      \"name\": \"nMetrics\",\n      \"update\": \"length(UI_Metrics)\"\n    },\n    {\n      \"name\": \"hoverMetric\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@vertex:pointerover, @axisLabel:pointerover\",\n          \"update\": \"datum.metric\"\n        },\n        {\n          \"events\": \"@vertex:pointerout, @axisLabel:pointerout\",\n          \"update\": \"null\"\n        }\n      ]\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"catCount\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"distinct\"\n          ],\n          \"fields\": [\n            \"CategoryName\"\n          ],\n          \"as\": [\n            \"n\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"long\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"Category\",\n          \"expr\": \"'''' + datum[''CategoryName'']\"\n        },\n        {\n          \"type\": \"fold\",\n          \"fields\": [\n            \"Total Sales\",\n            \"Margin %\",\n            \"Average Order Value\",\n            \"Distinct Customers\",\n            \"Sales YoY %\"\n          ],\n          \"as\": [\n            \"metric\",\n            \"raw\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"v\",\n          \"expr\": \"toNumber(datum.raw)\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.v) && isFinite(datum.v)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"idx\",\n          \"expr\": \"indexof(UI_Metrics, datum.metric)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"isPct\",\n          \"expr\": \"indexof(datum.metric, ''%'') >= 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"label\",\n          \"expr\": \"isValid(datum[datum.metric + ''__formatted'']) ? datum[datum.metric + ''__formatted''] : (datum.isPct ? format(datum.v, ''.1%'') : pbiFormatAutoUnit(datum.v, ''#,0.0''))\"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"groupby\": [\n            \"metric\"\n          ],\n          \"ops\": [\n            \"max\",\n            \"min\",\n            \"mean\"\n          ],\n          \"fields\": [\n            \"v\",\n            \"v\",\n            \"v\"\n          ],\n          \"as\": [\n            \"vMax\",\n            \"vMin\",\n            \"vMean\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"lo\",\n          \"expr\": \"min(0, datum.vMin)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"r\",\n          \"expr\": \"datum.vMax > datum.lo ? (datum.v - datum.lo) / (datum.vMax - datum.lo) : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rMean\",\n          \"expr\": \"datum.vMax > datum.lo ? (datum.vMean - datum.lo) / (datum.vMax - datum.lo) : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"best\",\n          \"expr\": \"datum.v === datum.vMax\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"angle\",\n          \"expr\": \"2 * PI * datum.idx / nMetrics - PI / 2\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": \"idx\"\n          }\n        }\n      ]\n    },\n    {\n      \"name\": \"cats\",\n      \"source\": \"long\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.idx === 0\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"v\",\n            \"order\": \"descending\"\n          },\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"pos\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"strengths\",\n      \"source\": \"long\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.best\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"Category\"\n          ],\n          \"ops\": [\n            \"values\"\n          ],\n          \"fields\": [\n            \"metric\"\n          ],\n          \"as\": [\n            \"items\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"text\",\n          \"expr\": \"join(pluck(datum.items, ''metric''), '' · '')\"\n        }\n      ]\n    },\n    {\n      \"name\": \"panels\",\n      \"source\": \"cats\",\n      \"transform\": [\n        {\n          \"type\": \"lookup\",\n          \"from\": \"strengths\",\n          \"key\": \"Category\",\n          \"fields\": [\n            \"Category\"\n          ],\n          \"values\": [\n            \"text\"\n          ],\n          \"as\": [\n            \"best\"\n          ],\n          \"default\": \"\"\n        }\n      ]\n    },\n    {\n      \"name\": \"spokes\",\n      \"source\": \"long\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"metric\",\n            \"idx\",\n            \"angle\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ex\",\n          \"expr\": \"cos(datum.angle) * radius\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ey\",\n          \"expr\": \"sin(datum.angle) * radius\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"lx\",\n          \"expr\": \"cos(datum.angle) * (radius + 12)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ly\",\n          \"expr\": \"sin(datum.angle) * (radius + 12)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"align\",\n          \"expr\": \"abs(cos(datum.angle)) < 0.2 ? ''center'' : (cos(datum.angle) > 0 ? ''left'' : ''right'')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"baseline\",\n          \"expr\": \"sin(datum.angle) < -0.5 ? ''bottom'' : (sin(datum.angle) > 0.5 ? ''top'' : ''middle'')\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": \"idx\"\n          }\n        }\n      ]\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"color\",\n      \"type\": \"ordinal\",\n      \"domain\": {\n        \"data\": \"cats\",\n        \"field\": \"Category\",\n        \"sort\": {\n          \"field\": \"pos\",\n          \"op\": \"min\"\n        }\n      },\n      \"range\": [\n        \"#0f6b5c\",\n        \"#c2410c\",\n        \"#2563a8\",\n        \"#7c3aed\",\n        \"#b7791f\",\n        \"#0e7490\",\n        \"#be185d\",\n        \"#4d7c0f\"\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"group\",\n      \"name\": \"panel\",\n      \"from\": {\n        \"data\": \"panels\"\n      },\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"overlay ? 0 : ((datum.pos - 1) % cols) * cellW\"\n          },\n          \"y\": {\n            \"signal\": \"overlay ? 0 : floor((datum.pos - 1) / cols) * cellH\"\n          },\n          \"width\": {\n            \"signal\": \"cellW\"\n          },\n          \"height\": {\n            \"signal\": \"cellH\"\n          }\n        }\n      },\n      \"signals\": [\n        {\n          \"name\": \"cx\",\n          \"update\": \"cellW / 2\"\n        },\n        {\n          \"name\": \"cy\",\n          \"update\": \"overlay ? legendH + (cellH - legendH) / 2 + 8 : titleH + 40 + (cellH - titleH - 66) / 2\"\n        },\n        {\n          \"name\": \"first\",\n          \"update\": \"parent.pos === 1\"\n        },\n        {\n          \"name\": \"cat\",\n          \"update\": \"parent.Category\"\n        }\n      ],\n      \"data\": [\n        {\n          \"name\": \"mine\",\n          \"source\": \"long\",\n          \"transform\": [\n            {\n              \"type\": \"filter\",\n              \"expr\": \"datum.Category === cat\"\n            }\n          ]\n        }\n      ],\n      \"marks\": [\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"cx\"\n              },\n              \"y\": {\n                \"value\": 16\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"text\": {\n                \"signal\": \"overlay ? '''' : parent.Category\"\n              },\n              \"limit\": {\n                \"signal\": \"cellW - 16\"\n              },\n              \"fontSize\": {\n                \"value\": 13\n              },\n              \"fontWeight\": {\n                \"value\": 700\n              },\n              \"fill\": {\n                \"signal\": \"scale(''color'', parent.Category)\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"cx\"\n              },\n              \"y\": {\n                \"value\": 32\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"text\": {\n                \"signal\": \"overlay ? '''' : (parent.best ? ''La mejor en: '' + parent.best : ''No es la mejor en ningún eje'')\"\n              },\n              \"limit\": {\n                \"signal\": \"cellW - 16\"\n              },\n              \"fontSize\": {\n                \"value\": 10.5\n              },\n              \"fill\": {\n                \"value\": \"#5b6672\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"group\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"cx\"\n              },\n              \"y\": {\n                \"signal\": \"cy\"\n              }\n            }\n          },\n          \"marks\": [\n            {\n              \"type\": \"line\",\n              \"from\": {\n                \"data\": \"spokes\"\n              },\n              \"interactive\": false,\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"datum.ex * 0.25\"\n                  },\n                  \"y\": {\n                    \"signal\": \"datum.ey * 0.25\"\n                  },\n                  \"interpolate\": {\n                    \"value\": \"linear-closed\"\n                  },\n                  \"stroke\": {\n                    \"value\": \"#d5d9de\"\n                  },\n                  \"strokeOpacity\": {\n                    \"signal\": \"!overlay || first ? 1 : 0\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 0.8\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"line\",\n              \"from\": {\n                \"data\": \"spokes\"\n              },\n              \"interactive\": false,\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"datum.ex * 0.5\"\n                  },\n                  \"y\": {\n                    \"signal\": \"datum.ey * 0.5\"\n                  },\n                  \"interpolate\": {\n                    \"value\": \"linear-closed\"\n                  },\n                  \"stroke\": {\n                    \"value\": \"#d5d9de\"\n                  },\n                  \"strokeOpacity\": {\n                    \"signal\": \"!overlay || first ? 1 : 0\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 0.8\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"line\",\n              \"from\": {\n                \"data\": \"spokes\"\n              },\n              \"interactive\": false,\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"datum.ex * 0.75\"\n                  },\n                  \"y\": {\n                    \"signal\": \"datum.ey * 0.75\"\n                  },\n                  \"interpolate\": {\n                    \"value\": \"linear-closed\"\n                  },\n                  \"stroke\": {\n                    \"value\": \"#d5d9de\"\n                  },\n                  \"strokeOpacity\": {\n                    \"signal\": \"!overlay || first ? 1 : 0\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 0.8\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"line\",\n              \"from\": {\n                \"data\": \"spokes\"\n              },\n              \"interactive\": false,\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"datum.ex * 1\"\n                  },\n                  \"y\": {\n                    \"signal\": \"datum.ey * 1\"\n                  },\n                  \"interpolate\": {\n                    \"value\": \"linear-closed\"\n                  },\n                  \"stroke\": {\n                    \"value\": \"#d5d9de\"\n                  },\n                  \"strokeOpacity\": {\n                    \"signal\": \"!overlay || first ? 1 : 0\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 1.2\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"rule\",\n              \"from\": {\n                \"data\": \"spokes\"\n              },\n              \"interactive\": false,\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"value\": 0\n                  },\n                  \"y\": {\n                    \"value\": 0\n                  },\n                  \"x2\": {\n                    \"field\": \"ex\"\n                  },\n                  \"y2\": {\n                    \"field\": \"ey\"\n                  },\n                  \"stroke\": {\n                    \"value\": \"#d5d9de\"\n                  },\n                  \"strokeOpacity\": {\n                    \"signal\": \"!overlay || first ? 1 : 0\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 0.8\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"line\",\n              \"from\": {\n                \"data\": \"mine\"\n              },\n              \"interactive\": false,\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"cos(datum.angle) * datum.rMean * radius\"\n                  },\n                  \"y\": {\n                    \"signal\": \"sin(datum.angle) * datum.rMean * radius\"\n                  },\n                  \"interpolate\": {\n                    \"value\": \"linear-closed\"\n                  },\n                  \"stroke\": {\n                    \"value\": \"#7b8590\"\n                  },\n                  \"strokeOpacity\": {\n                    \"signal\": \"!overlay || first ? 1 : 0\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 1.2\n                  },\n                  \"strokeDash\": {\n                    \"value\": [\n                      4,\n                      3\n                    ]\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"line\",\n              \"name\": \"shape\",\n              \"from\": {\n                \"data\": \"mine\"\n              },\n              \"interactive\": false,\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"cos(datum.angle) * datum.r * radius\"\n                  },\n                  \"y\": {\n                    \"signal\": \"sin(datum.angle) * datum.r * radius\"\n                  },\n                  \"interpolate\": {\n                    \"value\": \"linear-closed\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"scale(''color'', cat)\"\n                  },\n                  \"fillOpacity\": {\n                    \"signal\": \"overlay ? 0.1 : 0.22\"\n                  },\n                  \"stroke\": {\n                    \"signal\": \"scale(''color'', cat)\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 2\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"symbol\",\n              \"name\": \"vertex\",\n              \"from\": {\n                \"data\": \"mine\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"cos(datum.angle) * datum.r * radius\"\n                  },\n                  \"y\": {\n                    \"signal\": \"sin(datum.angle) * datum.r * radius\"\n                  },\n                  \"size\": {\n                    \"signal\": \"hoverMetric === datum.metric ? 110 : (datum.best ? 60 : 34)\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"datum.best ? scale(''color'', cat) : ''#ffffff''\"\n                  },\n                  \"stroke\": {\n                    \"signal\": \"scale(''color'', cat)\"\n                  },\n                  \"strokeWidth\": {\n                    \"value\": 1.6\n                  },\n                  \"cursor\": {\n                    \"value\": \"pointer\"\n                  },\n                  \"tooltip\": {\n                    \"signal\": \"{''title'': datum.Category + '' · '' + datum.metric, ''Valor'': datum.label, ''Frente a la mejor'': format(datum.vMax ? datum.v / datum.vMax : 0, ''.0%''), ''Media de las categorías'': datum.isPct ? format(datum.vMean, ''.1%'') : pbiFormatAutoUnit(datum.vMean, ''#,0.0'')}\"\n                  }\n                }\n              }\n            },\n            {\n              \"type\": \"text\",\n              \"name\": \"axisLabel\",\n              \"from\": {\n                \"data\": \"mine\"\n              },\n              \"encode\": {\n                \"update\": {\n                  \"x\": {\n                    \"signal\": \"cos(datum.angle) * (radius + 10)\"\n                  },\n                  \"y\": {\n                    \"signal\": \"sin(datum.angle) * (radius + 10) + (sin(datum.angle) < -0.5 ? (overlay ? -18 : -30) : (sin(datum.angle) > 0.5 ? 2 : -6))\"\n                  },\n                  \"align\": {\n                    \"signal\": \"abs(cos(datum.angle)) < 0.2 ? ''center'' : (cos(datum.angle) > 0 ? ''left'' : ''right'')\"\n                  },\n                  \"baseline\": {\n                    \"value\": \"top\"\n                  },\n                  \"text\": {\n                    \"signal\": \"overlay ? (first ? datum.metric : '''') : [datum.metric, datum.label]\"\n                  },\n                  \"lineHeight\": {\n                    \"value\": 13\n                  },\n                  \"limit\": {\n                    \"value\": 130\n                  },\n                  \"fontSize\": {\n                    \"value\": 10.5\n                  },\n                  \"fontWeight\": {\n                    \"signal\": \"hoverMetric === datum.metric ? 700 : 400\"\n                  },\n                  \"fill\": {\n                    \"signal\": \"hoverMetric === datum.metric ? ''#1f2933'' : ''#5b6672''\"\n                  }\n                }\n              }\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"type\": \"symbol\",\n      \"from\": {\n        \"data\": \"cats\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 12\n          },\n          \"y\": {\n            \"signal\": \"16 + (datum.pos - 1) * 20\"\n          },\n          \"shape\": {\n            \"value\": \"circle\"\n          },\n          \"size\": {\n            \"value\": 80\n          },\n          \"fill\": {\n            \"scale\": \"color\",\n            \"field\": \"Category\"\n          },\n          \"opacity\": {\n            \"signal\": \"overlay ? 1 : 0\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"cats\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 22\n          },\n          \"y\": {\n            \"signal\": \"16 + (datum.pos - 1) * 20\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"overlay ? datum.Category : ''''\"\n          },\n          \"limit\": {\n            \"value\": 170\n          },\n          \"fontSize\": {\n            \"value\": 11.5\n          },\n          \"fontWeight\": {\n            \"value\": 600\n          },\n          \"fill\": {\n            \"scale\": \"color\",\n            \"field\": \"Category\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 6\"\n          },\n          \"y\": {\n            \"signal\": \"height - 6\"\n          },\n          \"align\": {\n            \"value\": \"right\"\n          },\n          \"text\": {\n            \"value\": \"Cada eje: 100 % = la mejor categoría · gris discontinuo = media\"\n          },\n          \"fontSize\": {\n            \"value\": 10\n          },\n          \"fill\": {\n            \"value\": \"#7b8590\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  }\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "enableIncrementalDataUpdates": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "incrementalUpdateThreshold": {
+              "expr": {
+                "Literal": {
+                  "Value": "5000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"CategoryName\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Total Sales\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":true,\"names\":false},\"Margin %\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":true,\"names\":false},\"Average Order Value\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":true,\"names\":false},\"Distinct Customers\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":true,\"names\":false},\"Sales YoY %\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "670D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1230D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterd94e14d0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimDate",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Year"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2024L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
