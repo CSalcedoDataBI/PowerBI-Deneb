@@ -72,21 +72,21 @@
   },
   "signals": [
     {
-      "name": "UI_StageLabels",
-      "description": "Header of each stage, left to right. One entry per stage; the visual draws as many headers as entries.",
+      "name": "UI_Stages",
+      "description": "The stages, left to right: one object per stage with its header (label) and the dataset field it reads (field). The header row, the stage nodes and the cross-filter all read this list.",
       "value": [
-        "Canal",
-        "Segmento de cliente",
-        "Categoría"
-      ]
-    },
-    {
-      "name": "DATA_StageFields",
-      "description": "Dataset field behind each stage, left to right: the cross-filter filters the report by the field of the clicked node.",
-      "value": [
-        "__0__",
-        "__1__",
-        "__2__"
+        {
+          "label": "Canal",
+          "field": "__0__"
+        },
+        {
+          "label": "Segmento de cliente",
+          "field": "__1__"
+        },
+        {
+          "label": "Categoría",
+          "field": "__2__"
+        }
       ]
     },
     {
@@ -190,7 +190,7 @@
             "type": "mouseup",
             "markname": "node"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['\" + DATA_StageFields[datum.stage] + \"'] == '\" + datum.name + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['\" + UI_Stages[datum.stage].field + \"'] == '\" + datum.name + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
         },
         {
           "events": {
@@ -198,7 +198,7 @@
             "type": "mouseup",
             "markname": "nodeLabel"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['\" + DATA_StageFields[datum.stage] + \"'] == '\" + datum.name + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['\" + UI_Stages[datum.stage].field + \"'] == '\" + datum.name + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
         },
         {
           "events": {
@@ -224,7 +224,7 @@
           "type": "sequence",
           "start": 0,
           "stop": {
-            "signal": "length(UI_StageLabels)"
+            "signal": "length(UI_Stages)"
           },
           "as": "stage"
         }
@@ -237,17 +237,17 @@
         {
           "type": "formula",
           "as": "s1",
-          "expr": "'' + datum['__0__']"
+          "expr": "'' + datum[UI_Stages[0].field]"
         },
         {
           "type": "formula",
           "as": "s2",
-          "expr": "'' + datum['__1__']"
+          "expr": "'' + datum[UI_Stages[1].field]"
         },
         {
           "type": "formula",
           "as": "s3",
-          "expr": "'' + datum['__2__']"
+          "expr": "'' + datum[UI_Stages[2].field]"
         },
         {
           "type": "formula",
@@ -804,7 +804,7 @@
             "value": "center"
           },
           "text": {
-            "signal": "upper(UI_StageLabels[datum.stage])"
+            "signal": "upper(UI_Stages[datum.stage].label)"
           },
           "fontSize": {
             "value": 11
