@@ -24,7 +24,7 @@ Cuando la venta pasa por tres clasificaciones y quieres ver cómo se reparte de 
 
 ## Cómo está hecho
 
-Vega puro, sin transformación de Sankey: tres `aggregate` dan los nodos de cada etapa, se ordenan por venta con `window` y se apilan con la misma escala de alto. Los flujos se apilan dentro de su nodo de origen y de destino con otro `window`, y `linkpath` los dibuja como cintas. Al pasar el cursor por un nodo se resaltan sus flujos. Los nombres de las etapas son las señales `UI_Stage1`, `UI_Stage2` y `UI_Stage3`. La vista previa usa Contoso Retail 2023–2024.
+Vega puro, sin transformación de Sankey: tres `aggregate` dan los nodos de cada etapa, se ordenan por venta con `window` y se apilan con la misma escala de alto. Los flujos se apilan dentro de su nodo de origen y de destino con otro `window`, y `linkpath` los dibuja como cintas. Al pasar el cursor por un nodo se resaltan sus flujos. Las etapas son una sola lista de objetos, `UI_Stages`, con el título y el campo de cada una: una sola marca de texto pinta las tres cabeceras y el clic filtra por el campo de la etapa. Un clic en un nodo filtra el informe por ese canal, segmento o categoría (Ctrl o Mayús suma), y una línea al pie nombra el flujo mayor. La vista previa usa Contoso Retail 2023–2024.
 
 ## Los datos del ejemplo
 

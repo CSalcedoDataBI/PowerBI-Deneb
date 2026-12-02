@@ -24,7 +24,7 @@ Cuando tienes una jerarquía de dos niveles (categoría → subcategoría, regi�
 
 ## Cómo está hecho
 
-Vega puro: `nest` arma el árbol con la primera columna y `treemap` (squarify) reparte el área por la medida. El color es una escala lineal de cuatro tramos (−10 %, 0 %, 15 %, 40 %) y el texto pasa a blanco sobre los tonos oscuros. Cada etiqueta se oculta cuando no cabe. Al pasar el cursor se resalta la categoría y el clic filtra el resto del informe. La vista previa usa las 14 subcategorías de Contoso Retail 2023–2024.
+Vega puro: `nest` arma el árbol con la primera columna y `treemap` (squarify) reparte el área por la medida. El color es una escala lineal de cuatro tramos (−10 %, 0 %, 15 %, 40 %) y el texto pasa a blanco sobre los tonos oscuros. Cada etiqueta se oculta cuando no cabe. Al pasar el cursor se resalta la categoría; el clic en un bloque filtra el resto del informe por esa subcategoría y el clic en la cabecera, por la categoría entera (Ctrl o Mayús suma). Una línea al pie nombra la subcategoría con peor margen. La vista previa usa las 14 subcategorías de Contoso Retail 2023–2024.
 
 ## Los datos del ejemplo
 

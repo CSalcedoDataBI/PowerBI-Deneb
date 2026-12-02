@@ -13,7 +13,8 @@
       "contextMenu": true,
       "selection": true,
       "highlight": false,
-      "dataPointLimit": 100
+      "dataPointLimit": 100,
+      "selectionMode": "advanced"
     },
     "information": {
       "uuid": "495859a3-d329-4d5d-b0c8-f8e6a9bd6dff",
@@ -71,23 +72,28 @@
   },
   "signals": [
     {
-      "name": "headerH",
+      "name": "LAYOUT_HeaderHeight",
+      "description": "Height of the category header strip on top of each category block, in px.",
       "value": 22
     },
     {
-      "name": "legendH",
+      "name": "LAYOUT_LegendHeight",
+      "description": "Height of the bottom row that holds the colour legend and the annotation, in px.",
       "value": 36
     },
     {
-      "name": "mapH",
-      "update": "max(60, height - legendH)"
+      "name": "LAYOUT_MapHeight",
+      "description": "Height left for the treemap once the bottom row is taken.",
+      "update": "max(60, height - LAYOUT_LegendHeight)"
     },
     {
-      "name": "marginMid",
+      "name": "UI_MarginMidpoint",
+      "description": "Margin that sets the middle stop of the colour scale: tiles above it go darker green.",
       "value": 0.15
     },
     {
-      "name": "hoverCat",
+      "name": "STATE_HoverCategory",
+      "description": "Category under the pointer: its frame is outlined and the other categories fade.",
       "value": null,
       "on": [
         {
@@ -97,6 +103,39 @@
         {
           "events": "@leaf:pointerout, @catFrame:pointerout",
           "update": "null"
+        }
+      ]
+    },
+    {
+      "name": "STATE_CrossFilter",
+      "description": "Click on a tile filters the report by its subcategory, a click on a category header by the whole category (Ctrl or Shift adds); a click elsewhere clears it.",
+      "value": [],
+      "on": [
+        {
+          "events": {
+            "source": "scope",
+            "type": "mouseup",
+            "markname": "leaf"
+          },
+          "update": "pbiCrossFilterApply(event, \"datum['__1__'] == '\" + datum.Item + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+        },
+        {
+          "events": {
+            "source": "scope",
+            "type": "mouseup",
+            "markname": "catFrame"
+          },
+          "update": "pbiCrossFilterApply(event, \"datum['__0__'] == '\" + datum.Category + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+        },
+        {
+          "events": {
+            "source": "view",
+            "type": "mouseup",
+            "filter": [
+              "!event.item || (event.item.mark.name != 'leaf' && event.item.mark.name != 'catFrame')"
+            ]
+          },
+          "update": "pbiCrossFilterClear()"
         }
       ]
     }
@@ -226,14 +265,14 @@
           "ratio": 1.4,
           "paddingInner": 3,
           "paddingTop": {
-            "signal": "headerH"
+            "signal": "LAYOUT_HeaderHeight"
           },
           "size": [
             {
               "signal": "width"
             },
             {
-              "signal": "mapH + headerH"
+              "signal": "LAYOUT_MapHeight + LAYOUT_HeaderHeight"
             }
           ]
         }
@@ -302,6 +341,45 @@
           "type": "formula",
           "as": "dark",
           "expr": "datum.Margin < 0 || datum.Margin >= 0.27"
+        },
+        {
+          "type": "lookup",
+          "from": "catTotals",
+          "key": "Category",
+          "fields": [
+            "Category"
+          ],
+          "values": [
+            "catSales"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "ofCategory",
+          "expr": "datum.catSales ? datum.Sales / datum.catSales : 0"
+        }
+      ]
+    },
+    {
+      "name": "worstMargin",
+      "source": "leaves",
+      "transform": [
+        {
+          "type": "window",
+          "sort": {
+            "field": "Margin",
+            "order": "ascending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "marginRank"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.marginRank === 1"
         }
       ]
     }
@@ -314,7 +392,7 @@
         -0.1,
         0,
         {
-          "signal": "marginMid"
+          "signal": "UI_MarginMidpoint"
         },
         0.4
       ],
@@ -338,13 +416,13 @@
             "value": 0
           },
           "y": {
-            "signal": "-headerH"
+            "signal": "-LAYOUT_HeaderHeight"
           },
           "width": {
             "signal": "width"
           },
           "height": {
-            "signal": "mapH + headerH"
+            "signal": "LAYOUT_MapHeight + LAYOUT_HeaderHeight"
           }
         }
       },
@@ -373,13 +451,16 @@
                 "value": "#f4f5f7"
               },
               "stroke": {
-                "signal": "hoverCat === datum.Category ? '#1f2933' : '#c8ccd2'"
+                "signal": "STATE_HoverCategory === datum.Category ? '#1f2933' : '#c8ccd2'"
               },
               "strokeWidth": {
-                "signal": "hoverCat === datum.Category ? 2 : 1"
+                "signal": "STATE_HoverCategory === datum.Category ? 2 : 1"
               },
               "cornerRadius": {
                 "value": 3
+              },
+              "cursor": {
+                "value": "pointer"
               }
             }
           }
@@ -418,13 +499,13 @@
                 "value": 2
               },
               "opacity": {
-                "signal": "datum.__selected__ === 'off' ? 0.3 : (hoverCat && hoverCat !== datum.Category ? 0.55 : 1)"
+                "signal": "datum.__selected__ === 'off' ? 0.3 : (STATE_HoverCategory && STATE_HoverCategory !== datum.Category ? 0.55 : 1)"
               },
               "cursor": {
                 "value": "pointer"
               },
               "tooltip": {
-                "signal": "{'title': datum.Item, 'Categoría': datum.Category, 'Ventas': pbiFormatAutoUnit(datum.Sales, '#,0.0'), '% del total': format(datum.share, '.1%'), 'Margen': format(datum.Margin, '.1%')}"
+                "signal": "{'title': datum.Item, 'Categoría': datum.Category, 'Ventas': pbiFormatAutoUnit(datum.Sales, '#,0.0'), '% del total': format(datum.share, '.1%'), 'Contribución a su categoría': format(datum.ofCategory, '.0%') + ' de ' + datum.Category, 'Margen': format(datum.Margin, '.1%')}"
               }
             }
           }
@@ -578,7 +659,7 @@
             "signal": "width - 186"
           },
           "y": {
-            "signal": "height - legendH + 8"
+            "signal": "height - LAYOUT_LegendHeight + 8"
           }
         }
       },
@@ -663,6 +744,42 @@
           }
         }
       ]
+    },
+    {
+      "type": "text",
+      "name": "annotationWorstMargin",
+      "from": {
+        "data": "worstMargin"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "signal": "height - LAYOUT_LegendHeight + 18"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "'Peor margen: ' + datum.Item + ' · ' + format(datum.Margin, '.0%') + ' con el ' + format(datum.share, '.0%') + ' de la venta'"
+          },
+          "limit": {
+            "signal": "width - 230"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontStyle": {
+            "value": "italic"
+          },
+          "fill": {
+            "value": "#5b6672"
+          }
+        }
+      }
     }
   ]
 }
