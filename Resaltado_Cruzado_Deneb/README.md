@@ -8,9 +8,12 @@ en los dos sentidos:
 - **Un clic en otro visual resalta aquí su parte.** La barra completa queda en gris
   claro, la parte resaltada se dibuja encima y la etiqueta dice «$1.0M de $2.2M».
 
-Resaltar es la interacción por defecto de Power BI. Para que un clic filtre en vez
-de resaltar, se cambia en **Formato › Editar interacciones**, o en el spec con
-`pbiCrossFilterApply`.
+Resaltar es la interacción por defecto de Power BI. Para que un clic filtre, selecciona
+el visual y ve a la cinta **Format → Edit interactions** (Formato → Editar interacciones).
+Sobre cada uno de los demás visuales aparecen tres iconos: filtro, resaltado y ninguno.
+Quien edite el PBIP a mano lo encuentra en `page.json` → `visualInteractions`, con
+`DataFilter`, `HighlightFilter` o `NoFilter`. Desde el spec, `pbiCrossFilterApply`
+también filtra.
 
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/resaltado-cruzado-deneb>
