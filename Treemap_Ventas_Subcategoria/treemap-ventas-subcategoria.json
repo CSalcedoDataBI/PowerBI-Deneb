@@ -108,7 +108,7 @@
     },
     {
       "name": "STATE_CrossFilter",
-      "description": "Click on a tile filters the report by its subcategory, a click on a category header by the whole category (Ctrl or Shift adds); a click elsewhere clears it.",
+      "description": "Click on a tile filters the report by its subcategory, a click on a category header by the whole category; a click elsewhere clears it.",
       "value": [],
       "on": [
         {
@@ -117,7 +117,7 @@
             "type": "mouseup",
             "markname": "leaf"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['__1__'] == '\" + datum.Item + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['__1__'] == '\" + datum.Item + \"'\")"
         },
         {
           "events": {
@@ -125,7 +125,7 @@
             "type": "mouseup",
             "markname": "catFrame"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['__0__'] == '\" + datum.Category + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['__0__'] == '\" + datum.Category + \"'\")"
         },
         {
           "events": {
