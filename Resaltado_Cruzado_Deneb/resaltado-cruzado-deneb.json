@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Ventas por subcategoría que filtran a los demás visuales con un clic (filtrado cruzado) y muestran la parte que resalta otro visual (resaltado cruzado). Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/filtrado-cruzado-resaltado-deneb",
+  "description": "Ventas por subcategoría que resaltan los demás visuales con un clic y muestran la parte que resalta otro visual (resaltado cruzado, cross-highlight). Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/resaltado-cruzado-deneb",
   "usermeta": {
     "deneb": {
       "build": "2.0.1.0",
@@ -17,8 +17,8 @@
       "dataPointLimit": 50
     },
     "information": {
-      "name": "Filtrado cruzado y resaltado en Deneb 2",
-      "description": "Ventas por subcategoría que filtran la página con un clic y dibujan la parte que resalta otro visual. Autor: Cristobal Salcedo Beltrán.",
+      "name": "Resaltado cruzado (cross-highlight) en Deneb 2",
+      "description": "Ventas por subcategoría que resaltan los demás visuales con un clic y dibujan la parte que resalta otro visual. Autor: Cristobal Salcedo Beltrán.",
       "author": "Cristobal Salcedo Beltrán",
       "uuid": "bff83c10-8c7b-4b62-a455-9a0a417a70a4",
       "generated": "2026-12-03T00:47:39.000Z",
@@ -176,7 +176,7 @@
   ],
   "title": {
     "text": "Ventas por subcategoría",
-    "subtitle": "Clic en una barra: filtra la página · clic en otro visual: resalta su parte aquí",
+    "subtitle": "Clic en un país: resalta su parte en cada barra · clic en una barra: resalta los países",
     "anchor": "start",
     "fontSize": 14,
     "subtitleFontSize": 11,

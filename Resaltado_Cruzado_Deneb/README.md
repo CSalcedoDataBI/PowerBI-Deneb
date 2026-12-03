@@ -1,14 +1,19 @@
-# Filtrado cruzado y resaltado en Deneb 2
+# Resaltado cruzado (cross-highlight) en Deneb 2
 
-Ventas por subcategoría que responden como un visual nativo:
+Ventas por subcategoría que responden como un visual nativo, con resaltado cruzado
+en los dos sentidos:
 
-- **Un clic en una barra filtra el resto de la página** (filtrado cruzado).
-- **Un clic en otro visual resalta aquí su parte** (resaltado cruzado). La barra
-  completa queda en gris claro, la parte resaltada se dibuja encima y la etiqueta
-  dice «$1.0M de $2.2M».
+- **Un clic en una barra resalta los demás visuales.** En el gráfico de países queda en
+  color lo que vende cada uno de esa subcategoría.
+- **Un clic en otro visual resalta aquí su parte.** La barra completa queda en gris
+  claro, la parte resaltada se dibuja encima y la etiqueta dice «$1.0M de $2.2M».
+
+Resaltar es la interacción por defecto de Power BI. Para que un clic filtre en vez
+de resaltar, se cambia en **Formato › Editar interacciones**, o en el spec con
+`pbiCrossFilterApply`.
 
 Ficha con vista previa en vivo:
-<https://csalcedodatabi.com/deneb/filtrado-cruzado-resaltado-deneb>
+<https://csalcedodatabi.com/deneb/resaltado-cruzado-deneb>
 
 ![Resaltado de México](preview.png)
 
@@ -22,8 +27,8 @@ escribe en el visual al guardar el PBIP. Vega-Lite 6.4.3.
 
 | | Qué se enciende | Qué lee el spec |
 |---|---|---|
-| Filtrado cruzado | Interactividad › selección, modo simple | `__selected__` por fila (`on`, `off`, `neutral`), y el parámetro `__select__` |
-| Resaltado cruzado | Interactividad › resaltado **y** Project setup › Dataset › **Highlight value** en `Total Sales` | `Total Sales__highlight`: la parte resaltada de cada fila |
+| Clic en una barra (selección) | Interactividad › selección, modo simple | `__selected__` por fila (`on`, `off`, `neutral`), y el parámetro `__select__` |
+| Clic en otro visual (resaltado) | Interactividad › resaltado **y** Project setup › Dataset › **Highlight value** en `Total Sales` | `Total Sales__highlight`: la parte resaltada de cada fila |
 
 Si alguna fila trae un `__highlight` distinto de su total, hay un resaltado activo.
 Entonces la barra total baja a 25 % de opacidad y la parte resaltada se pinta encima.
@@ -50,9 +55,9 @@ dibuja y encender **Highlight value**.
 
 | | |
 |---|---|
-| `filtrado-cruzado-resaltado-deneb.json` | La plantilla para importar en Deneb |
+| `resaltado-cruzado-deneb.json` | La plantilla para importar en Deneb |
 | `pbip/` | El informe en texto, contra el modelo Contoso Retail (2023–2024), con el gráfico nativo de países que provoca el resaltado |
-| `Filtrado_Cruzado_Resaltado_Deneb.zip` | Todo lo anterior, empaquetado |
+| `Resaltado_Cruzado_Deneb.zip` | Todo lo anterior, empaquetado |
 
 El modelo se refresca desde el repositorio público SampleDataSets, sin credenciales.
 
