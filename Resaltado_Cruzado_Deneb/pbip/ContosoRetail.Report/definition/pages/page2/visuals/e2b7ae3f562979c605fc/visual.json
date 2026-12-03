@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e2b7ae3f562979c605fc",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 1000,
+    "height": 672,
+    "width": 744,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "SubCategoryName"
+                }
+              },
+              "queryRef": "DimProduct.SubCategoryName",
+              "nativeQueryRef": "SubCategoryName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Sales"
+                }
+              },
+              "queryRef": "_Measures.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"description\": \"¿Cuánto de cada subcategoría vende México? Un clic en una barra resalta los demás visuales. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/resaltado-cruzado-deneb\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"padding\": {\n    \"top\": 8,\n    \"right\": 16,\n    \"bottom\": 8,\n    \"left\": 8\n  },\n  \"transform\": [\n    {\n      \"filter\": \"isValid(datum[''Total Sales''])\"\n    },\n    {\n      \"calculate\": \"datum[''Total Sales'']\",\n      \"as\": \"ventas\"\n    },\n    {\n      \"calculate\": \"!isDefined(datum[''Total Sales__highlight'']) ? datum.ventas : isValid(datum[''Total Sales__highlight'']) ? datum[''Total Sales__highlight''] : 0\",\n      \"as\": \"resaltado\"\n    },\n    {\n      \"calculate\": \"datum.resaltado !== datum.ventas ? 1 : 0\",\n      \"as\": \"difiere\"\n    },\n    {\n      \"calculate\": \"abs(datum.ventas)\",\n      \"as\": \"valorAbs\"\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"max\",\n          \"field\": \"difiere\",\n          \"as\": \"hayResaltado\"\n        },\n        {\n          \"op\": \"sum\",\n          \"field\": \"ventas\",\n          \"as\": \"totalVentas\"\n        },\n        {\n          \"op\": \"mean\",\n          \"field\": \"ventas\",\n          \"as\": \"media\"\n        },\n        {\n          \"op\": \"count\",\n          \"as\": \"n\"\n        },\n        {\n          \"op\": \"max\",\n          \"field\": \"valorAbs\",\n          \"as\": \"maxAbs\"\n        }\n      ]\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"rank\",\n          \"as\": \"puesto\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"ventas\",\n          \"order\": \"descending\"\n        }\n      ]\n    },\n    {\n      \"calculate\": \"datum.maxAbs >= 1e6 ? 1e6 : datum.maxAbs >= 1e4 ? 1e3 : 1\",\n      \"as\": \"unidad\"\n    },\n    {\n      \"calculate\": \"datum.unidad === 1 || datum.maxAbs / datum.unidad >= 100 ? 0 : 1\",\n      \"as\": \"decimales\"\n    },\n    {\n      \"calculate\": \"datum.unidad === 1 ? pbiFormat(datum.ventas, datum[''Total Sales__format'']) : pbiFormat(datum.ventas, datum[''Total Sales__format''], {value: datum.unidad, precision: datum.decimales})\",\n      \"as\": \"total\"\n    },\n    {\n      \"calculate\": \"datum.unidad === 1 ? pbiFormat(datum.resaltado, datum[''Total Sales__format'']) : pbiFormat(datum.resaltado, datum[''Total Sales__format''], {value: datum.unidad, precision: datum.decimales})\",\n      \"as\": \"parte\"\n    },\n    {\n      \"calculate\": \"datum.hayResaltado === 1 ? datum.parte + '' de '' + datum.total : datum.total\",\n      \"as\": \"etiqueta\"\n    },\n    {\n      \"calculate\": \"pbiFormat(datum.ventas / datum.totalVentas, ''0.0%'')\",\n      \"as\": \"shareOfTotal\"\n    },\n    {\n      \"calculate\": \"datum.hayResaltado === 1 ? pbiFormat(datum.resaltado / datum.ventas, ''0.0%'') : ''sin resaltado''\",\n      \"as\": \"highlightShare\"\n    },\n    {\n      \"calculate\": \"datum.puesto + '' de '' + datum.n\",\n      \"as\": \"puestoTexto\"\n    },\n    {\n      \"calculate\": \"''Media: '' + (datum.unidad === 1 ? pbiFormat(datum.media, datum[''Total Sales__format'']) : pbiFormat(datum.media, datum[''Total Sales__format''], {value: datum.unidad, precision: datum.decimales}))\",\n      \"as\": \"mediaEtiqueta\"\n    }\n  ],\n  \"title\": {\n    \"text\": \"Ventas por subcategoría\",\n    \"subtitle\": \"Clic en un país: resalta su parte en cada barra · clic en una barra: resalta los países\",\n    \"anchor\": \"start\",\n    \"fontSize\": 14,\n    \"subtitleFontSize\": 11,\n    \"color\": \"#1F2328\",\n    \"subtitleColor\": \"#5F6670\",\n    \"offset\": 22\n  },\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"SubCategoryName\",\n      \"type\": \"nominal\",\n      \"sort\": {\n        \"field\": \"ventas\",\n        \"op\": \"max\",\n        \"order\": \"descending\"\n      },\n      \"axis\": {\n        \"title\": null,\n        \"domain\": false,\n        \"ticks\": false,\n        \"labelFontSize\": 12,\n        \"labelColor\": \"#3B3F45\",\n        \"labelPadding\": 8,\n        \"labelLimit\": 240\n      }\n    }\n  },\n  \"layer\": [\n    {\n      \"name\": \"Mark_Annotation_Media\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.puesto === 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#8A8F98\",\n        \"strokeDash\": [\n          4,\n          3\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"media\",\n          \"type\": \"quantitative\",\n          \"axis\": null,\n          \"scale\": {\n            \"zero\": true,\n            \"nice\": false\n          }\n        },\n        \"y\": {\n          \"value\": 0\n        },\n        \"y2\": {\n          \"value\": {\n            \"expr\": \"height\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_Total\",\n      \"params\": [\n        {\n          \"name\": \"__select__\",\n          \"select\": {\n            \"type\": \"point\",\n            \"on\": \"click\",\n            \"clear\": false\n          }\n        }\n      ],\n      \"mark\": {\n        \"type\": \"bar\",\n        \"color\": \"#2F6B9A\",\n        \"cornerRadiusEnd\": 3,\n        \"height\": {\n          \"band\": 0.7\n        },\n        \"cursor\": \"pointer\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"ventas\",\n          \"type\": \"quantitative\",\n          \"axis\": null,\n          \"scale\": {\n            \"zero\": true,\n            \"nice\": false\n          }\n        },\n        \"opacity\": {\n          \"condition\": [\n            {\n              \"test\": \"datum.hayResaltado === 1\",\n              \"value\": 0.25\n            },\n            {\n              \"test\": \"datum.__selected__ === ''off''\",\n              \"value\": 0.3\n            }\n          ],\n          \"value\": 1\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"SubCategoryName\",\n            \"type\": \"nominal\",\n            \"title\": \"Subcategoría\"\n          },\n          {\n            \"field\": \"total\",\n            \"type\": \"nominal\",\n            \"title\": \"Ventas\"\n          },\n          {\n            \"field\": \"shareOfTotal\",\n            \"type\": \"nominal\",\n            \"title\": \"Peso en el total\"\n          },\n          {\n            \"field\": \"puestoTexto\",\n            \"type\": \"nominal\",\n            \"title\": \"Puesto\"\n          },\n          {\n            \"field\": \"highlightShare\",\n            \"type\": \"nominal\",\n            \"title\": \"Parte resaltada\"\n          }\n        ]\n      }\n    },\n    {\n      \"name\": \"Mark_Highlight\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.hayResaltado === 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"bar\",\n        \"color\": \"#2F6B9A\",\n        \"cornerRadiusEnd\": 3,\n        \"height\": {\n          \"band\": 0.7\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"resaltado\",\n          \"type\": \"quantitative\"\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_Annotation_MediaTexto_Halo\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.puesto === 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"bottom\",\n        \"dx\": 4,\n        \"fontSize\": 11,\n        \"color\": \"#FFFFFF\",\n        \"stroke\": \"#FFFFFF\",\n        \"strokeWidth\": 7,\n        \"strokeJoin\": \"round\",\n        \"strokeOpacity\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"media\",\n          \"type\": \"quantitative\"\n        },\n        \"y\": {\n          \"value\": -2\n        },\n        \"text\": {\n          \"field\": \"mediaEtiqueta\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_Annotation_MediaTexto\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.puesto === 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"bottom\",\n        \"dx\": 4,\n        \"fontSize\": 11,\n        \"color\": \"#5F6670\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"media\",\n          \"type\": \"quantitative\"\n        },\n        \"y\": {\n          \"value\": -2\n        },\n        \"text\": {\n          \"field\": \"mediaEtiqueta\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_Label_Halo\",\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"dx\": 6,\n        \"fontSize\": 12,\n        \"color\": \"#FFFFFF\",\n        \"stroke\": \"#FFFFFF\",\n        \"strokeWidth\": 7,\n        \"strokeJoin\": \"round\",\n        \"strokeOpacity\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"ventas\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"etiqueta\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_Label\",\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"dx\": 6,\n        \"fontSize\": 12,\n        \"color\": \"#3B3F45\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"ventas\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"etiqueta\",\n          \"type\": \"nominal\"\n        }\n      }\n    }\n  ],\n  \"config\": {\n    \"view\": {\n      \"stroke\": null\n    }\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"view\": {\"stroke\": null}}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "enableIncrementalDataUpdates": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "incrementalUpdateThreshold": {
+              "expr": {
+                "Literal": {
+                  "Value": "5000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"SubCategoryName\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Total Sales\":{\"highlight\":true,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":false,\"names\":false}}'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "662D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "734D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
