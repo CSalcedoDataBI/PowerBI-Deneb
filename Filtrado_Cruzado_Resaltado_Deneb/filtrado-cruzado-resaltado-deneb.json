@@ -20,8 +20,8 @@
       "name": "Filtrado cruzado y resaltado en Deneb 2",
       "description": "Ventas por subcategoría que filtran la página con un clic y dibujan la parte que resalta otro visual. Autor: Cristobal Salcedo Beltrán.",
       "author": "Cristobal Salcedo Beltrán",
-      "uuid": "986781e4-9b7b-4bd8-9d8d-7468dd651c09",
-      "generated": "2026-12-03T00:07:32.000Z",
+      "uuid": "bff83c10-8c7b-4b62-a455-9a0a417a70a4",
+      "generated": "2026-12-03T00:47:39.000Z",
       "previewImageBase64PNG": ""
     },
     "config": "{\n  \"view\": {\n    \"stroke\": null\n  }\n}",
@@ -92,6 +92,10 @@
       "as": "difiere"
     },
     {
+      "calculate": "abs(datum.ventas)",
+      "as": "valorAbs"
+    },
+    {
       "joinaggregate": [
         {
           "op": "max",
@@ -111,6 +115,11 @@
         {
           "op": "count",
           "as": "n"
+        },
+        {
+          "op": "max",
+          "field": "valorAbs",
+          "as": "maxAbs"
         }
       ]
     },
@@ -129,15 +138,19 @@
       ]
     },
     {
-      "calculate": "abs(datum.ventas) >= 1e6 ? 1e6 : abs(datum.ventas) >= 1e4 ? 1e3 : 1",
+      "calculate": "datum.maxAbs >= 1e6 ? 1e6 : datum.maxAbs >= 1e4 ? 1e3 : 1",
       "as": "unidad"
     },
     {
-      "calculate": "datum.unidad === 1 ? pbiFormat(datum.ventas, datum['__dataset.1____format']) : pbiFormat(datum.ventas, datum['__dataset.1____format'], {value: datum.unidad, precision: 1})",
+      "calculate": "datum.unidad === 1 || datum.maxAbs / datum.unidad >= 100 ? 0 : 1",
+      "as": "decimales"
+    },
+    {
+      "calculate": "datum.unidad === 1 ? pbiFormat(datum.ventas, datum['__dataset.1____format']) : pbiFormat(datum.ventas, datum['__dataset.1____format'], {value: datum.unidad, precision: datum.decimales})",
       "as": "total"
     },
     {
-      "calculate": "datum.unidad === 1 ? pbiFormat(datum.resaltado, datum['__dataset.1____format']) : pbiFormat(datum.resaltado, datum['__dataset.1____format'], {value: datum.unidad, precision: 1})",
+      "calculate": "datum.unidad === 1 ? pbiFormat(datum.resaltado, datum['__dataset.1____format']) : pbiFormat(datum.resaltado, datum['__dataset.1____format'], {value: datum.unidad, precision: datum.decimales})",
       "as": "parte"
     },
     {
@@ -157,7 +170,7 @@
       "as": "puestoTexto"
     },
     {
-      "calculate": "'Media: ' + pbiFormat(datum.media, datum['__dataset.1____format'], {value: 1e6, precision: 1})",
+      "calculate": "'Media: ' + (datum.unidad === 1 ? pbiFormat(datum.media, datum['__dataset.1____format']) : pbiFormat(datum.media, datum['__dataset.1____format'], {value: datum.unidad, precision: datum.decimales}))",
       "as": "mediaEtiqueta"
     }
   ],
@@ -192,6 +205,41 @@
     }
   },
   "layer": [
+    {
+      "name": "Mark_Annotation_Media",
+      "transform": [
+        {
+          "filter": "datum.puesto === 1"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#8A8F98",
+        "strokeDash": [
+          4,
+          3
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "media",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "zero": true,
+            "nice": false
+          }
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": {
+            "expr": "height"
+          }
+        }
+      }
+    },
     {
       "name": "Mark_Total",
       "params": [
@@ -288,19 +336,23 @@
       }
     },
     {
-      "name": "Mark_Annotation_Media",
+      "name": "Mark_Annotation_MediaTexto_Halo",
       "transform": [
         {
           "filter": "datum.puesto === 1"
         }
       ],
       "mark": {
-        "type": "rule",
-        "color": "#8A8F98",
-        "strokeDash": [
-          4,
-          3
-        ]
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 4,
+        "fontSize": 11,
+        "color": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 7,
+        "strokeJoin": "round",
+        "strokeOpacity": 1
       },
       "encoding": {
         "x": {
@@ -308,12 +360,11 @@
           "type": "quantitative"
         },
         "y": {
-          "value": 0
+          "value": -2
         },
-        "y2": {
-          "value": {
-            "expr": "height"
-          }
+        "text": {
+          "field": "mediaEtiqueta",
+          "type": "nominal"
         }
       }
     },
@@ -342,6 +393,30 @@
         },
         "text": {
           "field": "mediaEtiqueta",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "Mark_Label_Halo",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "color": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 7,
+        "strokeJoin": "round",
+        "strokeOpacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "ventas",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "etiqueta",
           "type": "nominal"
         }
       }
