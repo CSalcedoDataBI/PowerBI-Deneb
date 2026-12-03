@@ -181,7 +181,7 @@
     },
     {
       "name": "STATE_CrossFilter",
-      "description": "Click on a node filters the report by that node (Ctrl or Shift adds to the selection); a click elsewhere clears it.",
+      "description": "Click on a node filters the report by that node; a click elsewhere clears it.",
       "value": [],
       "on": [
         {
@@ -190,7 +190,7 @@
             "type": "mouseup",
             "markname": "node"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['\" + UI_Stages[datum.stage].field + \"'] == '\" + datum.name + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['\" + UI_Stages[datum.stage].field + \"'] == '\" + datum.name + \"'\")"
         },
         {
           "events": {
@@ -198,7 +198,7 @@
             "type": "mouseup",
             "markname": "nodeLabel"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['\" + UI_Stages[datum.stage].field + \"'] == '\" + datum.name + \"'\", {limit: 100, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['\" + UI_Stages[datum.stage].field + \"'] == '\" + datum.name + \"'\")"
         },
         {
           "events": {
