@@ -183,7 +183,7 @@
     },
     {
       "name": "STATE_CrossFilter",
-      "description": "Click on a vertex filters the report by that category (Ctrl or Shift adds); a click elsewhere clears it.",
+      "description": "Click on a vertex filters the report by that category; a click elsewhere clears it.",
       "value": [],
       "on": [
         {
@@ -192,7 +192,7 @@
             "type": "mouseup",
             "markname": "vertex"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['__0__'] == '\" + datum.Category + \"'\", {limit: 50, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['__0__'] == '\" + datum.Category + \"'\")"
         },
         {
           "events": {
