@@ -20,8 +20,8 @@
       "name": "Segmentador de medidas con parámetro de campo",
       "description": "Barras por categoría con la medida que elige un segmentador (parámetro de campo); cada medida llega con su nombre y su formato. Autor: Cristobal Salcedo Beltrán.",
       "author": "Cristobal Salcedo Beltrán",
-      "uuid": "a8f54fa2-3823-4444-8466-84354de8bf64",
-      "generated": "2026-12-03T00:07:32.000Z",
+      "uuid": "c0d49f4c-97de-48f9-9144-1a27b9becc0f",
+      "generated": "2026-12-03T00:47:39.000Z",
       "previewImageBase64PNG": ""
     },
     "config": "{\n  \"view\": {\n    \"stroke\": null\n  }\n}",
@@ -96,6 +96,10 @@
       "filter": "isValid(datum.valor)"
     },
     {
+      "calculate": "abs(datum.valor)",
+      "as": "valorAbs"
+    },
+    {
       "joinaggregate": [
         {
           "op": "mean",
@@ -105,6 +109,11 @@
         {
           "op": "count",
           "as": "n"
+        },
+        {
+          "op": "max",
+          "field": "valorAbs",
+          "as": "maxAbs"
         }
       ]
     },
@@ -123,15 +132,19 @@
       ]
     },
     {
-      "calculate": "abs(datum.valor) >= 1e6 ? 1e6 : abs(datum.valor) >= 1e4 ? 1e3 : 1",
+      "calculate": "datum.maxAbs >= 1e6 ? 1e6 : datum.maxAbs >= 1e4 ? 1e3 : 1",
       "as": "unidad"
     },
     {
-      "calculate": "indexof(datum.formato, '%') >= 0 || datum.unidad === 1 ? pbiFormat(datum.valor, datum.formato) : pbiFormat(datum.valor, datum.formato, {value: datum.unidad, precision: abs(datum.valor) / datum.unidad >= 100 ? 0 : 1})",
+      "calculate": "datum.unidad === 1 || datum.maxAbs / datum.unidad >= 100 ? 0 : 1",
+      "as": "decimales"
+    },
+    {
+      "calculate": "indexof(datum.formato, '%') >= 0 || datum.unidad === 1 ? pbiFormat(datum.valor, datum.formato) : pbiFormat(datum.valor, datum.formato, {value: datum.unidad, precision: datum.decimales})",
       "as": "etiqueta"
     },
     {
-      "calculate": "'Media: ' + (indexof(datum.formato, '%') >= 0 || abs(datum.media) < 1e4 ? pbiFormat(datum.media, datum.formato) : pbiFormat(datum.media, datum.formato, {value: abs(datum.media) >= 1e6 ? 1e6 : 1e3, precision: 1}))",
+      "calculate": "'Media: ' + (indexof(datum.formato, '%') >= 0 || datum.unidad === 1 ? pbiFormat(datum.media, datum.formato) : pbiFormat(datum.media, datum.formato, {value: datum.unidad, precision: datum.decimales}))",
       "as": "mediaEtiqueta"
     },
     {
@@ -172,6 +185,41 @@
     }
   },
   "layer": [
+    {
+      "name": "Mark_Annotation_Media",
+      "transform": [
+        {
+          "filter": "datum.puesto === 1"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#8A8F98",
+        "strokeDash": [
+          4,
+          3
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "media",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "zero": true,
+            "nice": false
+          }
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": {
+            "expr": "height"
+          }
+        }
+      }
+    },
     {
       "name": "Mark_Bar",
       "params": [
@@ -246,19 +294,23 @@
       }
     },
     {
-      "name": "Mark_Annotation_Media",
+      "name": "Mark_Annotation_MediaTexto_Halo",
       "transform": [
         {
           "filter": "datum.puesto === 1"
         }
       ],
       "mark": {
-        "type": "rule",
-        "color": "#8A8F98",
-        "strokeDash": [
-          4,
-          3
-        ]
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 4,
+        "fontSize": 11,
+        "color": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 7,
+        "strokeJoin": "round",
+        "strokeOpacity": 1
       },
       "encoding": {
         "x": {
@@ -266,12 +318,11 @@
           "type": "quantitative"
         },
         "y": {
-          "value": 0
+          "value": -2
         },
-        "y2": {
-          "value": {
-            "expr": "height"
-          }
+        "text": {
+          "field": "mediaEtiqueta",
+          "type": "nominal"
         }
       }
     },
@@ -300,6 +351,30 @@
         },
         "text": {
           "field": "mediaEtiqueta",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "Mark_Label_Halo",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "color": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 7,
+        "strokeJoin": "round",
+        "strokeOpacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "xEtiqueta",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "etiqueta",
           "type": "nominal"
         }
       }
