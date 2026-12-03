@@ -1,0 +1,54 @@
+table Medida
+	lineageTag: 315e724d-4a9d-4c6b-95ca-f44cf86656c2
+
+	column Medida
+		lineageTag: 5a19ba62-aaeb-4623-a047-307c670eecc3
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Medida Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Medida Fields'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medida Fields'
+		isHidden
+		lineageTag: 14d64379-766f-40d4-8acc-a53b36e1c73c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Medida Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medida Order'
+		isHidden
+		formatString: 0
+		lineageTag: c0b2eaca-50ea-474a-b2a5-0a5bb07b4b33
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medida = calculated
+		mode: import
+		source =
+				{
+				    ("Ventas", NAMEOF('_Measures'[Total Sales]), 0),
+				    ("Margen %", NAMEOF('_Measures'[Margin %]), 1),
+				    ("Pedidos", NAMEOF('_Measures'[Orders]), 2),
+				    ("Ticket medio", NAMEOF('_Measures'[Average Order Value]), 3)
+				}
+
