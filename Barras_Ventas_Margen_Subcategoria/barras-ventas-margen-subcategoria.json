@@ -169,7 +169,7 @@
     },
     {
       "name": "STATE_CrossFilter",
-      "description": "Click on a segment filters the report by its subcategory, a click on a category name by the whole category (Ctrl or Shift adds); a click elsewhere clears it.",
+      "description": "Click on a segment filters the report by its subcategory, a click on a category name by the whole category; a click elsewhere clears it.",
       "value": [],
       "on": [
         {
@@ -178,7 +178,7 @@
             "type": "mouseup",
             "markname": "segment"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['__dataset.1__'] == '\" + datum.Item + \"'\", {limit: 50, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['__dataset.1__'] == '\" + datum.Item + \"'\")"
         },
         {
           "events": {
@@ -186,7 +186,7 @@
             "type": "mouseup",
             "markname": "catName"
           },
-          "update": "pbiCrossFilterApply(event, \"datum['__dataset.0__'] == '\" + datum.Category + \"'\", {limit: 50, multiSelect: ['ctrl', 'shift']})"
+          "update": "pbiCrossFilterApply(event, \"datum['__dataset.0__'] == '\" + datum.Category + \"'\")"
         },
         {
           "events": {
