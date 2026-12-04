@@ -1,0 +1,346 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5870520c758a67dec2c8",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 1000,
+    "height": 672,
+    "width": 1232,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Property": "Description",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStore"
+                    }
+                  }
+                }
+              },
+              "queryRef": "DimStore.Description",
+              "nativeQueryRef": "Description"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Property": "Total Sales",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Metric.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"none\",\n    \"contains\": \"padding\"\n  },\n  \"description\": \"Desviación frente a la mediana: una barra por fila que sale de la tienda típica (la mediana de todas) hacia la derecha si vende más y hacia la izquierda si vende menos. Responde quién está por encima o por debajo de lo normal, y cuánto. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/desviacion-mediana-tiendas\",\n  \"signals\": [\n    {\n      \"name\": \"BRAND_Colors\",\n      \"description\": \"Palette of the visual: good and bad change, the reference, the neutral marks and the text tones.\",\n      \"value\": {\n        \"good\": \"#2e7d32\",\n        \"bad\": \"#c62828\",\n        \"neutral\": \"#8a94a0\",\n        \"track\": \"#d5dae0\",\n        \"accent\": \"#3a7ca5\",\n        \"signal\": \"#c2410c\",\n        \"run\": \"#7c3aed\",\n        \"band\": \"#eef4f9\",\n        \"text\": \"#1f2933\",\n        \"muted\": \"#5b6672\",\n        \"surface\": \"#ffffff\"\n      }\n    },\n    {\n      \"name\": \"UI_Format\",\n      \"description\": \"Number format of labels, axis and tooltip (Power BI format string; pbiFormatAutoUnit adds K or M) and the polarity of the measure: sentiment 1 = higher is better, -1 = lower is better (a cost).\",\n      \"value\": {\n        \"value\": \"#,0.0\",\n        \"sentiment\": 1\n      }\n    },\n    {\n      \"name\": \"UI_LabelPrefix\",\n      \"description\": \"Text removed from the start of every row name to save room (the store names all start with it); empty keeps the names whole.\",\n      \"value\": \"Contoso \"\n    },\n    {\n      \"name\": \"LAYOUT_Margin\",\n      \"description\": \"Free space around the plot: top holds the headline, left the row names, right the gap %, bottom the value axis.\",\n      \"update\": \"{top: width < 640 ? 108 : 48, right: 52, bottom: 40, left: width < 640 ? 8 : clamp(width * 0.3, 140, 320)}\"\n    },\n    {\n      \"name\": \"LAYOUT_PlotWidth\",\n      \"description\": \"Width left for the plot once the margins are taken.\",\n      \"update\": \"max(80, width - LAYOUT_Margin.left - LAYOUT_Margin.right)\"\n    },\n    {\n      \"name\": \"LAYOUT_PlotHeight\",\n      \"description\": \"Height left for the plot once the margins are taken.\",\n      \"update\": \"max(60, height - LAYOUT_Margin.top - LAYOUT_Margin.bottom)\"\n    },\n    {\n      \"name\": \"INTERNAL_Ref\",\n      \"description\": \"The median of every row (the typical row) with the lowest and highest value, read from the reference dataset.\",\n      \"update\": \"data(''reference'')[0] || {median: 0, lo: 0, hi: 1, n: 0}\"\n    },\n    {\n      \"name\": \"INTERNAL_XTicks\",\n      \"description\": \"Value-axis labels: the real minimum and maximum (counting the median) plus three values between.\",\n      \"update\": \"width < 640 ? [INTERNAL_Ref.lo, INTERNAL_Ref.median, INTERNAL_Ref.hi] : [INTERNAL_Ref.lo, INTERNAL_Ref.lo + (INTERNAL_Ref.hi - INTERNAL_Ref.lo) * 0.25, INTERNAL_Ref.lo + (INTERNAL_Ref.hi - INTERNAL_Ref.lo) * 0.5, INTERNAL_Ref.lo + (INTERNAL_Ref.hi - INTERNAL_Ref.lo) * 0.75, INTERNAL_Ref.hi]\"\n    },\n    {\n      \"name\": \"STATE_Hover\",\n      \"description\": \"Row under the pointer: its bar darkens.\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@deviationBar:pointerover\",\n          \"update\": \"datum.Cat\"\n        },\n        {\n          \"events\": \"@deviationBar:pointerout\",\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"STATE_Selected\",\n      \"description\": \"Clicked row: it keeps its colour while the others fade and the report is filtered by it.\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@deviationBar:mouseup\",\n          \"update\": \"datum.Cat\"\n        },\n        {\n          \"events\": {\n            \"source\": \"view\",\n            \"type\": \"mouseup\",\n            \"filter\": [\n              \"!event.item || event.item.mark.name != ''deviationBar''\"\n            ]\n          },\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"STATE_CrossFilter\",\n      \"description\": \"Click on a bar filters the report by its row; a click elsewhere clears it.\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@deviationBar:mouseup\",\n          \"update\": \"pbiCrossFilterApply(event, \\\"datum[''Description''] == ''\\\" + replace(datum.Cat, \\\"''\\\", \\\"\\\\\\\\''\\\") + \\\"''\\\")\"\n        },\n        {\n          \"events\": {\n            \"source\": \"view\",\n            \"type\": \"mouseup\",\n            \"filter\": [\n              \"!event.item || event.item.mark.name != ''deviationBar''\"\n            ]\n          },\n          \"update\": \"pbiCrossFilterClear()\"\n        }\n      ]\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"rows\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"Cat\",\n          \"expr\": \"datum[''Description''] + ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Value\",\n          \"expr\": \"toNumber(datum[''Total Sales''])\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.Value) && isFinite(datum.Value)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Label\",\n          \"expr\": \"UI_LabelPrefix && indexof(datum.Cat, UI_LabelPrefix) === 0 ? substring(datum.Cat, length(UI_LabelPrefix)) : datum.Cat\"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\n            \"median\",\n            \"sum\",\n            \"count\"\n          ],\n          \"fields\": [\n            \"Value\",\n            \"Value\",\n            \"Value\"\n          ],\n          \"as\": [\n            \"median\",\n            \"total\",\n            \"n\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"gap\",\n          \"expr\": \"datum.Value - datum.median\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"gapPct\",\n          \"expr\": \"datum.median ? datum.gap / abs(datum.median) : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"good\",\n          \"expr\": \"UI_Format.sentiment * datum.gap >= 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"above\",\n          \"expr\": \"datum.gap > 0 ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"share\",\n          \"expr\": \"datum.total ? datum.Value / datum.total : 0\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"Value\",\n            \"order\": \"descending\"\n          },\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"rank\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"reference\",\n      \"source\": \"rows\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"max\",\n            \"min\",\n            \"max\",\n            \"count\",\n            \"sum\",\n            \"argmax\"\n          ],\n          \"fields\": [\n            \"median\",\n            \"Value\",\n            \"Value\",\n            \"Value\",\n            \"above\",\n            \"Value\"\n          ],\n          \"as\": [\n            \"median\",\n            \"vmin\",\n            \"vmax\",\n            \"n\",\n            \"aboveCount\",\n            \"best\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"lo\",\n          \"expr\": \"min(datum.vmin, datum.median)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"hi\",\n          \"expr\": \"max(datum.vmax, datum.median)\"\n        }\n      ]\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"y\",\n      \"type\": \"band\",\n      \"domain\": {\n        \"data\": \"rows\",\n        \"field\": \"Label\",\n        \"sort\": {\n          \"field\": \"Value\",\n          \"op\": \"max\",\n          \"order\": \"descending\"\n        }\n      },\n      \"range\": [\n        0,\n        {\n          \"signal\": \"LAYOUT_PlotHeight\"\n        }\n      ],\n      \"paddingInner\": {\n        \"signal\": \"width < 640 ? 0.62 : 0.25\"\n      },\n      \"paddingOuter\": {\n        \"signal\": \"width < 640 ? 1.2 : 0.15\"\n      }\n    },\n    {\n      \"name\": \"x\",\n      \"type\": \"linear\",\n      \"domain\": {\n        \"signal\": \"[INTERNAL_Ref.lo, INTERNAL_Ref.hi]\"\n      },\n      \"range\": [\n        0,\n        {\n          \"signal\": \"LAYOUT_PlotWidth\"\n        }\n      ],\n      \"nice\": false,\n      \"zero\": false\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"text\",\n      \"name\": \"headline\",\n      \"from\": {\n        \"data\": \"reference\"\n      },\n      \"interactive\": true,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 8\n          },\n          \"y\": {\n            \"value\": 16\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"width < 640 ? split(replace(datum.n ? datum.aboveCount + '' de '' + datum.n + '' por encima de la tienda típica ('' + pbiFormatAutoUnit(datum.median, UI_Format.value) + '') · la mejor, '' + datum.best.Label + '', vende '' + format(datum.median ? datum.best.Value / datum.median : 0, ''.1f'') + '' veces la típica'' : '''', regexp(''(.{1,'' + floor((width - 16) / 9) + ''})( |$)'', ''g''), ''$1\\\\n''), ''\\\\n'') : datum.n ? datum.aboveCount + '' de '' + datum.n + '' por encima de la tienda típica ('' + pbiFormatAutoUnit(datum.median, UI_Format.value) + '') · la mejor, '' + datum.best.Label + '', vende '' + format(datum.median ? datum.best.Value / datum.median : 0, ''.1f'') + '' veces la típica'' : ''''\"\n          },\n          \"lineHeight\": {\n            \"value\": 15\n          },\n          \"limit\": {\n            \"signal\": \"width - 16\"\n          },\n          \"fontSize\": {\n            \"signal\": \"width < 640 ? 11 : 12\"\n          },\n          \"fontStyle\": {\n            \"value\": \"italic\"\n          },\n          \"fill\": {\n            \"signal\": \"BRAND_Colors.muted\"\n          },\n          \"tooltip\": {\n            \"signal\": \"datum.n ? datum.aboveCount + '' de '' + datum.n + '' por encima de la tienda típica ('' + pbiFormatAutoUnit(datum.median, UI_Format.value) + '') · la mejor, '' + datum.best.Label + '', vende '' + format(datum.median ? datum.best.Value / datum.median : 0, ''.1f'') + '' veces la típica'' : ''''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"group\",\n      \"name\": \"plot\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"LAYOUT_Margin.left\"\n          },\n          \"y\": {\n            \"signal\": \"LAYOUT_Margin.top\"\n          },\n          \"width\": {\n            \"signal\": \"LAYOUT_PlotWidth\"\n          },\n          \"height\": {\n            \"signal\": \"LAYOUT_PlotHeight\"\n          }\n        }\n      },\n      \"axes\": [\n        {\n          \"orient\": \"bottom\",\n          \"scale\": \"x\",\n          \"values\": {\n            \"signal\": \"INTERNAL_XTicks\"\n          },\n          \"grid\": true,\n          \"gridDash\": [\n            2,\n            3\n          ],\n          \"labelOverlap\": true,\n          \"labelFlush\": true,\n          \"title\": \"Ventas\",\n          \"titlePadding\": 6,\n          \"encode\": {\n            \"labels\": {\n              \"update\": {\n                \"text\": {\n                  \"signal\": \"(INTERNAL_Ref.hi >= 1e6 ? format(datum.value / 1e6, ''.2f'') + '' M'' : INTERNAL_Ref.hi >= 1e3 ? format(datum.value / 1e3, '',.0f'') + '' K'' : format(datum.value, '',.0f''))\"\n                }\n              }\n            }\n          }\n        },\n        {\n          \"orient\": \"left\",\n          \"scale\": \"y\",\n          \"domain\": false,\n          \"ticks\": false,\n          \"labelPadding\": 8,\n          \"labelFontSize\": {\n            \"signal\": \"bandwidth(''y'') < 14 ? 10 : 12\"\n          },\n          \"labelColor\": \"#1f2933\",\n          \"labelLimit\": {\n            \"signal\": \"LAYOUT_Margin.left - 16\"\n          },\n          \"encode\": {\n            \"labels\": {\n              \"update\": {\n                \"text\": {\n                  \"signal\": \"width < 640 ? '''' : datum.label\"\n                }\n              }\n            }\n          }\n        }\n      ],\n      \"marks\": [\n        {\n          \"type\": \"rect\",\n          \"name\": \"deviationBar\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"median\"\n              },\n              \"x2\": {\n                \"scale\": \"x\",\n                \"field\": \"Value\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Label\"\n              },\n              \"height\": {\n                \"scale\": \"y\",\n                \"band\": 1\n              },\n              \"fill\": {\n                \"signal\": \"datum.good ? BRAND_Colors.good : BRAND_Colors.bad\"\n              },\n              \"fillOpacity\": {\n                \"signal\": \"(STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3) * (STATE_Hover === datum.Cat ? 1 : 0.8)\"\n              },\n              \"cornerRadius\": {\n                \"value\": 2\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              },\n              \"tooltip\": {\n                \"signal\": \"{''title'': datum.Cat, ''Ventas'': pbiFormatAutoUnit(datum.Value, UI_Format.value), ''Brecha frente a la típica'': (datum.gap >= 0 ? ''+'' : '''') + pbiFormatAutoUnit(datum.gap, UI_Format.value), ''Frente a la mediana'': ((datum.gapPct) >= 0 ? ''+'' : '''') + format(datum.gapPct, ''.0%''), ''Puesto'': datum.rank + '' de '' + datum.n, ''Cuota del total'': format(datum.share, ''.1%'')}\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"name\": \"Rule_MedianReference\",\n          \"from\": {\n            \"data\": \"reference\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"median\"\n              },\n              \"y\": {\n                \"value\": -6\n              },\n              \"y2\": {\n                \"signal\": \"LAYOUT_PlotHeight\"\n              },\n              \"stroke\": {\n                \"signal\": \"BRAND_Colors.text\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"medianLabel\",\n          \"from\": {\n            \"data\": \"reference\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"median\",\n                \"offset\": 4\n              },\n              \"y\": {\n                \"value\": -10\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.text\"\n              },\n              \"text\": {\n                \"signal\": \"''Tienda típica (mediana) '' + pbiFormatAutoUnit(datum.median, UI_Format.value)\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"name\": \"rowNameBack\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"signal\": \"width < 640 ? min(LAYOUT_PlotWidth + LAYOUT_Margin.right, length(datum.Label) * 5.6 + 6) : 0\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Label\",\n                \"offset\": -13\n              },\n              \"height\": {\n                \"value\": 12\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.surface\"\n              },\n              \"fillOpacity\": {\n                \"value\": 0.9\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"rowName\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Label\",\n                \"offset\": -2\n              },\n              \"baseline\": {\n                \"value\": \"bottom\"\n              },\n              \"fontSize\": {\n                \"value\": 9.5\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.text\"\n              },\n              \"text\": {\n                \"signal\": \"width < 640 ? datum.Label : ''''\"\n              },\n              \"limit\": {\n                \"signal\": \"LAYOUT_PlotWidth + LAYOUT_Margin.right - 4\"\n              },\n              \"opacity\": {\n                \"signal\": \"STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"gapLabel\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"LAYOUT_PlotWidth + 8\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Label\",\n                \"band\": 0.5\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"((datum.gapPct) >= 0 ? ''+'' : '''') + format(datum.gapPct, ''.0%'')\"\n              },\n              \"fontSize\": {\n                \"signal\": \"bandwidth(''y'') < 14 ? 10 : 11\"\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"signal\": \"datum.good ? BRAND_Colors.good : BRAND_Colors.bad\"\n              },\n              \"opacity\": {\n                \"signal\": \"STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3\"\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"text\",\n      \"name\": \"emptyState\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width / 2\"\n          },\n          \"y\": {\n            \"signal\": \"height / 2\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"length(data(''rows'')) ? '''' : ''Sin datos para este filtro''\"\n          },\n          \"fontSize\": {\n            \"value\": 13\n          },\n          \"fill\": {\n            \"signal\": \"BRAND_Colors.muted\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  }\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "enableIncrementalDataUpdates": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "incrementalUpdateThreshold": {
+              "expr": {
+                "Literal": {
+                  "Value": "5000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Description\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Total Sales\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cada barra sale de la mediana de las 24 tiendas físicas (2024) · clic en una barra para filtrar el informe'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'¿Qué tiendas venden por encima o por debajo de la tienda típica?'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f_desviacion_1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimDate",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Year"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2024L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "f_desviacion_2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimStore"
+              }
+            },
+            "Property": "Description"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimStore",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Description"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Online Store'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

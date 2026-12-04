@@ -1,0 +1,758 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v6.json",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "padding": 0,
+  "autosize": {
+    "type": "none",
+    "contains": "padding"
+  },
+  "description": "Mancuernas: dos puntos por fila, el año anterior hueco y el actual relleno, unidos por la barra del cambio y ordenados por cambio %. Responde quién creció y quién cayó frente al año anterior, y cuánto. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/mancuernas-ventas-ano-anterior",
+  "usermeta": {
+    "deneb": {
+      "build": "2.0.1.0",
+      "metaVersion": 2,
+      "provider": "vega",
+      "providerVersion": "6.4.0"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": true,
+      "selectionMode": "advanced",
+      "highlight": false,
+      "dataPointLimit": 250
+    },
+    "information": {
+      "name": "Mancuernas frente al año anterior",
+      "description": "Dumbbell Chart of Sales vs Prior Year. Pure Vega, no custom DAX. Ficha y vista previa en vivo: https://csalcedodatabi.com/deneb/mancuernas-ventas-ano-anterior. Autor: Cristobal Salcedo Beltrán.",
+      "author": "Cristobal Salcedo Beltrán",
+      "uuid": "22c37f39-2707-4668-a617-6c5d11f5ce5f",
+      "generated": "2026-12-04T00:00:00.000Z",
+      "previewImageBase64PNG": ""
+    },
+    "config": "{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"text\": {\n    \"font\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\"\n  },\n  \"axis\": {\n    \"labelFont\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\",\n    \"titleFont\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\",\n    \"labelFontSize\": 11,\n    \"titleFontSize\": 11,\n    \"titleFontWeight\": 600,\n    \"labelColor\": \"#5b6672\",\n    \"titleColor\": \"#3e4752\",\n    \"domainColor\": \"#c8ccd2\",\n    \"tickColor\": \"#c8ccd2\",\n    \"gridColor\": \"#eceff2\"\n  }\n}",
+    "datasets": {
+      "dataset": [
+        {
+          "key": "__dataset.0__",
+          "name": "SubCategoryName",
+          "description": "La fila: una mancuerna por valor (subcategoría, marca, tienda…).",
+          "type": "text",
+          "kind": "column",
+          "supportFieldConfiguration": {
+            "highlight": false,
+            "highlightStatus": false,
+            "highlightComparator": false,
+            "format": false,
+            "formatted": false,
+            "names": false
+          }
+        },
+        {
+          "key": "__dataset.1__",
+          "name": "Total Sales",
+          "description": "La medida del periodo actual: el punto relleno.",
+          "type": "numeric",
+          "kind": "measure",
+          "supportFieldConfiguration": {
+            "highlight": false,
+            "highlightStatus": false,
+            "highlightComparator": false,
+            "format": false,
+            "formatted": false,
+            "names": false
+          }
+        },
+        {
+          "key": "__dataset.2__",
+          "name": "Sales PY",
+          "description": "La misma medida en el año anterior: el punto hueco.",
+          "type": "numeric",
+          "kind": "measure",
+          "supportFieldConfiguration": {
+            "highlight": false,
+            "highlightStatus": false,
+            "highlightComparator": false,
+            "format": false,
+            "formatted": false,
+            "names": false
+          }
+        }
+      ]
+    }
+  },
+  "signals": [
+    {
+      "name": "BRAND_Colors",
+      "description": "Palette of the visual: good and bad change, the reference, the neutral marks and the text tones.",
+      "value": {
+        "good": "#2e7d32",
+        "bad": "#c62828",
+        "neutral": "#8a94a0",
+        "track": "#d5dae0",
+        "accent": "#3a7ca5",
+        "signal": "#c2410c",
+        "run": "#7c3aed",
+        "band": "#eef4f9",
+        "text": "#1f2933",
+        "muted": "#5b6672",
+        "surface": "#ffffff"
+      }
+    },
+    {
+      "name": "UI_Format",
+      "description": "Number format of labels, axis and tooltip (Power BI format string; pbiFormatAutoUnit adds K or M) and the polarity of the measure: sentiment 1 = higher is better, -1 = lower is better (a cost).",
+      "value": {
+        "value": "#,0.0",
+        "sentiment": 1
+      }
+    },
+    {
+      "name": "LAYOUT_Margin",
+      "description": "Free space around the plot: top holds the headline, left the row names, right the change %, bottom the value axis.",
+      "update": "{top: width < 640 ? 104 : 44, right: 64, bottom: 40, left: width < 640 ? 8 : clamp(width * 0.24, 132, 240)}"
+    },
+    {
+      "name": "LAYOUT_PlotWidth",
+      "description": "Width left for the plot once the margins are taken.",
+      "update": "max(80, width - LAYOUT_Margin.left - LAYOUT_Margin.right)"
+    },
+    {
+      "name": "LAYOUT_PlotHeight",
+      "description": "Height left for the plot once the margins are taken.",
+      "update": "max(60, height - LAYOUT_Margin.top - LAYOUT_Margin.bottom)"
+    },
+    {
+      "name": "INTERNAL_Range",
+      "description": "Lowest and highest value of both years, read from the range dataset.",
+      "update": "data('range')[0] || {lo: 0, hi: 1}"
+    },
+    {
+      "name": "INTERNAL_XTicks",
+      "description": "Value-axis labels: the real minimum and maximum of both years plus three values between (only the middle one on a narrow visual).",
+      "update": "width < 640 ? [INTERNAL_Range.lo, (INTERNAL_Range.lo + INTERNAL_Range.hi) / 2, INTERNAL_Range.hi] : [INTERNAL_Range.lo, INTERNAL_Range.lo + (INTERNAL_Range.hi - INTERNAL_Range.lo) * 0.25, INTERNAL_Range.lo + (INTERNAL_Range.hi - INTERNAL_Range.lo) * 0.5, INTERNAL_Range.lo + (INTERNAL_Range.hi - INTERNAL_Range.lo) * 0.75, INTERNAL_Range.hi]"
+    },
+    {
+      "name": "STATE_Hover",
+      "description": "Row under the pointer: its dots grow.",
+      "value": null,
+      "on": [
+        {
+          "events": "@dumbbellDot:pointerover, @connector:pointerover",
+          "update": "datum.Cat"
+        },
+        {
+          "events": "@dumbbellDot:pointerout, @connector:pointerout",
+          "update": "null"
+        }
+      ]
+    },
+    {
+      "name": "STATE_Selected",
+      "description": "Clicked row: it keeps its colour while the others fade and the report is filtered by it.",
+      "value": null,
+      "on": [
+        {
+          "events": "@dumbbellDot:mouseup, @connector:mouseup",
+          "update": "datum.Cat"
+        },
+        {
+          "events": {
+            "source": "view",
+            "type": "mouseup",
+            "filter": [
+              "!event.item || (event.item.mark.name != 'dumbbellDot' && event.item.mark.name != 'connector')"
+            ]
+          },
+          "update": "null"
+        }
+      ]
+    },
+    {
+      "name": "STATE_CrossFilter",
+      "description": "Click on a row filters the report by it; a click elsewhere clears it.",
+      "value": null,
+      "on": [
+        {
+          "events": "@dumbbellDot:mouseup, @connector:mouseup",
+          "update": "pbiCrossFilterApply(event, \"datum['__dataset.0__'] == '\" + replace(datum.Cat, \"'\", \"\\\\'\") + \"'\")"
+        },
+        {
+          "events": {
+            "source": "view",
+            "type": "mouseup",
+            "filter": [
+              "!event.item || (event.item.mark.name != 'dumbbellDot' && event.item.mark.name != 'connector')"
+            ]
+          },
+          "update": "pbiCrossFilterClear()"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "rows",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "Cat",
+          "expr": "datum['__dataset.0__'] + ''"
+        },
+        {
+          "type": "formula",
+          "as": "Cur",
+          "expr": "toNumber(datum['__dataset.1__'])"
+        },
+        {
+          "type": "formula",
+          "as": "Prev",
+          "expr": "toNumber(datum['__dataset.2__'])"
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Cur) && isFinite(datum.Cur) && isValid(datum.Prev) && isFinite(datum.Prev)"
+        },
+        {
+          "type": "formula",
+          "as": "delta",
+          "expr": "datum.Cur - datum.Prev"
+        },
+        {
+          "type": "formula",
+          "as": "pct",
+          "expr": "datum.Prev ? datum.delta / abs(datum.Prev) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "lo",
+          "expr": "min(datum.Cur, datum.Prev)"
+        },
+        {
+          "type": "formula",
+          "as": "hi",
+          "expr": "max(datum.Cur, datum.Prev)"
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "sum",
+            "count"
+          ],
+          "fields": [
+            "Cur",
+            "Cur"
+          ],
+          "as": [
+            "total",
+            "n"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "share",
+          "expr": "datum.total ? datum.Cur / datum.total : 0"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "Cur",
+            "order": "descending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rankCur"
+          ]
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "Prev",
+            "order": "descending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rankPrev"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "good",
+          "expr": "UI_Format.sentiment * datum.delta >= 0"
+        },
+        {
+          "type": "formula",
+          "as": "up",
+          "expr": "datum.delta > 0 ? 1 : 0"
+        }
+      ]
+    },
+    {
+      "name": "range",
+      "source": "rows",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "min",
+            "max"
+          ],
+          "fields": [
+            "lo",
+            "hi"
+          ],
+          "as": [
+            "lo",
+            "hi"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "summary",
+      "source": "rows",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum",
+            "count",
+            "argmax",
+            "argmin"
+          ],
+          "fields": [
+            "up",
+            "up",
+            "pct",
+            "pct"
+          ],
+          "as": [
+            "ups",
+            "n",
+            "best",
+            "worst"
+          ]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "rows",
+        "field": "Cat",
+        "sort": {
+          "field": "pct",
+          "op": "max",
+          "order": "descending"
+        }
+      },
+      "range": [
+        0,
+        {
+          "signal": "LAYOUT_PlotHeight"
+        }
+      ],
+      "paddingInner": {
+        "signal": "width < 640 ? 0.6 : 0.35"
+      },
+      "paddingOuter": 0.2
+    },
+    {
+      "name": "x",
+      "type": "linear",
+      "domain": {
+        "signal": "[INTERNAL_Range.lo - (INTERNAL_Range.hi - INTERNAL_Range.lo) * 0.03, INTERNAL_Range.hi + (INTERNAL_Range.hi - INTERNAL_Range.lo) * 0.03]"
+      },
+      "range": [
+        0,
+        {
+          "signal": "LAYOUT_PlotWidth"
+        }
+      ],
+      "nice": false,
+      "zero": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "name": "headline",
+      "from": {
+        "data": "summary"
+      },
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 8
+          },
+          "y": {
+            "value": 16
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "width < 640 ? split(replace(datum.n ? 'Crecieron ' + datum.ups + ' de ' + datum.n + ' · mayor subida: ' + datum.best.Cat + ' ' + ((datum.best.pct) >= 0 ? '+' : '') + format(datum.best.pct, '.1%') + (datum.worst.pct < 0 ? ' · mayor caída: ' + datum.worst.Cat + ' ' + ((datum.worst.pct) >= 0 ? '+' : '') + format(datum.worst.pct, '.1%') : ' · ninguna cayó') : '', regexp('(.{1,' + floor((width - 16) / 9) + '})( |$)', 'g'), '$1\\n'), '\\n') : datum.n ? 'Crecieron ' + datum.ups + ' de ' + datum.n + ' · mayor subida: ' + datum.best.Cat + ' ' + ((datum.best.pct) >= 0 ? '+' : '') + format(datum.best.pct, '.1%') + (datum.worst.pct < 0 ? ' · mayor caída: ' + datum.worst.Cat + ' ' + ((datum.worst.pct) >= 0 ? '+' : '') + format(datum.worst.pct, '.1%') : ' · ninguna cayó') : ''"
+          },
+          "lineHeight": {
+            "value": 15
+          },
+          "limit": {
+            "signal": "width - 16"
+          },
+          "fontSize": {
+            "signal": "width < 640 ? 11 : 12"
+          },
+          "fontStyle": {
+            "value": "italic"
+          },
+          "fill": {
+            "signal": "BRAND_Colors.muted"
+          },
+          "tooltip": {
+            "signal": "datum.n ? 'Crecieron ' + datum.ups + ' de ' + datum.n + ' · mayor subida: ' + datum.best.Cat + ' ' + ((datum.best.pct) >= 0 ? '+' : '') + format(datum.best.pct, '.1%') + (datum.worst.pct < 0 ? ' · mayor caída: ' + datum.worst.Cat + ' ' + ((datum.worst.pct) >= 0 ? '+' : '') + format(datum.worst.pct, '.1%') : ' · ninguna cayó') : ''"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "name": "plot",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "LAYOUT_Margin.left"
+          },
+          "y": {
+            "signal": "LAYOUT_Margin.top"
+          },
+          "width": {
+            "signal": "LAYOUT_PlotWidth"
+          },
+          "height": {
+            "signal": "LAYOUT_PlotHeight"
+          }
+        }
+      },
+      "axes": [
+        {
+          "orient": "bottom",
+          "scale": "x",
+          "values": {
+            "signal": "INTERNAL_XTicks"
+          },
+          "grid": true,
+          "gridDash": [
+            2,
+            3
+          ],
+          "labelOverlap": true,
+          "labelFlush": true,
+          "title": "Ventas",
+          "titlePadding": 6,
+          "encode": {
+            "labels": {
+              "update": {
+                "text": {
+                  "signal": "(INTERNAL_Range.hi >= 1e6 ? format(datum.value / 1e6, '.2f') + ' M' : INTERNAL_Range.hi >= 1e3 ? format(datum.value / 1e3, ',.0f') + ' K' : format(datum.value, ',.0f'))"
+                }
+              }
+            }
+          }
+        },
+        {
+          "orient": "left",
+          "scale": "y",
+          "domain": false,
+          "ticks": false,
+          "labelPadding": 8,
+          "labelFontSize": 12,
+          "labelColor": "#1f2933",
+          "labelLimit": {
+            "signal": "LAYOUT_Margin.left - 16"
+          },
+          "encode": {
+            "labels": {
+              "update": {
+                "text": {
+                  "signal": "width < 640 ? '' : datum.label"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "marks": [
+        {
+          "type": "text",
+          "name": "rowName",
+          "from": {
+            "data": "rows"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "scale": "y",
+                "field": "Cat",
+                "offset": -2
+              },
+              "baseline": {
+                "value": "bottom"
+              },
+              "fontSize": {
+                "value": 9.5
+              },
+              "fill": {
+                "signal": "BRAND_Colors.text"
+              },
+              "text": {
+                "signal": "width < 640 ? datum.Cat : ''"
+              },
+              "limit": {
+                "signal": "LAYOUT_PlotWidth + LAYOUT_Margin.right - 4"
+              },
+              "opacity": {
+                "signal": "STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3"
+              }
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "name": "connector",
+          "from": {
+            "data": "rows"
+          },
+          "encode": {
+            "update": {
+              "x": {
+                "scale": "x",
+                "field": "Prev"
+              },
+              "x2": {
+                "scale": "x",
+                "field": "Cur"
+              },
+              "y": {
+                "scale": "y",
+                "field": "Cat",
+                "band": 0.5
+              },
+              "stroke": {
+                "signal": "datum.good ? BRAND_Colors.good : BRAND_Colors.bad"
+              },
+              "strokeWidth": {
+                "signal": "STATE_Hover === datum.Cat ? 6 : 4"
+              },
+              "strokeCap": {
+                "value": "round"
+              },
+              "strokeOpacity": {
+                "signal": "(STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3) * 0.45"
+              },
+              "cursor": {
+                "value": "pointer"
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "name": "pyDot",
+          "from": {
+            "data": "rows"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "scale": "x",
+                "field": "Prev"
+              },
+              "y": {
+                "scale": "y",
+                "field": "Cat",
+                "band": 0.5
+              },
+              "size": {
+                "signal": "STATE_Hover === datum.Cat ? 150 : 100"
+              },
+              "fill": {
+                "signal": "BRAND_Colors.surface"
+              },
+              "stroke": {
+                "signal": "BRAND_Colors.neutral"
+              },
+              "strokeWidth": {
+                "value": 2
+              },
+              "opacity": {
+                "signal": "STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3"
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "name": "dumbbellDot",
+          "from": {
+            "data": "rows"
+          },
+          "encode": {
+            "update": {
+              "x": {
+                "scale": "x",
+                "field": "Cur"
+              },
+              "y": {
+                "scale": "y",
+                "field": "Cat",
+                "band": 0.5
+              },
+              "size": {
+                "signal": "STATE_Hover === datum.Cat ? 170 : 120"
+              },
+              "fill": {
+                "signal": "datum.good ? BRAND_Colors.good : BRAND_Colors.bad"
+              },
+              "stroke": {
+                "signal": "BRAND_Colors.surface"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "opacity": {
+                "signal": "STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3"
+              },
+              "cursor": {
+                "value": "pointer"
+              },
+              "tooltip": {
+                "signal": "{'title': datum.Cat, 'Ventas': pbiFormatAutoUnit(datum.Cur, UI_Format.value), 'Año anterior': pbiFormatAutoUnit(datum.Prev, UI_Format.value), 'Cambio': (datum.delta >= 0 ? '+' : '') + pbiFormatAutoUnit(datum.delta, UI_Format.value), 'Cambio %': ((datum.pct) >= 0 ? '+' : '') + format(datum.pct, '.1%'), 'Puesto': datum.rankCur + ' de ' + datum.n + (datum.rankCur != datum.rankPrev ? ' (antes ' + datum.rankPrev + ')' : ' (igual que antes)'), 'Cuota del total': format(datum.share, '.1%')}"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "changeLabel",
+          "from": {
+            "data": "rows"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "LAYOUT_PlotWidth + 10"
+              },
+              "y": {
+                "scale": "y",
+                "field": "Cat",
+                "band": 0.5
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "((datum.pct) >= 0 ? '+' : '') + format(datum.pct, '.1%')"
+              },
+              "fontSize": {
+                "value": 11
+              },
+              "fontWeight": {
+                "value": 600
+              },
+              "fill": {
+                "signal": "datum.good ? BRAND_Colors.good : BRAND_Colors.bad"
+              },
+              "opacity": {
+                "signal": "STATE_Selected === null || STATE_Selected === datum.Cat ? 1 : 0.3"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "legendNote",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "LAYOUT_PlotWidth"
+              },
+              "y": {
+                "value": -12
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "value": "○ año anterior   ● actual"
+              },
+              "fontSize": {
+                "value": 11
+              },
+              "fill": {
+                "signal": "BRAND_Colors.muted"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "emptyState",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "height / 2"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "length(data('rows')) ? '' : 'Sin datos para este filtro'"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fill": {
+            "signal": "BRAND_Colors.muted"
+          }
+        }
+      }
+    }
+  ]
+}
