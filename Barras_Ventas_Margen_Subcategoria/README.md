@@ -24,7 +24,7 @@ Cuando la pregunta es «quién vende más y quién no gana» en una jerarquía d
 
 ## Cómo está hecho
 
-Vega puro: una escala `band` ordena las categorías por venta y el transform `stack` apila sus subcategorías de mayor a menor dentro de cada barra. El color no es el único canal: la cifra lleva ▲ o ▼ y la subcategoría que pierde va en negrita. Un borde blanco separa los segmentos; el nombre y la cifra salen solo donde caben enteros y el resto se lee en el tooltip. Al final de cada barra van el total de la categoría y su margen %, calculado como margen bruto entre venta, no como media de porcentajes. Al pasar el cursor se resalta el segmento; el clic filtra el informe por esa subcategoría y el clic en el nombre de la categoría, por la categoría entera (Ctrl o Mayús suma). Hecho con Deneb 2.0.1 (Vega 6.4).
+Vega puro: una escala `band` ordena las categorías por venta y el transform `stack` apila sus subcategorías de mayor a menor dentro de cada barra. El color no es el único canal: la cifra lleva ▲ o ▼ y la subcategoría que pierde va en negrita. Un borde blanco separa los segmentos; el nombre y la cifra salen solo donde caben enteros y el resto se lee en el tooltip. Al final de cada barra van el total de la categoría y su margen %, calculado como margen bruto entre venta, no como media de porcentajes. Al pasar el cursor se resalta el segmento; el clic filtra el informe por esa subcategoría y el clic en el nombre de la categoría, por la categoría entera. Hecho con Deneb 2.0.1 (Vega 6.4).
 
 ## Los datos del ejemplo
 
