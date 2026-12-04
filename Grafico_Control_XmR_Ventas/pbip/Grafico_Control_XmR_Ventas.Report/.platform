@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Grafico_Control_XmR_Ventas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7b3e1a20-4c55-4f10-9d21-0a1b2c3d4e12"
+  }
+}

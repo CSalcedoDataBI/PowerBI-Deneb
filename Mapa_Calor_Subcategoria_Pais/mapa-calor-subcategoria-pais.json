@@ -1,0 +1,700 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v6.json",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "padding": 0,
+  "autosize": {
+    "type": "none",
+    "contains": "padding"
+  },
+  "description": "Mapa de calor: una celda por fila y columna, más oscura cuanto más pesa la fila dentro de su columna (su % de la columna: país o canal). Responde qué pesa más en cada columna y dónde una fila destaca frente a su peso medio. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/mapa-calor-subcategoria-pais",
+  "usermeta": {
+    "deneb": {
+      "build": "2.0.1.0",
+      "metaVersion": 2,
+      "provider": "vega",
+      "providerVersion": "6.4.0"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": true,
+      "selectionMode": "advanced",
+      "highlight": false,
+      "dataPointLimit": 250
+    },
+    "information": {
+      "name": "Mapa de calor de peso por columna",
+      "description": "Heatmap of Subcategory Share by Country. Pure Vega, no custom DAX. Ficha y vista previa en vivo: https://csalcedodatabi.com/deneb/mapa-calor-subcategoria-pais. Autor: Cristobal Salcedo Beltrán.",
+      "author": "Cristobal Salcedo Beltrán",
+      "uuid": "034f1b00-d9ab-4d1d-a979-c1c187706234",
+      "generated": "2026-12-04T00:00:00.000Z",
+      "previewImageBase64PNG": ""
+    },
+    "config": "{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"text\": {\n    \"font\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\"\n  },\n  \"axis\": {\n    \"labelFont\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\",\n    \"titleFont\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\",\n    \"labelFontSize\": 11,\n    \"titleFontSize\": 11,\n    \"titleFontWeight\": 600,\n    \"labelColor\": \"#5b6672\",\n    \"titleColor\": \"#3e4752\",\n    \"domainColor\": \"#c8ccd2\",\n    \"tickColor\": \"#c8ccd2\",\n    \"gridColor\": \"#eceff2\"\n  }\n}",
+    "datasets": {
+      "dataset": [
+        {
+          "key": "__dataset.0__",
+          "name": "SubCategoryName",
+          "description": "Las filas del mapa (subcategoría, producto…).",
+          "type": "text",
+          "kind": "column",
+          "supportFieldConfiguration": {
+            "highlight": false,
+            "highlightStatus": false,
+            "highlightComparator": false,
+            "format": false,
+            "formatted": false,
+            "names": false
+          }
+        },
+        {
+          "key": "__dataset.1__",
+          "name": "CountryName",
+          "description": "Las columnas del mapa (país, tienda, canal…). Cada columna suma 100 %.",
+          "type": "text",
+          "kind": "column",
+          "supportFieldConfiguration": {
+            "highlight": false,
+            "highlightStatus": false,
+            "highlightComparator": false,
+            "format": false,
+            "formatted": false,
+            "names": false
+          }
+        },
+        {
+          "key": "__dataset.2__",
+          "name": "Total Sales",
+          "description": "La medida de cada celda.",
+          "type": "numeric",
+          "kind": "measure",
+          "supportFieldConfiguration": {
+            "highlight": false,
+            "highlightStatus": false,
+            "highlightComparator": false,
+            "format": false,
+            "formatted": false,
+            "names": false
+          }
+        }
+      ]
+    }
+  },
+  "signals": [
+    {
+      "name": "BRAND_Colors",
+      "description": "Palette of the visual: good and bad change, the reference, the neutral marks and the text tones.",
+      "value": {
+        "good": "#2e7d32",
+        "bad": "#c62828",
+        "neutral": "#8a94a0",
+        "track": "#d5dae0",
+        "accent": "#3a7ca5",
+        "signal": "#c2410c",
+        "run": "#7c3aed",
+        "band": "#eef4f9",
+        "text": "#1f2933",
+        "muted": "#5b6672",
+        "surface": "#ffffff",
+        "low": "#f1f6fa",
+        "high": "#1f5f8b"
+      }
+    },
+    {
+      "name": "UI_Format",
+      "description": "Number format of the amounts in the tooltip (Power BI format string; pbiFormatAutoUnit adds K or M). The share is always a percentage. sentiment is kept for the house standard: the colour here is weight, not good or bad.",
+      "value": {
+        "value": "#,0.0",
+        "sentiment": 1
+      }
+    },
+    {
+      "name": "LAYOUT_Margin",
+      "description": "Free space around the grid: top holds the headline and the column names, left the row names, bottom the colour key.",
+      "update": "{top: width < 640 ? 166 : 72, right: 16, bottom: width < 640 ? 56 : 40, left: width < 640 ? 8 : clamp(width * 0.24, 132, 240)}"
+    },
+    {
+      "name": "LAYOUT_PlotWidth",
+      "description": "Width left for the plot once the margins are taken.",
+      "update": "max(80, width - LAYOUT_Margin.left - LAYOUT_Margin.right)"
+    },
+    {
+      "name": "LAYOUT_PlotHeight",
+      "description": "Height left for the plot once the margins are taken.",
+      "update": "max(60, height - LAYOUT_Margin.top - LAYOUT_Margin.bottom)"
+    },
+    {
+      "name": "INTERNAL_MaxShare",
+      "description": "Largest cell share, the dark end of the colour scale.",
+      "update": "data('summary')[0] ? data('summary')[0].maxShare : 1"
+    },
+    {
+      "name": "INTERNAL_MinShare",
+      "description": "Smallest cell share, the light end of the colour scale.",
+      "update": "data('summary')[0] ? data('summary')[0].minShare : 0"
+    },
+    {
+      "name": "STATE_Hover",
+      "description": "Cell under the pointer: it gets an outline.",
+      "value": null,
+      "on": [
+        {
+          "events": "@heatCell:pointerover",
+          "update": "datum.key"
+        },
+        {
+          "events": "@heatCell:pointerout",
+          "update": "null"
+        }
+      ]
+    },
+    {
+      "name": "STATE_Selected",
+      "description": "Clicked cell: it stays solid while the others fade and the report is filtered by its row and column.",
+      "value": null,
+      "on": [
+        {
+          "events": "@heatCell:mouseup",
+          "update": "datum.key"
+        },
+        {
+          "events": {
+            "source": "view",
+            "type": "mouseup",
+            "filter": [
+              "!event.item || event.item.mark.name != 'heatCell'"
+            ]
+          },
+          "update": "null"
+        }
+      ]
+    },
+    {
+      "name": "STATE_CrossFilter",
+      "description": "Click on a cell filters the report by its row and column; a click elsewhere clears it.",
+      "value": null,
+      "on": [
+        {
+          "events": "@heatCell:mouseup",
+          "update": "pbiCrossFilterApply(event, \"datum['__dataset.0__'] == '\" + replace(datum.Row, \"'\", \"\\\\'\") + \"' && datum['__dataset.1__'] == '\" + replace(datum.Col, \"'\", \"\\\\'\") + \"'\")"
+        },
+        {
+          "events": {
+            "source": "view",
+            "type": "mouseup",
+            "filter": [
+              "!event.item || event.item.mark.name != 'heatCell'"
+            ]
+          },
+          "update": "pbiCrossFilterClear()"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "rows",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "Row",
+          "expr": "datum['__dataset.0__'] + ''"
+        },
+        {
+          "type": "formula",
+          "as": "Col",
+          "expr": "datum['__dataset.1__'] + ''"
+        },
+        {
+          "type": "formula",
+          "as": "Value",
+          "expr": "toNumber(datum['__dataset.2__'])"
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Value) && isFinite(datum.Value)"
+        },
+        {
+          "type": "formula",
+          "as": "key",
+          "expr": "datum.Row + '|' + datum.Col"
+        },
+        {
+          "type": "joinaggregate",
+          "groupby": [
+            "Col"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "Value"
+          ],
+          "as": [
+            "colTotal"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "groupby": [
+            "Row"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "Value"
+          ],
+          "as": [
+            "rowTotal"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "Value"
+          ],
+          "as": [
+            "total"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "share",
+          "expr": "datum.colTotal ? datum.Value / datum.colTotal : 0"
+        },
+        {
+          "type": "formula",
+          "as": "avgShare",
+          "expr": "datum.total ? datum.rowTotal / datum.total : 0"
+        },
+        {
+          "type": "formula",
+          "as": "index",
+          "expr": "datum.avgShare ? datum.share / datum.avgShare : 0"
+        },
+        {
+          "type": "window",
+          "groupby": [
+            "Col"
+          ],
+          "sort": {
+            "field": "Value",
+            "order": "descending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rankInCol"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "summary",
+      "source": "rows",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "max",
+            "min",
+            "argmax",
+            "count"
+          ],
+          "fields": [
+            "share",
+            "share",
+            "index",
+            "Value"
+          ],
+          "as": [
+            "maxShare",
+            "minShare",
+            "standout",
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "summaryRows",
+      "source": "rows",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "Row"
+          ]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "band",
+      "domain": {
+        "data": "rows",
+        "field": "Col",
+        "sort": {
+          "field": "colTotal",
+          "op": "max",
+          "order": "descending"
+        }
+      },
+      "range": [
+        0,
+        {
+          "signal": "LAYOUT_PlotWidth"
+        }
+      ],
+      "paddingInner": 0.06
+    },
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "rows",
+        "field": "Row",
+        "sort": {
+          "field": "rowTotal",
+          "op": "max",
+          "order": "descending"
+        }
+      },
+      "range": [
+        0,
+        {
+          "signal": "LAYOUT_PlotHeight"
+        }
+      ],
+      "paddingInner": {
+        "signal": "width < 640 ? 0.5 : 0.08"
+      },
+      "paddingOuter": {
+        "signal": "width < 640 ? 0.6 : 0"
+      }
+    },
+    {
+      "name": "color",
+      "type": "linear",
+      "domain": {
+        "signal": "[INTERNAL_MinShare, INTERNAL_MaxShare]"
+      },
+      "range": {
+        "signal": "[BRAND_Colors.low, BRAND_Colors.high]"
+      },
+      "nice": false,
+      "zero": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "name": "headline",
+      "from": {
+        "data": "summary"
+      },
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 8
+          },
+          "y": {
+            "value": 16
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "width < 640 ? split(replace(datum.n ? 'Lo que más destaca: ' + datum.standout.Row + ' en ' + datum.standout.Col + ' · ' + format(datum.standout.share, '.1%') + ' de la columna, ' + format(datum.standout.index, '.1f') + ' veces su peso medio' : '', regexp('(.{1,' + floor((width - 16) / 9) + '})( |$)', 'g'), '$1\\n'), '\\n') : datum.n ? 'Lo que más destaca: ' + datum.standout.Row + ' en ' + datum.standout.Col + ' · ' + format(datum.standout.share, '.1%') + ' de la columna, ' + format(datum.standout.index, '.1f') + ' veces su peso medio' : ''"
+          },
+          "lineHeight": {
+            "value": 15
+          },
+          "limit": {
+            "signal": "width - 16"
+          },
+          "fontSize": {
+            "signal": "width < 640 ? 11 : 12"
+          },
+          "fontStyle": {
+            "value": "italic"
+          },
+          "fill": {
+            "signal": "BRAND_Colors.muted"
+          },
+          "tooltip": {
+            "signal": "datum.n ? 'Lo que más destaca: ' + datum.standout.Row + ' en ' + datum.standout.Col + ' · ' + format(datum.standout.share, '.1%') + ' de la columna, ' + format(datum.standout.index, '.1f') + ' veces su peso medio' : ''"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "name": "plot",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "LAYOUT_Margin.left"
+          },
+          "y": {
+            "signal": "LAYOUT_Margin.top"
+          },
+          "width": {
+            "signal": "LAYOUT_PlotWidth"
+          },
+          "height": {
+            "signal": "LAYOUT_PlotHeight"
+          }
+        }
+      },
+      "axes": [
+        {
+          "orient": "top",
+          "scale": "x",
+          "domain": false,
+          "ticks": false,
+          "labelPadding": 6,
+          "labelFontSize": {
+            "signal": "bandwidth('x') < 90 ? 10 : 11"
+          },
+          "labelFontWeight": 600,
+          "labelColor": "#1f2933",
+          "labelAngle": {
+            "signal": "width < 640 ? -60 : 0"
+          },
+          "labelAlign": {
+            "signal": "width < 640 ? 'left' : 'center'"
+          },
+          "labelBaseline": {
+            "signal": "width < 640 ? 'middle' : 'bottom'"
+          },
+          "labelLimit": {
+            "signal": "width < 640 ? 110 : bandwidth('x') + 4"
+          }
+        },
+        {
+          "orient": "left",
+          "scale": "y",
+          "domain": false,
+          "ticks": false,
+          "labelPadding": 8,
+          "labelFontSize": 12,
+          "labelColor": "#1f2933",
+          "labelLimit": {
+            "signal": "LAYOUT_Margin.left - 12"
+          },
+          "encode": {
+            "labels": {
+              "update": {
+                "text": {
+                  "signal": "width < 640 ? '' : datum.label"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "marks": [
+        {
+          "type": "text",
+          "name": "rowName",
+          "from": {
+            "data": "summaryRows"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "scale": "y",
+                "field": "Row",
+                "offset": -2
+              },
+              "baseline": {
+                "value": "bottom"
+              },
+              "fontSize": {
+                "value": 9.5
+              },
+              "fill": {
+                "signal": "BRAND_Colors.text"
+              },
+              "text": {
+                "signal": "width < 640 ? datum.Row : ''"
+              },
+              "limit": {
+                "signal": "LAYOUT_PlotWidth"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "heatCell",
+          "from": {
+            "data": "rows"
+          },
+          "encode": {
+            "update": {
+              "x": {
+                "scale": "x",
+                "field": "Col"
+              },
+              "width": {
+                "scale": "x",
+                "band": 1
+              },
+              "y": {
+                "scale": "y",
+                "field": "Row"
+              },
+              "height": {
+                "scale": "y",
+                "band": 1
+              },
+              "fill": {
+                "scale": "color",
+                "field": "share"
+              },
+              "cornerRadius": {
+                "value": 2
+              },
+              "stroke": {
+                "signal": "STATE_Hover === datum.key ? BRAND_Colors.text : 'transparent'"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "opacity": {
+                "signal": "STATE_Selected === null || STATE_Selected === datum.key ? 1 : 0.3"
+              },
+              "cursor": {
+                "value": "pointer"
+              },
+              "tooltip": {
+                "signal": "{'title': datum.Row + ' · ' + datum.Col, 'Ventas': pbiFormatAutoUnit(datum.Value, UI_Format.value), '% de la columna': format(datum.share, '.1%'), 'Peso medio de la fila': format(datum.avgShare, '.1%'), 'Frente a su peso medio': format(datum.index, '.2f') + ' veces', 'Puesto en el país': datum.rankInCol}"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "cellValue",
+          "from": {
+            "data": "rows"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "scale": "x",
+                "field": "Col",
+                "band": 0.5
+              },
+              "y": {
+                "scale": "y",
+                "field": "Row",
+                "band": 0.5
+              },
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "bandwidth('x') >= 36 && bandwidth('y') >= 12 ? format(datum.share, '.1%') : ''"
+              },
+              "fontSize": {
+                "signal": "bandwidth('y') < 16 ? 9 : 11"
+              },
+              "fill": {
+                "signal": "datum.share > INTERNAL_MinShare + (INTERNAL_MaxShare - INTERNAL_MinShare) * 0.5 ? BRAND_Colors.surface : BRAND_Colors.text"
+              },
+              "opacity": {
+                "signal": "STATE_Selected === null || STATE_Selected === datum.key ? 1 : 0.3"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "colorKey",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "width < 640 ? 8 - LAYOUT_Margin.left : 0"
+              },
+              "y": {
+                "signal": "LAYOUT_PlotHeight + 22"
+              },
+              "fontSize": {
+                "value": 11
+              },
+              "fill": {
+                "signal": "BRAND_Colors.muted"
+              },
+              "text": {
+                "signal": "width < 640 ? ['Cada columna suma 100 %', 'más oscuro = más peso (' + format(INTERNAL_MinShare, '.1%') + ' – ' + format(INTERNAL_MaxShare, '.1%') + ')'] : 'Cada columna suma 100 % · más oscuro = más peso en la columna (' + format(INTERNAL_MinShare, '.1%') + ' – ' + format(INTERNAL_MaxShare, '.1%') + ')'"
+              },
+              "lineHeight": {
+                "value": 14
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "emptyState",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "height / 2"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "length(data('rows')) ? '' : 'Sin datos para este filtro'"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fill": {
+            "signal": "BRAND_Colors.muted"
+          }
+        }
+      }
+    }
+  ]
+}

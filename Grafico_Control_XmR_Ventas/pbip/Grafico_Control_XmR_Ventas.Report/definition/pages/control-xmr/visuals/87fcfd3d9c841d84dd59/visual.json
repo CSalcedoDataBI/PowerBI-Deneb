@@ -1,0 +1,232 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "87fcfd3d9c841d84dd59",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 1000,
+    "height": 672,
+    "width": 1232,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Property": "YearMonth",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  }
+                }
+              },
+              "queryRef": "DimDate.YearMonth",
+              "nativeQueryRef": "YearMonth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Property": "Total Sales",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  }
+                }
+              },
+              "queryRef": "Metric.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"none\",\n    \"contains\": \"padding\"\n  },\n  \"description\": \"Gráfico de control XmR: cada mes como un valor individual, con la media y los límites naturales del proceso (media ± 2,66 × el rango móvil medio). Responde si el cambio de un mes es una señal o solo la variación de siempre. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/grafico-control-xmr-ventas\",\n  \"signals\": [\n    {\n      \"name\": \"BRAND_Colors\",\n      \"description\": \"Palette of the visual: good and bad change, the reference, the neutral marks and the text tones.\",\n      \"value\": {\n        \"good\": \"#2e7d32\",\n        \"bad\": \"#c62828\",\n        \"neutral\": \"#8a94a0\",\n        \"track\": \"#d5dae0\",\n        \"accent\": \"#3a7ca5\",\n        \"signal\": \"#c2410c\",\n        \"run\": \"#7c3aed\",\n        \"band\": \"#eef4f9\",\n        \"text\": \"#1f2933\",\n        \"muted\": \"#5b6672\",\n        \"surface\": \"#ffffff\"\n      }\n    },\n    {\n      \"name\": \"UI_Format\",\n      \"description\": \"Number format of labels, axis and tooltip (Power BI format string; pbiFormatAutoUnit adds K or M) and the polarity of the measure: sentiment 1 = higher is better, -1 = lower is better (a cost).\",\n      \"value\": {\n        \"value\": \"#,0.0\",\n        \"sentiment\": 1\n      }\n    },\n    {\n      \"name\": \"UI_Rules\",\n      \"description\": \"Detection rules of the chart: the sigma multiplier of the natural process limits (2.66 for XmR) and the run length that signals a shift (8 points on one side of the mean).\",\n      \"value\": {\n        \"limitFactor\": 2.66,\n        \"runLength\": 8\n      }\n    },\n    {\n      \"name\": \"LAYOUT_Margin\",\n      \"description\": \"Free space around the plot: top holds the headline, left the value axis, right the limit labels, bottom the months and years.\",\n      \"update\": \"{top: width < 640 ? 108 : 48, right: width < 640 ? 72 : 96, bottom: 48, left: width < 640 ? 44 : 64}\"\n    },\n    {\n      \"name\": \"LAYOUT_PlotWidth\",\n      \"description\": \"Width left for the plot once the margins are taken.\",\n      \"update\": \"max(80, width - LAYOUT_Margin.left - LAYOUT_Margin.right)\"\n    },\n    {\n      \"name\": \"LAYOUT_PlotHeight\",\n      \"description\": \"Height left for the plot once the margins are taken.\",\n      \"update\": \"max(60, height - LAYOUT_Margin.top - LAYOUT_Margin.bottom)\"\n    },\n    {\n      \"name\": \"INTERNAL_Stats\",\n      \"description\": \"Mean, average moving range and the natural process limits, read from the stats dataset.\",\n      \"update\": \"data(''stats'')[0] || {mean: 0, mrBar: 0, unpl: 1, lnpl: 0, lo: 0, hi: 1}\"\n    },\n    {\n      \"name\": \"INTERNAL_YTicks\",\n      \"description\": \"Value-axis labels: the real lowest and highest of points and limits plus three values between.\",\n      \"update\": \"[INTERNAL_Stats.lo, INTERNAL_Stats.lo + (INTERNAL_Stats.hi - INTERNAL_Stats.lo) * 0.25, INTERNAL_Stats.lo + (INTERNAL_Stats.hi - INTERNAL_Stats.lo) * 0.5, INTERNAL_Stats.lo + (INTERNAL_Stats.hi - INTERNAL_Stats.lo) * 0.75, INTERNAL_Stats.hi]\"\n    },\n    {\n      \"name\": \"STATE_Hover\",\n      \"description\": \"Month under the pointer: its point grows.\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@monthPoint:pointerover\",\n          \"update\": \"datum.YM\"\n        },\n        {\n          \"events\": \"@monthPoint:pointerout\",\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"STATE_Selected\",\n      \"description\": \"Clicked month: it stays solid while the others fade and the report is filtered by it.\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@monthPoint:mouseup\",\n          \"update\": \"datum.YM\"\n        },\n        {\n          \"events\": {\n            \"source\": \"view\",\n            \"type\": \"mouseup\",\n            \"filter\": [\n              \"!event.item || event.item.mark.name != ''monthPoint''\"\n            ]\n          },\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"STATE_CrossFilter\",\n      \"description\": \"Click on a month filters the report by it; a click elsewhere clears it.\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@monthPoint:mouseup\",\n          \"update\": \"pbiCrossFilterApply(event, \\\"datum[''YearMonth''] == ''\\\" + replace(datum.YM, \\\"''\\\", \\\"\\\\\\\\''\\\") + \\\"''\\\")\"\n        },\n        {\n          \"events\": {\n            \"source\": \"view\",\n            \"type\": \"mouseup\",\n            \"filter\": [\n              \"!event.item || event.item.mark.name != ''monthPoint''\"\n            ]\n          },\n          \"update\": \"pbiCrossFilterClear()\"\n        }\n      ]\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"rows\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"YM\",\n          \"expr\": \"datum[''YearMonth''] + ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Value\",\n          \"expr\": \"toNumber(datum[''Total Sales''])\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.Value) && isFinite(datum.Value) && length(datum.YM) >= 7\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"yr\",\n          \"expr\": \"toNumber(substring(datum.YM, 0, 4))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"mo\",\n          \"expr\": \"toNumber(substring(datum.YM, 5, 7))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"label\",\n          \"expr\": \"[''ene'',''feb'',''mar'',''abr'',''may'',''jun'',''jul'',''ago'',''sep'',''oct'',''nov'',''dic''][datum.mo - 1]\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"YM\"\n          },\n          \"ops\": [\n            \"row_number\",\n            \"lag\"\n          ],\n          \"fields\": [\n            null,\n            \"Value\"\n          ],\n          \"as\": [\n            \"idx\",\n            \"prevValue\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"mr\",\n          \"expr\": \"isValid(datum.prevValue) ? abs(datum.Value - datum.prevValue) : null\"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\n            \"mean\",\n            \"mean\",\n            \"min\",\n            \"max\"\n          ],\n          \"fields\": [\n            \"Value\",\n            \"mr\",\n            \"Value\",\n            \"Value\"\n          ],\n          \"as\": [\n            \"mean\",\n            \"mrBar\",\n            \"vmin\",\n            \"vmax\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"unpl\",\n          \"expr\": \"datum.mean + UI_Rules.limitFactor * datum.mrBar\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"lnpl\",\n          \"expr\": \"max(0, datum.mean - UI_Rules.limitFactor * datum.mrBar)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"side\",\n          \"expr\": \"datum.Value > datum.mean ? 1 : (datum.Value < datum.mean ? -1 : 0)\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"idx\"\n          },\n          \"ops\": [\n            \"sum\",\n            \"count\"\n          ],\n          \"fields\": [\n            \"side\",\n            \"side\"\n          ],\n          \"as\": [\n            \"runSum\",\n            \"runCount\"\n          ],\n          \"frame\": {\n            \"signal\": \"[1 - UI_Rules.runLength, 0]\"\n          }\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"runEnd\",\n          \"expr\": \"datum.runCount >= UI_Rules.runLength && abs(datum.runSum) >= UI_Rules.runLength ? 1 : 0\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"idx\"\n          },\n          \"ops\": [\n            \"max\"\n          ],\n          \"fields\": [\n            \"runEnd\"\n          ],\n          \"as\": [\n            \"inRun\"\n          ],\n          \"frame\": {\n            \"signal\": \"[0, UI_Rules.runLength - 1]\"\n          }\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"beyond\",\n          \"expr\": \"datum.Value > datum.unpl || datum.Value < datum.lnpl\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"status\",\n          \"expr\": \"datum.beyond ? ''Fuera de los límites'' : (datum.inRun ? ''Racha de '' + UI_Rules.runLength + '' meses del mismo lado de la media'' : ''Variación normal'')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"isSignal\",\n          \"expr\": \"datum.status != ''Variación normal'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"isBeyond\",\n          \"expr\": \"datum.beyond ? 1 : 0\"\n        }\n      ]\n    },\n    {\n      \"name\": \"stats\",\n      \"source\": \"rows\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"max\",\n            \"max\",\n            \"max\",\n            \"max\",\n            \"min\",\n            \"max\",\n            \"sum\",\n            \"sum\",\n            \"count\"\n          ],\n          \"fields\": [\n            \"mean\",\n            \"mrBar\",\n            \"unpl\",\n            \"lnpl\",\n            \"vmin\",\n            \"vmax\",\n            \"isSignal\",\n            \"isBeyond\",\n            \"Value\"\n          ],\n          \"as\": [\n            \"mean\",\n            \"mrBar\",\n            \"unpl\",\n            \"lnpl\",\n            \"vmin\",\n            \"vmax\",\n            \"signals\",\n            \"beyondCount\",\n            \"n\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"lo\",\n          \"expr\": \"min(datum.vmin, datum.lnpl)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"hi\",\n          \"expr\": \"max(datum.vmax, datum.unpl)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"legend\",\n      \"values\": [\n        {\n          \"i\": 0,\n          \"label\": \"fuera de los límites\",\n          \"color\": \"signal\"\n        },\n        {\n          \"i\": 1,\n          \"label\": \"racha\",\n          \"color\": \"run\"\n        },\n        {\n          \"i\": 2,\n          \"label\": \"variación normal\",\n          \"color\": \"accent\"\n        }\n      ]\n    },\n    {\n      \"name\": \"years\",\n      \"source\": \"rows\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"yr\"\n          ],\n          \"ops\": [\n            \"min\"\n          ],\n          \"fields\": [\n            \"YM\"\n          ],\n          \"as\": [\n            \"firstYM\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"x\",\n      \"type\": \"point\",\n      \"domain\": {\n        \"data\": \"rows\",\n        \"field\": \"YM\",\n        \"sort\": true\n      },\n      \"range\": [\n        0,\n        {\n          \"signal\": \"LAYOUT_PlotWidth\"\n        }\n      ],\n      \"padding\": 0.5\n    },\n    {\n      \"name\": \"y\",\n      \"type\": \"linear\",\n      \"domain\": {\n        \"signal\": \"[INTERNAL_Stats.lo - (INTERNAL_Stats.hi - INTERNAL_Stats.lo) * 0.05, INTERNAL_Stats.hi + (INTERNAL_Stats.hi - INTERNAL_Stats.lo) * 0.05]\"\n      },\n      \"range\": [\n        {\n          \"signal\": \"LAYOUT_PlotHeight\"\n        },\n        0\n      ],\n      \"nice\": false,\n      \"zero\": false\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"text\",\n      \"name\": \"headline\",\n      \"from\": {\n        \"data\": \"stats\"\n      },\n      \"interactive\": true,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 8\n          },\n          \"y\": {\n            \"value\": 16\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"width < 640 ? split(replace(datum.n ? (datum.signals ? datum.signals + '' de '' + datum.n + '' meses son señal ('' + datum.beyondCount + '' fuera de los límites) · el resto es la variación de siempre'' : ''Ningún mes es señal · los '' + datum.n + '' meses están dentro de la variación de siempre'') + (datum.n < 20 ? '' · pocos meses, límites provisionales'' : '''') : '''', regexp(''(.{1,'' + floor((width - 16) / 9) + ''})( |$)'', ''g''), ''$1\\\\n''), ''\\\\n'') : datum.n ? (datum.signals ? datum.signals + '' de '' + datum.n + '' meses son señal ('' + datum.beyondCount + '' fuera de los límites) · el resto es la variación de siempre'' : ''Ningún mes es señal · los '' + datum.n + '' meses están dentro de la variación de siempre'') + (datum.n < 20 ? '' · pocos meses, límites provisionales'' : '''') : ''''\"\n          },\n          \"lineHeight\": {\n            \"value\": 15\n          },\n          \"limit\": {\n            \"signal\": \"width - 16\"\n          },\n          \"fontSize\": {\n            \"signal\": \"width < 640 ? 11 : 12\"\n          },\n          \"fontStyle\": {\n            \"value\": \"italic\"\n          },\n          \"fill\": {\n            \"signal\": \"BRAND_Colors.muted\"\n          },\n          \"tooltip\": {\n            \"signal\": \"datum.n ? (datum.signals ? datum.signals + '' de '' + datum.n + '' meses son señal ('' + datum.beyondCount + '' fuera de los límites) · el resto es la variación de siempre'' : ''Ningún mes es señal · los '' + datum.n + '' meses están dentro de la variación de siempre'') + (datum.n < 20 ? '' · pocos meses, límites provisionales'' : '''') : ''''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"group\",\n      \"name\": \"plot\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"LAYOUT_Margin.left\"\n          },\n          \"y\": {\n            \"signal\": \"LAYOUT_Margin.top\"\n          },\n          \"width\": {\n            \"signal\": \"LAYOUT_PlotWidth\"\n          },\n          \"height\": {\n            \"signal\": \"LAYOUT_PlotHeight\"\n          }\n        }\n      },\n      \"axes\": [\n        {\n          \"orient\": \"left\",\n          \"scale\": \"y\",\n          \"values\": {\n            \"signal\": \"INTERNAL_YTicks\"\n          },\n          \"grid\": true,\n          \"gridDash\": [\n            2,\n            3\n          ],\n          \"domain\": false,\n          \"ticks\": false,\n          \"labelPadding\": 6,\n          \"encode\": {\n            \"labels\": {\n              \"update\": {\n                \"text\": {\n                  \"signal\": \"(INTERNAL_Stats.hi >= 1e6 ? format(datum.value / 1e6, ''.2f'') + '' M'' : INTERNAL_Stats.hi >= 1e3 ? format(datum.value / 1e3, '',.0f'') + '' K'' : format(datum.value, '',.0f''))\"\n                }\n              }\n            }\n          }\n        },\n        {\n          \"orient\": \"bottom\",\n          \"scale\": \"x\",\n          \"domain\": false,\n          \"ticks\": false,\n          \"labelPadding\": 6,\n          \"labelOverlap\": false,\n          \"encode\": {\n            \"labels\": {\n              \"update\": {\n                \"text\": {\n                  \"signal\": \"LAYOUT_PlotWidth / max(1, length(data(''rows''))) >= 30 || (toNumber(substring(datum.value, 5, 7)) - 1) % 3 == 0 ? [ ''ene'',''feb'',''mar'',''abr'',''may'',''jun'',''jul'',''ago'',''sep'',''oct'',''nov'',''dic'' ][toNumber(substring(datum.value, 5, 7)) - 1] : ''''\"\n                },\n                \"fontSize\": {\n                  \"signal\": \"LAYOUT_PlotWidth / max(1, length(data(''rows''))) < 30 ? 9 : 11\"\n                }\n              }\n            }\n          }\n        }\n      ],\n      \"marks\": [\n        {\n          \"type\": \"rect\",\n          \"name\": \"limitBand\",\n          \"from\": {\n            \"data\": \"stats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"x2\": {\n                \"signal\": \"LAYOUT_PlotWidth\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"unpl\"\n              },\n              \"y2\": {\n                \"scale\": \"y\",\n                \"field\": \"lnpl\"\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.band\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"name\": \"Rule_MeanLine\",\n          \"from\": {\n            \"data\": \"stats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"x2\": {\n                \"signal\": \"LAYOUT_PlotWidth\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"mean\"\n              },\n              \"stroke\": {\n                \"signal\": \"BRAND_Colors.muted\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"name\": \"Rule_UpperLimit\",\n          \"from\": {\n            \"data\": \"stats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"x2\": {\n                \"signal\": \"LAYOUT_PlotWidth\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"unpl\"\n              },\n              \"stroke\": {\n                \"signal\": \"BRAND_Colors.signal\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              },\n              \"strokeDash\": {\n                \"value\": [\n                  6,\n                  4\n                ]\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"name\": \"Rule_LowerLimit\",\n          \"from\": {\n            \"data\": \"stats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"x2\": {\n                \"signal\": \"LAYOUT_PlotWidth\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"lnpl\"\n              },\n              \"stroke\": {\n                \"signal\": \"BRAND_Colors.signal\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              },\n              \"strokeDash\": {\n                \"value\": [\n                  6,\n                  4\n                ]\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"limitLabels\",\n          \"from\": {\n            \"data\": \"stats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"LAYOUT_PlotWidth + 6\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"unpl\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.signal\"\n              },\n              \"text\": {\n                \"signal\": \"[''Límite sup.'', pbiFormatAutoUnit(datum.unpl, UI_Format.value)]\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"limitLabelsLow\",\n          \"from\": {\n            \"data\": \"stats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"LAYOUT_PlotWidth + 6\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"lnpl\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.signal\"\n              },\n              \"text\": {\n                \"signal\": \"[''Límite inf.'', pbiFormatAutoUnit(datum.lnpl, UI_Format.value)]\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"meanLabel\",\n          \"from\": {\n            \"data\": \"stats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"LAYOUT_PlotWidth + 6\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"mean\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.muted\"\n              },\n              \"text\": {\n                \"signal\": \"[''Media'', pbiFormatAutoUnit(datum.mean, UI_Format.value)]\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"line\",\n          \"name\": \"monthLine\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"YM\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Value\"\n              },\n              \"stroke\": {\n                \"signal\": \"BRAND_Colors.accent\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.75\n              },\n              \"strokeOpacity\": {\n                \"value\": 0.8\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"symbol\",\n          \"name\": \"monthPoint\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"YM\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Value\"\n              },\n              \"size\": {\n                \"signal\": \"(STATE_Hover === datum.YM ? 1.6 : 1) * (datum.isSignal ? 110 : 60)\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.beyond ? BRAND_Colors.signal : (datum.inRun ? BRAND_Colors.run : BRAND_Colors.accent)\"\n              },\n              \"stroke\": {\n                \"signal\": \"BRAND_Colors.surface\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              },\n              \"opacity\": {\n                \"signal\": \"STATE_Selected === null || STATE_Selected === datum.YM ? 1 : 0.3\"\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              },\n              \"tooltip\": {\n                \"signal\": \"{''title'': datum.label + '' '' + datum.yr, ''Ventas'': pbiFormatAutoUnit(datum.Value, UI_Format.value), ''Frente a la media'': ((datum.mean ? datum.Value / datum.mean - 1 : 0) >= 0 ? ''+'' : '''') + format(datum.mean ? datum.Value / datum.mean - 1 : 0, ''.1%''), ''Rango móvil (frente al mes anterior)'': isValid(datum.mr) ? pbiFormatAutoUnit(datum.mr, UI_Format.value) : ''—'', ''Límites naturales'': pbiFormatAutoUnit(datum.lnpl, UI_Format.value) + '' – '' + pbiFormatAutoUnit(datum.unpl, UI_Format.value), ''Lectura'': datum.status}\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"yearLabels\",\n          \"from\": {\n            \"data\": \"years\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"firstYM\"\n              },\n              \"y\": {\n                \"signal\": \"LAYOUT_PlotHeight + 30\"\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fontWeight\": {\n                \"value\": 700\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.text\"\n              },\n              \"text\": {\n                \"signal\": \"datum.yr + ''''\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"symbol\",\n          \"name\": \"legendDot\",\n          \"from\": {\n            \"data\": \"legend\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.i * (width < 640 ? LAYOUT_PlotWidth / 3 : 170) + 4\"\n              },\n              \"y\": {\n                \"value\": -16\n              },\n              \"size\": {\n                \"value\": 60\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors[datum.color]\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"legendNote\",\n          \"from\": {\n            \"data\": \"legend\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.i * (width < 640 ? LAYOUT_PlotWidth / 3 : 170) + 14\"\n              },\n              \"y\": {\n                \"value\": -16\n              },\n              \"limit\": {\n                \"signal\": \"width < 640 ? LAYOUT_PlotWidth / 3 - 14 : 156\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"signal\": \"BRAND_Colors.muted\"\n              },\n              \"text\": {\n                \"signal\": \"width < 640 ? [''fuera'', ''racha'', ''normal''][datum.i] : datum.i == 1 ? ''racha de '' + UI_Rules.runLength + '' meses'' : datum.label\"\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"text\",\n      \"name\": \"emptyState\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width / 2\"\n          },\n          \"y\": {\n            \"signal\": \"height / 2\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"length(data(''rows'')) ? '''' : ''Sin datos para este filtro''\"\n          },\n          \"fontSize\": {\n            \"value\": 13\n          },\n          \"fill\": {\n            \"signal\": \"BRAND_Colors.muted\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  }\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "enableIncrementalDataUpdates": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "incrementalUpdateThreshold": {
+              "expr": {
+                "Literal": {
+                  "Value": "5000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"YearMonth\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Total Sales\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ventas por mes con su media y los límites naturales (media ± 2,66 × el rango móvil medio) · clic en un mes para filtrar'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'¿El cambio de un mes es una señal o solo la variación de siempre?'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
