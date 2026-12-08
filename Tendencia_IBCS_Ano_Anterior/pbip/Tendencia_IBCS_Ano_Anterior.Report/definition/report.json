@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY25SU11",
@@ -30,7 +30,21 @@
     "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "htmlContent443BE3AD55E043BF878BED274D3A6865"
   ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU11",
+          "path": "BaseThemes/CY25SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
   "settings": {
     "useEnhancedTooltips": false
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }

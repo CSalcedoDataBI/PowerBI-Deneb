@@ -78,6 +78,8 @@ table Ventas
 		summarizeBy: none
 		sourceColumn: Month Date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Sales Amount valor'
 		dataType: double
 		isHidden
@@ -119,3 +121,4 @@ table Ventas
 					Origen
 
 	annotation PBI_ResultType = Table
+
