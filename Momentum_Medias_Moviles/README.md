@@ -26,13 +26,21 @@ Las 12 filas de 2019 de Contoso V2 (Sales Amount = Σ Quantity × Net Price), la
 
 El modelo es una sola tabla, `Ventas`, en línea (`#table` en M): no pide credenciales ni red, y Power BI la carga al abrir. Sustitúyela por tu modelo.
 
+## Dos idiomas
+
+El informe trae el mismo visual en dos páginas:
+
+- **«Español»**: meses en español (`ene '19`), leyenda «Real · Media 3 m · Media 6 m» y cifras en formato es-CO, con coma decimal y abreviadas en `mil` y `M` (`$35,5 M`). El spec arma esas etiquetas él mismo, así que salen igual aunque tu Power BI esté en inglés.
+- **«English»**: título, leyenda («Actual · 3-month average · 6-month average») y tooltips en inglés, cifras como `$35.5M`.
+
 ## Contenido
 
 | | |
 |---|---|
 | `momentum-medias-moviles.json` | La plantilla para importar en Deneb |
-| `pbip/` | El informe en texto: la portada «Thank You!!» y la página del visual |
-| `Momentum_Medias_Moviles.zip` | Todo lo anterior, empaquetado |
+| `pbip/` | El informe en texto: la portada «Thank You!!» y las páginas «Español» y «English» |
+| `social/` | Las imágenes del post: el gráfico en español y en inglés |
+| `Momentum_Medias_Moviles.zip` | El PBIP y la plantilla, empaquetados |
 
 ## Licencia
 
