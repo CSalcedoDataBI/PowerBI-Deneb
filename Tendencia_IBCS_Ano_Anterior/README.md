@@ -27,13 +27,21 @@ Datos **simulados**: un año que crece con sus temporadas, gana al anterior en d
 
 El modelo es una sola tabla, `Ventas`, en línea (`#table` en M): no pide credenciales ni red, y Power BI la carga al abrir. Sustitúyela por tu modelo.
 
+## Dos idiomas
+
+El informe trae el mismo visual en dos páginas:
+
+- **«Español»**: meses en español (`ene '19`, `may '19`) y cifras en formato es-CO, con coma decimal y abreviadas en `mil` y `M` (`$19,6 M`, `−605 mil`, `7,6%`). El spec arma esas etiquetas él mismo, así que salen igual aunque tu Power BI esté en inglés.
+- **«English»**: títulos y tooltips en inglés, cifras como `$19.6M` y `−605K`.
+
 ## Contenido
 
 | | |
 |---|---|
 | `ibcs-tendencia-ano-anterior.json` | La plantilla para importar en Deneb |
-| `pbip/` | El informe en texto: la portada «Thank You!!» y la página del visual |
-| `Tendencia_IBCS_Ano_Anterior.zip` | Todo lo anterior, empaquetado |
+| `pbip/` | El informe en texto: la portada «Thank You!!» y las páginas «Español» y «English» |
+| `social/` | Las imágenes del post: el gráfico en español y en inglés |
+| `Tendencia_IBCS_Ano_Anterior.zip` | El PBIP y la plantilla, empaquetados |
 
 ## Licencia
 
