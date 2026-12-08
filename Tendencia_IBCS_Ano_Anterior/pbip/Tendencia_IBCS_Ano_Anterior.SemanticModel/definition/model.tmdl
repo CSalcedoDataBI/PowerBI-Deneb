@@ -13,4 +13,3 @@ annotation PBI_ProTooling = ["DevMode"]
 annotation PBI_QueryOrder = ["Ventas"]
 
 ref table Ventas
-
