@@ -27,13 +27,21 @@ Las ventas de 2019 por país de Contoso V2 (9 series × 12 meses), las mismas qu
 
 El modelo es una sola tabla, `Ventas`, en línea (`#table` en M): no pide credenciales ni red, y Power BI la carga al abrir. Sustitúyela por tu modelo.
 
+## Dos idiomas
+
+El informe trae el mismo visual en dos páginas:
+
+- **«Español»**: meses en español (`ene '19`), países en español (`Estados Unidos`, `Reino Unido`) y cifras en formato es-CO, con coma decimal y abreviadas en `mil` y `M` (`$21,3 M`). El spec arma esas etiquetas él mismo, así que salen igual aunque tu Power BI esté en inglés. Las dos referencias se siguen fijando por el nombre que trae el dato (`United States`).
+- **«English»**: título, subtítulo y tooltips en inglés, cifras como `$21.3M`.
+
 ## Contenido
 
 | | |
 |---|---|
 | `benchmark-ventas-por-pais.json` | La plantilla para importar en Deneb |
-| `pbip/` | El informe en texto: la portada «Thank You!!» y la página del visual |
-| `Benchmark_Ventas_Por_Pais.zip` | Todo lo anterior, empaquetado |
+| `pbip/` | El informe en texto: la portada «Thank You!!» y las páginas «Español» y «English» |
+| `social/` | Las imágenes del post: el gráfico en español y en inglés |
+| `Benchmark_Ventas_Por_Pais.zip` | El PBIP y la plantilla, empaquetados |
 
 ## Licencia
 
