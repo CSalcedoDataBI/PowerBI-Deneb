@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "CY24SU05",
+      "name": "CY23SU04",
       "reportVersionAtImport": {
-        "visual": "1.8.90",
-        "report": "2.0.90",
-        "page": "1.3.90"
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
       },
       "type": "SharedResources"
     }
@@ -49,9 +49,30 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "CY24SU05",
-          "path": "BaseThemes/CY24SU05.json",
+          "name": "CY23SU04",
+          "path": "BaseThemes/CY23SU04.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Banda_CSalcedoDataBI.png",
+          "path": "Banda_CSalcedoDataBI.png",
+          "type": "Image"
+        },
+        {
+          "name": "foto8981243419023581.jpg",
+          "path": "foto8981243419023581.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "LinkedIn_Logo_(HC_Blue)6301627523644462.png",
+          "path": "LinkedIn_Logo_(HC_Blue)6301627523644462.png",
+          "type": "Image"
         }
       ]
     }
@@ -63,6 +84,5 @@
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
     "useDefaultAggregateDisplayName": true
-  },
-  "linguisticSchemaSyncVersion": 2
+  }
 }

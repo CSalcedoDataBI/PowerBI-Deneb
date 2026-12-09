@@ -5,6 +5,11 @@
       "page": "*",
       "rule": "T23,T29",
       "reason": "Fixed daily grain: the card is a 32-day window of daily closes (the data of the original template), so there is no year, quarter or month to pick and no year slicer to cut at."
+    },
+    {
+      "page": "*",
+      "rule": "T24,T25,T26,T30,T32,T33",
+      "reason": "Identical restore of the published 2023 .pbix (Tarjetas_Dinamicas_Tendencia_Deneb_VegaLite.pbix): its layout, axis, tooltip and Deneb interactivity settings are the look the community knows; Cristóbal, 2026-12-09: a published visual is restored identical, only the PAL logo becomes the CSalcedoDataBI one."
     }
   ]
 }

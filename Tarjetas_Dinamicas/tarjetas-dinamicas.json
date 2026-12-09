@@ -1,27 +1,25 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Tarjeta dinámica de una acción: precio actual, cambio en el periodo, línea diaria con su tendencia y un color que sigue la polaridad. Un clic en un día filtra el informe. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/tarjetas-dinamicas",
+  "description": "Tarjeta dinámica de una acción con su línea de tendencia. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/tarjetas-dinamicas",
   "usermeta": {
     "information": {
       "name": "Tarjeta dinámica con tendencia",
-      "description": "Tarjeta de una acción con el precio actual, el cambio en el periodo, la línea diaria con su tendencia y un color que sigue la polaridad. Autor: Cristobal Salcedo Beltrán.",
+      "description": "Tarjeta de una acción: el precio actual, la ganancia o pérdida del periodo en el encabezado, la línea diaria y su tendencia punteada, en verde si sube y en rojo si baja. Inspirada en el post de Brian Julius. Autor: Cristobal Salcedo Beltrán.",
       "author": "Cristobal Salcedo Beltrán"
     },
     "deneb": {
       "build": "1.7.1.0",
       "metaVersion": 1,
       "provider": "vegaLite",
-      "providerVersion": "5.20.1"
+      "providerVersion": "5.6.1"
     },
     "interactivity": {
       "tooltip": true,
       "contextMenu": true,
       "selection": true,
-      "selectionMode": "simple",
-      "highlight": false,
+      "highlight": true,
       "dataPointLimit": 50
     },
-    "config": "{\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"fill\": \"#F6F7F8\",\n    \"stroke\": null,\n    \"cornerRadius\": 10\n  },\n  \"padding\": {\n    \"left\": 8,\n    \"right\": 8,\n    \"top\": 4,\n    \"bottom\": 4\n  }\n}",
+    "config": "{\n  \"view\": {\"stroke\": \"transparent\"},\n  \"font\": \"Segoe UI\",\n  \"arc\": {},\n  \"area\": {\n    \"line\": true,\n    \"opacity\": 0.6\n  },\n  \"bar\": {},\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"path\": {},\n  \"point\": {\"filled\": true, \"size\": 75},\n  \"rect\": {},\n  \"shape\": {},\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#605E5C\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false,\n    \"labelColor\": \"#605E5C\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleColor\": \"#252423\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C6C4\",\n    \"gridDash\": [1, 5],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\"labelPadding\": 5},\n  \"axisY\": {\"labelPadding\": 10},\n  \"header\": {\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleFontSize\": 16,\n    \"titleColor\": \"#252423\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#605E5C\"\n  },\n  \"legend\": {\n    \"titleFont\": \"Segoe UI\",\n    \"titleFontWeight\": \"bold\",\n    \"titleColor\": \"#605E5C\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#605E5C\",\n    \"symbolType\": \"circle\",\n    \"symbolSize\": 75\n  }\n}",
     "dataset": [
       {
         "key": "__0__",
@@ -39,7 +37,7 @@
       },
       {
         "key": "__2__",
-        "name": "Price",
+        "name": "Price__Total",
         "description": "Precio de cierre del día",
         "kind": "measure",
         "type": "numeric"
@@ -49,86 +47,37 @@
   "data": {
     "name": "dataset"
   },
-  "params": [
-    {
-      "name": "DATA_stock",
-      "expr": "length(data('dataset')) ? data('dataset')[0]['__1__'] : ''"
-    },
-    {
-      "name": "DATA_min",
-      "expr": "length(data('dataset')) ? extent(pluck(data('dataset'), '__2__'))[0] : 0"
-    },
-    {
-      "name": "DATA_max",
-      "expr": "length(data('dataset')) ? extent(pluck(data('dataset'), '__2__'))[1] : 1"
-    },
-    {
-      "name": "DATA_polarity",
-      "value": 1
-    },
-    {
-      "name": "UI_Good",
-      "value": "#1A7F4B"
-    },
-    {
-      "name": "UI_Bad",
-      "value": "#B3261E"
-    }
-  ],
-  "title": {
-    "text": {
-      "expr": "DATA_stock + ': precio de cierre ajustado, día a día'"
-    },
-    "subtitle": "Precio actual, cambio en el periodo y tendencia punteada; el color dice si el precio sube o baja · un clic en un día filtra el informe",
-    "anchor": "start",
-    "frame": "bounds",
-    "fontSize": 18,
-    "fontWeight": 700,
-    "subtitleFontSize": 12,
-    "subtitleColor": "#5F6368",
-    "offset": 12
-  },
-  "width": 1192,
-  "height": 488,
   "transform": [
     {
-      "filter": "datum['__1__'] == DATA_stock"
-    },
-    {
-      "calculate": "toDate(datum['__0__'])",
-      "as": "DateValue"
+      "window": [
+        {
+          "field": "__2__",
+          "op": "first_value",
+          "as": "first_value"
+        },
+        {
+          "field": "__0__",
+          "op": "first_value",
+          "as": "first_date"
+        }
+      ]
     },
     {
       "window": [
         {
-          "op": "first_value",
           "field": "__2__",
-          "as": "First"
-        },
-        {
           "op": "last_value",
-          "field": "__2__",
-          "as": "Last"
+          "as": "last_value"
         },
         {
-          "op": "first_value",
-          "field": "DateValue",
-          "as": "FirstDate"
-        },
-        {
+          "field": "__0__",
           "op": "last_value",
-          "field": "DateValue",
-          "as": "LastDate"
+          "as": "last_date"
         },
         {
+          "field": "__0__",
           "op": "count",
-          "as": "Days"
-        }
-      ],
-      "sort": [
-        {
-          "field": "DateValue",
-          "order": "ascending"
+          "as": "CountRow"
         }
       ],
       "frame": [
@@ -137,477 +86,235 @@
       ]
     },
     {
-      "window": [
-        {
-          "op": "row_number",
-          "as": "DayNo"
-        },
-        {
-          "op": "lag",
-          "field": "__2__",
-          "as": "Prev"
-        }
-      ],
-      "sort": [
-        {
-          "field": "DateValue",
-          "order": "ascending"
-        }
-      ]
+      "calculate": "datum.last_value - datum.first_value",
+      "as": "SentimentColor"
     },
     {
-      "joinaggregate": [
-        {
-          "op": "max",
-          "field": "__2__",
-          "as": "High"
-        },
-        {
-          "op": "min",
-          "field": "__2__",
-          "as": "Low"
-        }
-      ]
+      "calculate": "(datum.last_value - datum.first_value) / datum.first_value",
+      "as": "PctDiff"
     },
     {
-      "calculate": "datum.First ? (datum.Last - datum.First) / abs(datum.First) : 0",
-      "as": "Change"
+      "calculate": "pbiFormat(datum.first_date,'M-dd-yyyy') + ' to '+ pbiFormat(datum.last_date,'M-dd-yyyy')",
+      "as": "__date__"
     },
     {
-      "calculate": "DATA_polarity * (datum.Last - datum.First) >= 0",
-      "as": "Good"
-    },
-    {
-      "calculate": "date(datum.DateValue) + ' ' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.DateValue)] + ' ' + year(datum.DateValue)",
-      "as": "tt_date"
-    },
-    {
-      "calculate": "'$ ' + replace(replace(replace(format(datum['__2__'], ',.2f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')",
-      "as": "tt_price"
-    },
-    {
-      "calculate": "datum.Prev ? (((datum['__2__'] - datum.Prev) / abs(datum.Prev)) >= 0 ? '▲ ' : '▼ ') + replace(replace(replace(format((abs((datum['__2__'] - datum.Prev) / abs(datum.Prev))) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %' : '–'",
-      "as": "tt_day"
-    },
-    {
-      "calculate": "((datum.First ? (datum['__2__'] - datum.First) / abs(datum.First) : 0) >= 0 ? '▲ ' : '▼ ') + replace(replace(replace(format((abs(datum.First ? (datum['__2__'] - datum.First) / abs(datum.First) : 0)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
-      "as": "tt_trend"
-    },
-    {
-      "calculate": "replace(replace(replace(format((datum.High ? datum['__2__'] / datum.High : 0) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
-      "as": "tt_ofmax"
+      "calculate": "datum['__1__'] + ' ' + datum.CountRow + '-Day' + (datum.PctDiff < 0 ? ' Loss ' : ' Gain ') + pbiFormat(datum.PctDiff, '0.0%')",
+      "as": "__title__"
     }
   ],
-  "encoding": {
-    "x": {
-      "field": "DateValue",
-      "type": "temporal",
-      "timeUnit": "yearmonthdate",
-      "title": null,
-      "scale": {
-        "range": [
-          420,
-          1144
-        ]
-      },
-      "axis": {
-        "labelExpr": "date(datum.value) + ' ' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.value)]",
-        "tickCount": {
-          "interval": "week",
-          "step": 1
-        },
-        "grid": false,
-        "labelFontSize": 11,
-        "labelColor": "#5F6368",
-        "domainColor": "#C4C7C5",
-        "tickColor": "#C4C7C5"
-      }
-    },
-    "y": {
-      "field": "__2__",
-      "type": "quantitative",
-      "title": null,
-      "scale": {
-        "domain": {
-          "expr": "[DATA_min - (DATA_max - DATA_min) * 0.1, DATA_max + (DATA_max - DATA_min) * 0.14]"
-        },
-        "range": [
-          472,
-          104
-        ],
-        "nice": false,
-        "zero": false
-      },
-      "axis": {
-        "values": {
-          "expr": "[DATA_min, DATA_max]"
-        },
-        "labelExpr": "'$ ' + replace(replace(replace(format(datum.value, ',.2f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')",
-        "offset": -408,
-        "labelFontSize": 11,
-        "labelColor": "#5F6368",
-        "grid": false,
-        "domain": false,
-        "ticks": false
-      }
-    }
-  },
+  "width": 200,
+  "height": 120,
   "layer": [
     {
-      "name": "Mark_cardEdge",
       "transform": [
         {
-          "filter": "datum.DayNo == 1"
+          "filter": "datum.__row__ == 1"
         }
       ],
-      "mark": {
-        "type": "rect",
-        "color": {
-          "expr": "datum.Good ? UI_Good : UI_Bad"
+      "layer": [
+        {
+          "mark": {
+            "type": "rect",
+            "align": "left",
+            "fill": "gray",
+            "opacity": 0.1,
+            "height": 170,
+            "width": 385,
+            "yOffset": 60,
+            "xOffset": -180,
+            "cornerRadius": 15
+          }
         },
-        "cornerRadiusTopRight": 10,
-        "cornerRadiusBottomRight": 10
+        {
+          "mark": {
+            "type": "rect",
+            "align": "left",
+            "color": {
+              "expr": "datum.SentimentColor<0? 'firebrick':'green'"
+            },
+            "height": 170,
+            "width": 15,
+            "yOffset": 60,
+            "xOffset": 200
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "color": "black",
+            "fontWeight": 600,
+            "fontSize": 14
+          },
+          "encoding": {
+            "text": {
+              "value": "Current Price"
+            },
+            "x": {
+              "value": -100
+            },
+            "y": {
+              "value": 40
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "color": "black",
+            "fontWeight": 900,
+            "fontSize": 14
+          },
+          "encoding": {
+            "text": {
+              "field": "__title__"
+            },
+            "x": {
+              "value": -160
+            },
+            "y": {
+              "value": -52
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "color": "black",
+            "align": "left",
+            "fontWeight": 400,
+            "fontSize": 10
+          },
+          "encoding": {
+            "text": {
+              "field": "__date__"
+            },
+            "x": {
+              "value": -160
+            },
+            "y": {
+              "value": -35
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "color": {
+              "expr": "datum.SentimentColor<0? 'firebrick':'green'"
+            },
+            "fontWeight": 700,
+            "fontSize": 25
+          },
+          "encoding": {
+            "text": {
+              "field": "last_value",
+              "formatType": "pbiFormat",
+              "format": "$0.0"
+            },
+            "x": {
+              "value": -100
+            },
+            "y": {
+              "value": 70
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1.5,
+        "color": "black",
+        "opacity": 0.7,
+        "tooltip": true
       },
       "encoding": {
-        "x": {
-          "value": 1184
-        },
-        "x2": {
-          "value": 1192
-        },
         "y": {
-          "value": 0
-        },
-        "y2": {
-          "value": 488
+          "field": "__2__"
         }
       }
     },
     {
-      "name": "Mark_rangeRules",
-      "transform": [
-        {
-          "filter": "datum['__2__'] == datum.High || datum['__2__'] == datum.Low"
-        }
-      ],
-      "mark": {
-        "type": "rule",
-        "color": "#DADCE0",
-        "strokeDash": [
-          2,
-          4
-        ]
-      },
-      "encoding": {
-        "x": {
-          "value": 420
-        },
-        "x2": {
-          "value": 1144
-        }
-      }
-    },
-    {
-      "name": "Mark_trend",
       "transform": [
         {
           "regression": "__2__",
-          "on": "DateValue",
-          "groupby": [
-            "Good"
-          ]
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "strokeDash": [
-          6,
-          6
-        ],
-        "strokeWidth": 2,
-        "color": {
-          "expr": "datum.Good ? UI_Good : UI_Bad"
-        }
-      }
-    },
-    {
-      "name": "Mark_line",
-      "mark": {
-        "type": "line",
-        "strokeWidth": 2.5,
-        "color": "#3C4043",
-        "interpolate": "monotone"
-      }
-    },
-    {
-      "name": "Mark_points",
-      "params": [
-        {
-          "name": "__select__",
-          "select": {
-            "type": "point",
-            "on": "click"
-          }
-        }
-      ],
-      "mark": {
-        "type": "point",
-        "filled": true,
-        "size": 40,
-        "color": "#3C4043",
-        "stroke": "white",
-        "strokeWidth": 1,
-        "cursor": "pointer"
-      },
-      "encoding": {
-        "opacity": {
-          "condition": {
-            "test": "datum.__selected__ == 'off'",
-            "value": 0.2
-          },
-          "value": 1
-        },
-        "tooltip": [
-          {
-            "field": "__1__",
-            "title": "Acción"
-          },
-          {
-            "field": "tt_date",
-            "title": "Fecha"
-          },
-          {
-            "field": "tt_price",
-            "title": "Precio de cierre"
-          },
-          {
-            "field": "tt_day",
-            "title": "Cambio en el día"
-          },
-          {
-            "field": "tt_trend",
-            "title": "Tendencia desde el primer día"
-          },
-          {
-            "field": "tt_ofmax",
-            "title": "% del máximo del periodo"
-          }
-        ]
-      }
-    },
-    {
-      "name": "Mark_annotationHigh",
-      "transform": [
-        {
-          "filter": "datum['__2__'] == datum.High"
+          "on": "__0__"
         },
         {
           "window": [
             {
-              "op": "row_number",
-              "as": "HighNo"
+              "field": "__2__",
+              "op": "first_value",
+              "as": "first_value"
             }
           ]
         },
         {
-          "filter": "datum.HighNo == 1"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "center",
-        "baseline": "bottom",
-        "dy": -10,
-        "fontSize": 11,
-        "color": "#5F6368"
-      },
-      "encoding": {
-        "text": {
-          "value": {
-            "expr": "'Máximo: ' + '$ ' + replace(replace(replace(format(datum['__2__'], ',.2f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')"
-          }
-        }
-      }
-    },
-    {
-      "name": "Mark_textHeadline",
-      "transform": [
+          "window": [
+            {
+              "field": "__2__",
+              "op": "last_value",
+              "as": "last_value"
+            }
+          ],
+          "frame": [
+            null,
+            null
+          ]
+        },
         {
-          "filter": "datum.DayNo == 1"
+          "calculate": "datum.last_value-datum.first_value",
+          "as": "SentimentColor"
         }
       ],
       "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 22,
-        "fontWeight": 700,
+        "type": "line",
+        "strokeWidth": 1.5,
+        "strokeDash": [
+          4,
+          8
+        ],
         "color": {
-          "expr": "datum.Good ? UI_Good : UI_Bad"
+          "expr": "datum.SentimentColor<0? 'firebrick' : 'green' "
         }
       },
       "encoding": {
         "x": {
-          "value": 32
+          "field": "__0__",
+          "type": "ordinal"
         },
         "y": {
-          "value": 28
-        },
-        "text": {
-          "value": {
-            "expr": "DATA_stock + ' · ' + (datum.Change >= 0 ? 'ganancia' : 'pérdida') + ' de ' + replace(replace(replace(format((abs(datum.Change)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %' + ' en ' + datum.Days + ' días'"
-          }
-        }
-      }
-    },
-    {
-      "name": "Mark_textDates",
-      "transform": [
-        {
-          "filter": "datum.DayNo == 1"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 13,
-        "fontWeight": 400,
-        "color": "#5F6368"
-      },
-      "encoding": {
-        "x": {
-          "value": 32
-        },
-        "y": {
-          "value": 62
-        },
-        "text": {
-          "value": {
-            "expr": "date(datum.FirstDate) + ' ' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.FirstDate)] + ' ' + year(datum.FirstDate) + ' – ' + date(datum.LastDate) + ' ' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.LastDate)] + ' ' + year(datum.LastDate)"
-          }
-        }
-      }
-    },
-    {
-      "name": "Mark_textCurrent",
-      "transform": [
-        {
-          "filter": "datum.DayNo == 1"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 15,
-        "fontWeight": 600,
-        "color": "#3C4043"
-      },
-      "encoding": {
-        "x": {
-          "value": 32
-        },
-        "y": {
-          "value": 150
-        },
-        "text": {
-          "value": {
-            "expr": "'Precio actual'"
-          }
-        }
-      }
-    },
-    {
-      "name": "Mark_textPrice",
-      "transform": [
-        {
-          "filter": "datum.DayNo == 1"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 52,
-        "fontWeight": 700,
-        "color": {
-          "expr": "datum.Good ? UI_Good : UI_Bad"
-        }
-      },
-      "encoding": {
-        "x": {
-          "value": 32
-        },
-        "y": {
-          "value": 174
-        },
-        "text": {
-          "value": {
-            "expr": "'$ ' + replace(replace(replace(format(datum.Last, ',.2f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')"
-          }
-        }
-      }
-    },
-    {
-      "name": "Mark_annotationChange",
-      "transform": [
-        {
-          "filter": "datum.DayNo == 1"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 15,
-        "fontWeight": 600,
-        "color": {
-          "expr": "datum.Good ? UI_Good : UI_Bad"
-        }
-      },
-      "encoding": {
-        "x": {
-          "value": 32
-        },
-        "y": {
-          "value": 242
-        },
-        "text": {
-          "value": {
-            "expr": "((datum.Change) >= 0 ? '▲ ' : '▼ ') + replace(replace(replace(format((abs(datum.Change)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %' + ' desde ' + '$ ' + replace(replace(replace(format(datum.First, ',.2f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')"
-          }
-        }
-      }
-    },
-    {
-      "name": "Mark_textRange",
-      "transform": [
-        {
-          "filter": "datum.DayNo == 1"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 12,
-        "fontWeight": 400,
-        "color": "#5F6368"
-      },
-      "encoding": {
-        "x": {
-          "value": 32
-        },
-        "y": {
-          "value": 270
-        },
-        "text": {
-          "value": {
-            "expr": "'Máximo ' + '$ ' + replace(replace(replace(format(datum.High, ',.2f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' · mínimo ' + '$ ' + replace(replace(replace(format(datum.Low, ',.2f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')"
-          }
+          "field": "__2__",
+          "type": "quantitative"
         }
       }
     }
-  ]
+  ],
+  "encoding": {
+    "x": {
+      "field": "__0__",
+      "timeUnit": "monthdate",
+      "type": "nominal",
+      "axis": {
+        "labelExpr": "[datum.label[0] + '-' +split(datum.label,' ')[1]]",
+        "title": "",
+        "labelFontSize": 8,
+        "labelSeparation": 1,
+        "tickCount": 10
+      }
+    },
+    "y": {
+      "type": "quantitative",
+      "axis": {
+        "labelFontSize": 8,
+        "title": ""
+      },
+      "scale": {
+        "type": "linear",
+        "zero": false
+      }
+    }
+  }
 }
