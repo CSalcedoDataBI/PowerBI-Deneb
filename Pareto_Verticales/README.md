@@ -35,8 +35,11 @@ orden.
 
 ## Páginas
 
-- **«Español»**: el diseño publicado (Month Name, banda de descuento None,
-  Style 3), con los meses del gráfico en español.
+- **«Español»**: el diseño publicado (Mes, descuento Sin descuento, Estilo 3)
+  en español: los meses, el título «Ventas por … (Principio de Pareto)» y los
+  segmentadores «Descuento», «Categoría» y «Estilo». Leen las columnas en
+  español de las mismas tablas (`Banda de descuento`, `ParameterCategory[Categoría]`,
+  `ParameterStyle[Estilo]`), así que filtran igual que en «English».
 - **«English»**: una copia de la anterior; cambia solo el texto del enlace a la
   publicación.
 - **«ParetoVetical»**: la primera versión, sin estilos ni título, por producto.

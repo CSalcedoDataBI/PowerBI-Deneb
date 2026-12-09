@@ -23,11 +23,11 @@
                       "Entity": "ParameterCategory"
                     }
                   },
-                  "Property": "Value4"
+                  "Property": "Categoría"
                 }
               },
-              "queryRef": "ParameterCategory.Value4",
-              "nativeQueryRef": "Value4",
+              "queryRef": "ParameterCategory.Categoría",
+              "nativeQueryRef": "Categoría",
               "active": true
             }
           ]
@@ -43,7 +43,7 @@
                     "Entity": "ParameterCategory"
                   }
                 },
-                "Property": "Value4"
+                "Property": "Categoría"
               }
             },
             "direction": "Ascending"
@@ -91,7 +91,7 @@
                                   "Source": "p"
                                 }
                               },
-                              "Property": "Value4"
+                              "Property": "Categoría"
                             }
                           }
                         ],
@@ -99,7 +99,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Month Name'"
+                                "Value": "'Mes'"
                               }
                             }
                           ]
@@ -132,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ParameterCategory'"
+                  "Value": "'Categoría'"
                 }
               }
             }

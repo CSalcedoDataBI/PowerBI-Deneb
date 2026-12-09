@@ -89,6 +89,10 @@ table Financials
 	measure 'TextTitle' = "Sales by " & SELECTEDVALUE ( ParameterCategory[Value4], "Category" ) & " (Pareto Principle)"
 		lineageTag: 5b1d0000-0000-4000-8000-000000000002
 
+	/// The same title in Spanish, for the «Español» page.
+	measure 'TextTitle ES' = "Ventas por " & SELECTEDVALUE ( ParameterCategory[Categoría], "categoría" ) & " (Principio de Pareto)"
+		lineageTag: 5b1d0000-0000-4000-8000-000000000003
+
 	column Product
 		dataType: string
 		lineageTag: 7fdf7e90-aedf-85bf-2d88-b97bd3c38053

@@ -23,11 +23,11 @@
                       "Entity": "ParameterStyle"
                     }
                   },
-                  "Property": "Style"
+                  "Property": "Estilo"
                 }
               },
-              "queryRef": "ParameterStyle.Style",
-              "nativeQueryRef": "Style",
+              "queryRef": "ParameterStyle.Estilo",
+              "nativeQueryRef": "Estilo",
               "active": true
             }
           ]
@@ -87,7 +87,7 @@
                                   "Source": "p"
                                 }
                               },
-                              "Property": "Style"
+                              "Property": "Estilo"
                             }
                           }
                         ],
@@ -95,7 +95,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Style 3'"
+                                "Value": "'Estilo 3'"
                               }
                             }
                           ]

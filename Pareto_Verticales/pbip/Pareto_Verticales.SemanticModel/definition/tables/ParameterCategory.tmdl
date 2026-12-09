@@ -50,14 +50,24 @@ table ParameterCategory
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The option in Spanish, for the «Español» page slicer and title.
+	column 'Categoría'
+		dataType: string
+		lineageTag: 5b1d0000-0000-4000-8000-000000000106
+		summarizeBy: none
+		sourceColumn: [Value5]
+		sortByColumn: 'Category Order'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ParameterCategory = calculated
 		mode: import
 		source =
 				{
-				    ("Country", NAMEOF('Financials'[Country]), 0, "Country"),
-				    ("Month Name", NAMEOF('Financials'[Month]), 1, "Month Name"),
-				    ("Product", NAMEOF('Financials'[Product]), 2, "Product"),
-				    ("Segment", NAMEOF('Financials'[Segment]), 3, "Segment")
+				    ("Country", NAMEOF('Financials'[Country]), 0, "Country", "País"),
+				    ("Month Name", NAMEOF('Financials'[Month]), 1, "Month Name", "Mes"),
+				    ("Product", NAMEOF('Financials'[Product]), 2, "Product", "Producto"),
+				    ("Segment", NAMEOF('Financials'[Segment]), 3, "Segment", "Segmento")
 				}
 
 	annotation PBI_Id = 5b1d000000004000800000000000010a
