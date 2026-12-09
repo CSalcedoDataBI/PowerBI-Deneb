@@ -23,11 +23,11 @@
                       "Entity": "DimProduct"
                     }
                   },
-                  "Property": "SubCategoryName"
+                  "Property": "SubCategoryNameEN"
                 }
               },
-              "queryRef": "DimProduct.SubCategoryName",
-              "nativeQueryRef": "SubCategoryName",
+              "queryRef": "DimProduct.SubCategoryNameEN",
+              "nativeQueryRef": "SubCategoryNameEN",
               "active": true
             }
           ]
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas por subcategoria (cross-filter)'"
+                  "Value": "'Sales by subcategory (cross-filter)'"
                 }
               }
             }
@@ -105,7 +105,35 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [
@@ -118,7 +146,7 @@
                 "Entity": "DimProduct"
               }
             },
-            "Property": "SubCategoryName"
+            "Property": "SubCategoryNameEN"
           }
         },
         "type": "Categorical"

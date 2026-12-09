@@ -58,12 +58,26 @@ La escala es `"type": "utc"` a propósito. Con la escala temporal por defecto,
 `2025-01-01` se pinta en hora local y en un huso negativo la etiqueta sale como
 diciembre.
 
+## Dos idiomas
+
+El informe trae el mismo visual en dos páginas:
+
+- **«Español»**: meses en español (`ene 23`, `jul 24`), puestos como `1º` y ventas del
+  tooltip en formato es-CO (`$1.234.567`). El spec arma esas etiquetas él mismo, así
+  que salen igual aunque tu Power BI esté en inglés.
+- **«English»**: títulos, puestos (`#1`) y tooltips en inglés. Los nombres de las
+  subcategorías se traducen dentro del spec, solo para mostrarlos (`Toys and Kids`);
+  el cross-filter sigue usando el campo original. La barra de apoyo nativa usa la
+  columna calculada `DimProduct[SubCategoryNameEN]`, que pone el mismo nombre en
+  inglés.
+
 ## Contenido
 
 ```
-pbip/                      Proyecto Power BI en texto (modelo Contoso Retail + la página del visual)
+pbip/                      Proyecto Power BI en texto (modelo Contoso Retail, portada y páginas «Español» y «English»)
 ranking-bump-chart.json    El spec suelto, para pegarlo en Deneb sin descargar nada
-Ranking_Bump_Chart.zip     Todo lo anterior empaquetado
+social/                    Las imágenes del post: el gráfico en español y en inglés
+Ranking_Bump_Chart.zip     El PBIP y el spec, empaquetados
 ```
 
 El modelo del `pbip/` refresca solo: sus particiones leen parquet público desde
