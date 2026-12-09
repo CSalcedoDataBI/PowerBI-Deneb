@@ -23,11 +23,11 @@
                       "Entity": "MetricKPIs"
                     }
                   },
-                  "Property": "MetricName"
+                  "Property": "Metrica"
                 }
               },
-              "queryRef": "MetricKPIs.MetricName",
-              "nativeQueryRef": "MetricName"
+              "queryRef": "MetricKPIs.Metrica",
+              "nativeQueryRef": "Metrica"
             }
           ]
         }
@@ -529,7 +529,7 @@
                                   "Source": "m"
                                 }
                               },
-                              "Property": "MetricName"
+                              "Property": "Metrica"
                             }
                           }
                         ],
@@ -537,7 +537,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Total Quantity'"
+                                "Value": "'Cantidad total'"
                               }
                             }
                           ]

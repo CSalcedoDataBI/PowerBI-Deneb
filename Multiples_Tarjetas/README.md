@@ -79,7 +79,8 @@ El informe trae el mismo visual en dos páginas; la segunda es una copia de la
 primera con los textos traducidos:
 
 - **«Español»**: «Análisis de Ventas Contoso», «Categorías Destacadas» y
-  «Promedio» en cada tarjeta.
+  «Promedio» en cada tarjeta, con las categorías, las métricas del segmentador
+  (columna `MetricKPIs[Metrica]`) y las fechas en español.
 - **«English»**: «Contoso Sales Analysis», «Featured Categories» y «Average».
 
 ## Contenido

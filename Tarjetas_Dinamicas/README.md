@@ -11,7 +11,7 @@ Ficha con vista previa en vivo:
 
 ## Lo que tiene de particular
 
-**El encabezado se escribe solo.** «TGT 23-Day Loss -16.0%» sale de los datos:
+**El encabezado se escribe solo.** «TGT Pérdida 23 días -16.0%» sale de los datos:
 la acción, el primer y el último precio y el número de días. Con otra acción o
 con otras fechas, el texto cambia sin tocar el spec.
 
@@ -38,7 +38,9 @@ de selección única.
 El informe trae el mismo diseño en dos páginas; la segunda es una copia de la
 primera con el título traducido:
 
-- **«Español»**: «Tarjeta Dinámica en Power BI con Vega-Lite y Deneb».
+- **«Español»**: «Tarjeta Dinámica en Power BI con Vega-Lite y Deneb», con la tarjeta
+  («Precio actual», «Pérdida» o «Ganancia», las fechas en día-mes-año) y los
+  segmentadores («Acción», «Fecha») en español.
 - **«English»**: «Dynamic Card in Power BI with Vega-Lite and Deneb».
 
 ## Contenido

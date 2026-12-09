@@ -26,13 +26,23 @@ table ParameterStyle
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The style in Spanish, for the «Español» page slicer.
+	column Estilo
+		dataType: string
+		lineageTag: 5b1d0000-0000-4000-8000-000000000205
+		summarizeBy: none
+		sourceColumn: Estilo
+		sortByColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ParameterStyle = m
 		mode: import
 		source =
 				let
 				    Source = #table(
-				        type table [Style = text, Value = Int64.Type],
-				        {{"Style 1", 1}, {"Style 2", 2}, {"Style 3", 3}}
+				        type table [Style = text, Value = Int64.Type, Estilo = text],
+				        {{"Style 1", 1, "Estilo 1"}, {"Style 2", 2, "Estilo 2"}, {"Style 3", 3, "Estilo 3"}}
 				    )
 				in
 				    Source

@@ -23,11 +23,12 @@
                       "Entity": "Financials"
                     }
                   },
-                  "Property": "Discount Band"
+                  "Property": "Banda de descuento"
                 }
               },
-              "queryRef": "Financials.Discount Band",
-              "nativeQueryRef": "Discount Band",
+              "queryRef": "Financials.Banda de descuento",
+              "nativeQueryRef": "Banda de descuento",
+              "displayName": "Descuento",
               "active": true
             }
           ]
@@ -86,7 +87,7 @@
                                   "Source": "f"
                                 }
                               },
-                              "Property": "Discount Band"
+                              "Property": "Banda de descuento"
                             }
                           }
                         ],
@@ -94,7 +95,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'None'"
+                                "Value": "'Sin descuento'"
                               }
                             }
                           ]
