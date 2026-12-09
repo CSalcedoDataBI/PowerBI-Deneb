@@ -1,27 +1,25 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Diagrama de Pareto: columnas de mayor a menor, % acumulado y el umbral del 80 %. Un clic en una columna filtra el informe y otros visuales lo resaltan. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/diagramas-pareto",
+  "description": "Gráfico de Pareto dinámico con filtrado cruzado y resaltado. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/diagramas-pareto",
   "usermeta": {
     "information": {
-      "name": "Diagrama de Pareto con filtro cruzado",
-      "description": "Columnas de mayor a menor coloreadas por el principio de Pareto (0–80 % y 80–100 %), línea del % acumulado con su eje, umbral del 80 % y una frase que cuenta cuántas categorías lo alcanzan. Un clic filtra el informe y otros visuales lo resaltan. Autor: Cristobal Salcedo Beltrán.",
+      "name": "Gráfico de Pareto dinámico con filtrado cruzado",
+      "description": "Columnas por producto con el % acumulado: en gris las que suman hasta el 80 % y en rojo el resto, la línea azul del acumulado con sus etiquetas. Un clic filtra el informe y los otros visuales lo resaltan. Autor: Cristobal Salcedo Beltrán.",
       "author": "Cristobal Salcedo Beltrán"
     },
     "deneb": {
       "build": "1.7.1.0",
       "metaVersion": 1,
       "provider": "vegaLite",
-      "providerVersion": "5.20.1"
+      "providerVersion": "5.16.3"
     },
     "interactivity": {
       "tooltip": true,
       "contextMenu": true,
       "selection": true,
-      "selectionMode": "simple",
       "highlight": true,
       "dataPointLimit": 50
     },
-    "config": "{\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"stroke\": null\n  },\n  \"padding\": {\n    \"left\": 8,\n    \"right\": 8,\n    \"top\": 4,\n    \"bottom\": 4\n  }\n}",
+    "config": "{\n  \"view\": {\"stroke\": \"transparent\"},\n  \"line\": {\"strokeWidth\": 3},\n  \"point\": {\"filled\": true, \"size\": 75},\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#605E5C\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false\n  },\n  \"axisX\": {\n    \"labelPadding\": 5,\n    \"labelAngle\": 0,\n    \"labelFontSize\": 14\n  },\n  \"axisY\": {\n    \"labelPadding\": 10,\n    \"labels\": false\n  },\n  \"legend\": {\n    \"title\": \"Principio de Pareto\",\n    \"orient\": \"top\",\n    \"symbolStrokeWidth\": 0,\n    \"padding\": 10,\n    \"labelFont\": \"Helvetica Neue, Arial\",\n    \"labelFontSize\": 14,\n    \"labelFontWeight\": \"normal\",\n    \"labelColor\": \"#333333\",\n    \"titleFont\": \"Helvetica Neue, Arial\",\n    \"titleFontSize\": 14,\n    \"titleFontWeight\": \"normal\",\n    \"titleColor\": \"#333333\"\n  }\n}",
     "dataset": [
       {
         "key": "__0__",
@@ -32,7 +30,7 @@
       },
       {
         "key": "__1__",
-        "name": "Sales",
+        "name": "Total Ventas",
         "description": "Medida que se acumula (ventas, defectos, horas…)",
         "kind": "measure",
         "type": "numeric"
@@ -42,506 +40,170 @@
   "data": {
     "name": "dataset"
   },
-  "params": [
-    {
-      "name": "DATA_max",
-      "expr": "length(data('dataset')) ? extent(pluck(data('dataset'), '__1__'))[1] : 1"
-    },
-    {
-      "name": "UI_threshold",
-      "value": 0.8
-    },
-    {
-      "name": "UI_VitalFew",
-      "value": "#1565C0"
-    },
-    {
-      "name": "UI_Rest",
-      "value": "#E4572E"
-    },
-    {
-      "name": "UI_Line",
-      "value": "#263238"
-    }
-  ],
-  "title": {
-    "text": "Ventas por producto (principio de Pareto)",
-    "subtitle": "Columnas de mayor a menor y % acumulado; en azul, los productos que suman hasta el 80 % de las ventas · un clic en una columna filtra el informe",
-    "anchor": "start",
-    "frame": "bounds",
-    "fontSize": 18,
-    "fontWeight": 700,
-    "subtitleFontSize": 12,
-    "subtitleColor": "#5F6368",
-    "offset": 12
-  },
-  "width": 1088,
-  "height": 456,
   "transform": [
     {
-      "filter": "datum['__1__'] != null"
-    },
-    {
-      "window": [
-        {
-          "op": "sum",
-          "field": "__1__",
-          "as": "Cum"
-        },
-        {
-          "op": "row_number",
-          "as": "Rank"
-        }
-      ],
       "sort": [
         {
           "field": "__1__",
           "order": "descending"
         }
       ],
-      "ignorePeers": true,
+      "window": [
+        {
+          "field": "__1__",
+          "op": "sum",
+          "as": "Total_Ventas_Acumulado"
+        }
+      ],
+      "ignorePeers": true
+    },
+    {
+      "sort": [
+        {
+          "field": "__1__"
+        }
+      ],
+      "window": [
+        {
+          "field": "__1__",
+          "op": "sum",
+          "as": "_GranTotal_Ventas"
+        }
+      ],
       "frame": [
         null,
-        0
+        null
       ]
     },
     {
-      "joinaggregate": [
-        {
-          "op": "sum",
-          "field": "__1__",
-          "as": "Total"
-        },
-        {
-          "op": "count",
-          "as": "Items"
-        }
-      ]
-    },
-    {
-      "calculate": "datum.Total ? datum.Cum / datum.Total : 0",
-      "as": "CumPct"
-    },
-    {
-      "calculate": "datum.Total ? datum['__1__'] / datum.Total : 0",
-      "as": "Share"
-    },
-    {
-      "calculate": "datum.CumPct <= UI_threshold + 1e-9 ? 'vital' : 'rest'",
-      "as": "Class"
-    },
-    {
-      "calculate": "datum.Class == 'vital' ? '0 % – 80 %' : '80 % – 100 %'",
-      "as": "ClassLabel"
-    },
-    {
-      "calculate": "datum.Class == 'vital' ? 1 : 0",
-      "as": "IsVital"
-    },
-    {
-      "calculate": "datum.Class == 'vital' ? datum.CumPct : 0",
-      "as": "VitalPct"
-    },
-    {
-      "joinaggregate": [
-        {
-          "op": "sum",
-          "field": "IsVital",
-          "as": "VitalCount"
-        },
-        {
-          "op": "max",
-          "field": "VitalPct",
-          "as": "VitalReach"
-        }
-      ]
-    },
-    {
-      "calculate": "'$ ' + (abs(datum['__1__']) >= 1e6 ? replace(replace(replace(format((datum['__1__']) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum['__1__']) >= 1e4 ? replace(replace(replace(format((datum['__1__']) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum['__1__'], ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))",
-      "as": "tt_sales"
-    },
-    {
-      "calculate": "replace(replace(replace(format((datum.Share) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
-      "as": "tt_share"
-    },
-    {
-      "calculate": "replace(replace(replace(format((datum.CumPct) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
-      "as": "tt_cum"
-    },
-    {
-      "calculate": "datum.Rank + '.º'",
-      "as": "tt_rank"
+      "calculate": "datum.Total_Ventas_Acumulado/datum._GranTotal_Ventas",
+      "as": "%_Acumulado"
     }
   ],
-  "encoding": {
-    "x": {
-      "field": "__0__",
-      "type": "nominal",
-      "title": null,
-      "sort": {
-        "field": "Rank",
-        "op": "min",
-        "order": "ascending"
-      },
-      "axis": {
-        "labelAngle": 0,
-        "labelFontSize": 13,
-        "labelColor": "#3C4043",
-        "domainColor": "#C4C7C5",
-        "ticks": false,
-        "labelPadding": 8
-      },
-      "scale": {
-        "paddingInner": 0.18,
-        "paddingOuter": 0.1
-      }
-    }
+  "title": {
+    "text": "Ventas por producto (Principio de Pareto)",
+    "subtitle": "Muestra la contribución de los productos al total de ventas",
+    "fontSize": 20,
+    "color": "#333333"
   },
   "layer": [
     {
-      "name": "Group_bars",
-      "encoding": {
-        "y": {
-          "field": "__1__",
-          "type": "quantitative",
-          "title": null,
-          "scale": {
-            "domain": {
-              "expr": "[0, DATA_max * 1.16]"
-            },
-            "nice": false,
-            "zero": true
-          },
-          "axis": {
-            "values": {
-              "expr": "[0, DATA_max]"
-            },
-            "labelExpr": "'$ ' + (abs(datum.value) >= 1e6 ? replace(replace(replace(format((datum.value) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.value) >= 1e4 ? replace(replace(replace(format((datum.value) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.value, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))",
-            "labelFontSize": 11,
-            "labelColor": "#5F6368",
-            "grid": true,
-            "gridColor": "#E8EAED",
-            "domain": false,
-            "ticks": false,
-            "orient": "left"
-          }
-        }
-      },
       "layer": [
         {
-          "name": "Mark_barsBase",
           "mark": {
-            "type": "bar",
-            "opacity": 0.3,
-            "cornerRadiusTopLeft": 4,
-            "cornerRadiusTopRight": 4
+            "type": "bar"
           },
           "encoding": {
+            "y": {
+              "field": "__1__"
+            },
             "color": {
-              "field": "ClassLabel",
+              "field": "%_Acumulado",
               "type": "nominal",
-              "title": "Principio de Pareto",
               "scale": {
                 "domain": [
-                  "0 % – 80 %",
-                  "80 % – 100 %"
+                  "0% - 80%",
+                  "80% - 100%"
                 ],
                 "range": [
-                  {
-                    "expr": "UI_VitalFew"
-                  },
-                  {
-                    "expr": "UI_Rest"
-                  }
+                  "#7F7F7F",
+                  "#D62728"
                 ]
               },
-              "legend": {
-                "orient": "top-right",
-                "direction": "horizontal",
-                "titleFontSize": 11,
-                "labelFontSize": 12,
-                "symbolType": "square",
-                "symbolOpacity": 1,
-                "offset": 4
-              }
+              "title": "Principio de Pareto"
             }
           }
         },
         {
-          "name": "Mark_bars",
-          "params": [
-            {
-              "name": "__select__",
-              "select": {
-                "type": "point",
-                "on": "click"
-              }
-            }
-          ],
           "mark": {
             "type": "bar",
-            "cornerRadiusTopLeft": 4,
-            "cornerRadiusTopRight": 4,
-            "cursor": "pointer",
+            "opacity": 0.3,
+            "tooltip": true,
             "color": {
-              "expr": "datum.Class == 'vital' ? UI_VitalFew : UI_Rest"
+              "expr": "datum['%_Acumulado']<=0.8?'#7F7F7F': '#D62728'"
             }
           },
           "encoding": {
             "y": {
-              "field": "Sales__highlight",
-              "type": "quantitative",
-              "title": null,
-              "scale": {
-                "domain": {
-                  "expr": "[0, DATA_max * 1.16]"
-                },
-                "nice": false,
-                "zero": true
-              },
-              "axis": {
-                "values": {
-                  "expr": "[0, DATA_max]"
-                },
-                "labelExpr": "'$ ' + (abs(datum.value) >= 1e6 ? replace(replace(replace(format((datum.value) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.value) >= 1e4 ? replace(replace(replace(format((datum.value) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.value, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))",
-                "labelFontSize": 11,
-                "labelColor": "#5F6368",
-                "grid": true,
-                "gridColor": "#E8EAED",
-                "domain": false,
-                "ticks": false,
-                "orient": "left"
-              }
-            },
-            "opacity": {
-              "condition": {
-                "test": "datum.__selected__ == 'off'",
-                "value": 0
-              },
-              "value": 1
-            },
-            "tooltip": [
-              {
-                "field": "__0__",
-                "title": "Producto"
-              },
-              {
-                "field": "tt_sales",
-                "title": "Ventas"
-              },
-              {
-                "field": "tt_share",
-                "title": "% del total"
-              },
-              {
-                "field": "tt_cum",
-                "title": "% acumulado"
-              },
-              {
-                "field": "tt_rank",
-                "title": "Puesto"
-              }
-            ]
+              "field": "__1__"
+            }
           }
         },
         {
-          "name": "Mark_textSales",
+          "mark": {
+            "type": "bar",
+            "color": {
+              "expr": "datum['%_Acumulado']<=0.8?'#7F7F7F': '#D62728'"
+            },
+            "tooltip": true
+          },
+          "encoding": {
+            "y": {
+              "field": "__1____highlight"
+            },
+            "opacity": {
+              "condition": {
+                "test": {
+                  "field": "__selected__",
+                  "equal": "off"
+                },
+                "value": 0
+              },
+              "value": 1
+            }
+          }
+        },
+        {
           "mark": {
             "type": "text",
-            "baseline": "top",
-            "dy": 10,
-            "fontSize": 14,
-            "fontWeight": 700,
-            "color": "white"
+            "color": "#333333",
+            "yOffset": -16
           },
           "encoding": {
             "text": {
-              "field": "tt_sales"
+              "field": "__1__",
+              "format": "$#0,0",
+              "formatType": "pbiFormat"
+            },
+            "y": {
+              "field": "__1__"
             }
           }
         }
       ]
     },
     {
-      "name": "Group_cumulative",
-      "encoding": {
-        "y": {
-          "field": "CumPct",
-          "type": "quantitative",
-          "title": null,
-          "scale": {
-            "domain": [
-              0,
-              1.16
-            ],
-            "nice": false,
-            "zero": true
-          },
-          "axis": {
-            "values": {
-              "expr": "[0, UI_threshold, 1]"
-            },
-            "labelExpr": "replace(replace(replace(format((datum.value) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
-            "labelFontSize": 11,
-            "labelColor": "#5F6368",
-            "grid": false,
-            "domain": false,
-            "ticks": false,
-            "orient": "right"
-          }
-        }
-      },
       "layer": [
         {
-          "name": "Mark_threshold",
-          "transform": [
-            {
-              "filter": "datum.Rank == 1"
-            }
-          ],
-          "mark": {
-            "type": "rule",
-            "strokeDash": [
-              6,
-              4
-            ],
-            "strokeWidth": 1.5,
-            "color": {
-              "expr": "UI_Rest"
-            }
-          },
-          "encoding": {
-            "x": {
-              "value": 0
-            },
-            "x2": {
-              "value": 1088
-            },
-            "y": {
-              "datum": 0.8
-            }
-          }
-        },
-        {
-          "name": "Mark_annotationThreshold",
-          "transform": [
-            {
-              "filter": "datum.Rank == 1"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "right",
-            "baseline": "bottom",
-            "dy": -4,
-            "fontSize": 12,
-            "fontWeight": 600,
-            "color": {
-              "expr": "UI_Rest"
-            }
-          },
-          "encoding": {
-            "x": {
-              "value": 1084
-            },
-            "y": {
-              "datum": 0.8
-            },
-            "text": {
-              "value": {
-                "expr": "'80 %'"
-              }
-            }
-          }
-        },
-        {
-          "name": "Mark_line",
           "mark": {
             "type": "line",
-            "strokeWidth": 2.5,
-            "color": {
-              "expr": "UI_Line"
+            "color": "#1F77B4",
+            "point": {
+              "color": "#1F77B4",
+              "filled": false,
+              "fill": "white"
+            }
+          },
+          "encoding": {
+            "y": {
+              "field": "%_Acumulado"
             }
           }
         },
         {
-          "name": "Mark_linePoints",
-          "mark": {
-            "type": "point",
-            "filled": true,
-            "fill": "white",
-            "stroke": {
-              "expr": "UI_Line"
-            },
-            "strokeWidth": 2,
-            "size": 60
-          }
-        },
-        {
-          "name": "Mark_textCumHalo",
           "mark": {
             "type": "text",
-            "baseline": "bottom",
-            "dy": -10,
-            "fontSize": 12,
-            "fontWeight": 600,
-            "stroke": "white",
-            "strokeWidth": 4,
-            "strokeJoin": "round",
-            "color": "white"
+            "color": "#333333",
+            "yOffset": 16
           },
           "encoding": {
             "text": {
-              "field": "tt_cum"
-            }
-          }
-        },
-        {
-          "name": "Mark_textCum",
-          "mark": {
-            "type": "text",
-            "baseline": "bottom",
-            "dy": -10,
-            "fontSize": 12,
-            "fontWeight": 600,
-            "color": {
-              "expr": "UI_Line"
-            }
-          },
-          "encoding": {
-            "text": {
-              "field": "tt_cum"
-            }
-          }
-        },
-        {
-          "name": "Mark_annotationVital",
-          "transform": [
-            {
-              "filter": "datum.Rank == 1"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "baseline": "top",
-            "fontSize": 14,
-            "fontWeight": 700,
-            "color": {
-              "expr": "UI_VitalFew"
-            }
-          },
-          "encoding": {
-            "x": {
-              "value": 0
+              "field": "%_Acumulado",
+              "format": "0.0%",
+              "formatType": "pbiFormat"
             },
             "y": {
-              "value": 2
-            },
-            "text": {
-              "value": {
-                "expr": "datum.VitalCount + ' de ' + datum.Items + ' productos suman el ' + replace(replace(replace(format((datum.VitalReach) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %' + ' de las ventas'"
-              }
+              "field": "%_Acumulado"
             }
           }
         }
@@ -550,8 +212,38 @@
   ],
   "resolve": {
     "scale": {
-      "y": "independent",
-      "color": "independent"
+      "y": "independent"
     }
+  },
+  "encoding": {
+    "x": {
+      "field": "__0__",
+      "type": "nominal",
+      "sort": {
+        "field": "__1__",
+        "op": "max",
+        "order": "descending"
+      }
+    },
+    "y": {
+      "type": "quantitative",
+      "axis": {
+        "title": ""
+      }
+    },
+    "tooltip": [
+      {
+        "field": "__1__",
+        "title": "Monto de Venta |",
+        "format": "$#0,,0",
+        "formatType": "pbiFormat"
+      },
+      {
+        "field": "%_Acumulado",
+        "title": "Porcentaje |",
+        "format": "0.0%",
+        "formatType": "pbiFormat"
+      }
+    ]
   }
 }

@@ -3,7 +3,9 @@
   "pageOrder": [
     "page1",
     "pagina-es",
-    "page-en"
+    "page-en",
+    "pagina-v1",
+    "pagina-dax"
   ],
   "activePageName": "pagina-es"
 }

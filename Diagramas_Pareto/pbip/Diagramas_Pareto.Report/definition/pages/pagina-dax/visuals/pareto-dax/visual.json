@@ -1,0 +1,233 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "pareto-dax",
+  "position": {
+    "x": 7.87363304981774,
+    "y": 148.72417982989066,
+    "z": 0,
+    "height": 530.1579586877278,
+    "width": 1251.0328068043743,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Financials"
+                    }
+                  },
+                  "Property": "Product"
+                }
+              },
+              "queryRef": "Financials.Product",
+              "nativeQueryRef": "Product"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Financials"
+                        }
+                      },
+                      "Property": "Sales"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Financials.Sales)",
+              "nativeQueryRef": "Sales)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Financials"
+                    }
+                  },
+                  "Property": "% Acumulado de Ventas por Producto"
+                }
+              },
+              "queryRef": "Financials.% Acumulado de Ventas por Producto",
+              "nativeQueryRef": "% Acumulado de Ventas por Producto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Financials"
+                    }
+                  },
+                  "Property": "Acumulado de ventas Por Producto"
+                }
+              },
+              "queryRef": "Financials.Acumulado de ventas Por Producto",
+              "nativeQueryRef": "Acumulado de ventas Por Producto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Financials"
+                    }
+                  },
+                  "Property": "Total Ventas"
+                }
+              },
+              "queryRef": "Financials.Total Ventas",
+              "nativeQueryRef": "Total Ventas"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Financials"
+                      }
+                    },
+                    "Property": "Sales"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "display": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "520.1579586877278D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1241.0328068043743D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.6.2.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"title\": {\n    \"text\": \"Ventas por producto (Principio de Pareto)\",\n    \"subtitle\": \"Muestra la contribución de los productos al total de ventas\",\n    \"fontSize\": 20,\n    \"color\": \"#333333\"\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"bar\"\n      },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"Sum of Sales\"\n        },\n        \"color\": {\n          \"field\": \"% Acumulado de Ventas por Producto\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"0% - 80%\",\n              \"80% - 100%\"\n            ],\n            \"range\": [\n              \"#7F7F7F\",\n              \"#D62728\"\n            ]\n          },\n          \"legend\": {\n            \"title\": \"Principio de Pareto\",\n            \"orient\": \"top\",\n            \"padding\": 10,\n            \"labelFont\": \"Helvetica Neue, Arial\",\n            \"labelFontSize\": 14\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"opacity\": 0.3,\n        \"tooltip\": true,\n        \"color\": {\n          \"expr\": \"datum[''% Acumulado de Ventas por Producto'']<=0.8?''#7F7F7F'': ''#D62728''\"\n        }\n      },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"Total Ventas\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"color\": {\n          \"expr\": \"datum[''% Acumulado de Ventas por Producto'']<=0.8?''#7F7F7F'': ''#D62728''\"\n        },\n        \"tooltip\": true\n      },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"Total Ventas__highlight\"\n        },\n        \"opacity\": {\n          \"condition\": {\n            \"test\": {\n              \"field\": \"__selected__\",\n              \"equal\": \"off\"\n            },\n            \"value\": 0\n          },\n          \"value\": 1\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"line\",\n        \"interpolate\": \"step\",\n        \"color\": \"#1F77B4\",\n        \"point\": {\n          \"color\": \"#1F77B4\",\n          \"filled\": false,\n          \"fill\": \"white\"\n        }\n      },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"% Acumulado de Ventas por Producto\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"color\": \"#333333\",\n        \"yOffset\": 16\n      },\n      \"encoding\": {\n        \"text\": {\n          \"field\": \"% Acumulado de Ventas por Producto\",\n          \"format\": \"0.0%\",\n          \"formatType\": \"pbiFormat\"\n        },\n        \"y\": {\n          \"field\": \"% Acumulado de Ventas por Producto\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"color\": \"#333333\",\n        \"yOffset\": -16\n      },\n      \"encoding\": {\n        \"text\": {\n          \"field\": \"Total Ventas\",\n          \"format\": \"$#0,0\",\n          \"formatType\": \"pbiFormat\"\n        },\n        \"y\": {\n          \"field\": \"Total Ventas\"\n        }\n      }\n    }\n  ],\n  \"resolve\": {\n    \"scale\": {\n      \"y\": \"independent\"\n    }\n  },\n  \"encoding\": {\n    \"x\": {\n      \"field\": \"Product\",\n      \"type\": \"nominal\",\n      \"sort\": {\n        \"field\": \"Total Ventas\",\n        \"op\": \"max\",\n        \"order\": \"descending\"\n      }\n    },\n    \"y\": {\n      \"type\": \"quantitative\",\n      \"axis\": {\n        \"title\": \"\"\n      }\n    },\n    \"tooltip\": [\n      {\n        \"field\": \"Total Ventas\",\n        \"title\": \"Monto de Venta |\",\n        \"format\": \"$#0,,0\",\n        \"formatType\": \"pbiFormat\"\n      },\n      {\n        \"field\": \"% Acumulado de Ventas por Producto\",\n        \"title\": \"Porcentaje |\",\n        \"format\": \"0.0%\",\n        \"formatType\": \"pbiFormat\"\n      }\n    ]\n  },\n  \"description\": \"Gráfico de Pareto dinámico con filtrado cruzado y resaltado. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/diagramas-pareto\"\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"view\": {\"stroke\": \"transparent\"},\n  \"font\": \"Segoe UI\",\n  \"arc\": {},\n  \"area\": {\n    \"line\": true,\n    \"opacity\": 0.6\n  },\n  \"bar\": {},\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"path\": {},\n  \"point\": {\"filled\": true, \"size\": 75},\n  \"rect\": {},\n  \"shape\": {},\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#605E5C\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false,\n    \"labelColor\": \"#605E5C\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleColor\": \"#252423\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C6C4\",\n    \"gridDash\": [1, 5],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\n    \"labelPadding\": 5,\n    \"labelAngle\": 0\n  },\n  \"axisY\": {\n    \"labelPadding\": 10,\n    \"labels\": false\n  },\n  \"header\": {\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleFontSize\": 16,\n    \"titleColor\": \"#252423\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 12,\n    \"labelColor\": \"#605E5C\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5.16.3'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
