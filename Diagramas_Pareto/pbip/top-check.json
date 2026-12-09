@@ -1,0 +1,10 @@
+{
+  "tier": "free",
+  "waivers": [
+    {
+      "page": "*",
+      "rule": "T33",
+      "reason": "Cross-filter and cross-highlight are features of the published template (its README since 2023: «Filtrado cruzado y resaltado»); Cristóbal, 2026-12-09: a published visual is improved and moved to PBIP, never simplified."
+    }
+  ]
+}
