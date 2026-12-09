@@ -79,6 +79,21 @@ table Financials
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: d8fa264a-acff-8992-ca19-6aa0d228874d
 
+	/// Sales of the original template (its Deneb visuals bind this name).
+	measure 'Total Ventas' = SUM ( Financials[Sales] )
+		formatString: \$ #,0
+		lineageTag: 9a7e0000-0000-4000-8000-000000000001
+
+	/// Running total by product, the name the «Pareto Usando DAX» page binds.
+	measure 'Acumulado de ventas Por Producto' = [Cumulative Sales]
+		formatString: \$ #,0
+		lineageTag: 9a7e0000-0000-4000-8000-000000000002
+
+	/// Cumulative share by product, the name the «Pareto Usando DAX» page binds.
+	measure '% Acumulado de Ventas por Producto' = [Cumulative %]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9a7e0000-0000-4000-8000-000000000003
+
 	column Product
 		dataType: string
 		lineageTag: 8b31b52b-a554-05d6-9a04-5a477489c151
