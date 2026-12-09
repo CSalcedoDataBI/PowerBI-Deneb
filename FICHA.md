@@ -13,7 +13,7 @@
 
 ## Norte
 
-- **Current plan:** keep every published download working. New visuals arrive as PBIP packages (`<Folder>/<Folder>.zip` with `pbip/` and the loose `<slug>.json`); existing templates stay as they are (decision 2026-11-30: the 22 `.pbix` templates are not converted).
+- **Current plan:** keep every published download working. New visuals arrive as PBIP packages (`<Folder>/<Folder>.zip` with `pbip/` and the loose `<slug>.json`); an already published visual is improved and moved to a bilingual PBIP (pages «Español» and «English») without removing any of its features, while its `Files/` folder and its `.pbix` stay untouched (decision 2026-12-09, which replaces the 2026-11-30 one that kept the `.pbix` templates unconverted).
 - **What this repo is NOT:** not where visuals are designed or built; not a tool with code to release; not a place for client data.
 
 ## Zonas protegidas
@@ -21,7 +21,7 @@
 What is not touched without a plan step that names it:
 
 - Folder names and file paths of published templates (`<Folder>/Files/*.pbix`, `<Folder>/<Folder>.zip`, `*.json` specs) — the website (`pbixUrl`, `pbipUrl`) and old blog posts link to them by raw URL; a rename breaks a download.
-- The 22 `.pbix` templates — kept as they are by decision; no conversion to PBIP unless a plan step names that template.
+- The `.pbix` files and their `Files/` folders — never edited, moved or deleted. Converting a published visual adds a `pbip/` package next to them; it never simplifies the visual or drops a feature.
 - `README.md` gallery and each folder's `preview.png` / `card.png` — enforced by `tools/check-gallery.ps1`.
 - Data in any package: sample or Contoso-Retail only; no client data, local disk paths, secrets or `.pbi/cache.abf`.
 
@@ -42,4 +42,4 @@ What is not touched without a plan step that names it:
 
 ## Aprobación
 
-Aprobada: 2026-11-30 (AI-Factory)
+Aprobada: 2026-12-09 (AI-Factory, por delegación de Cristóbal: «son versiones bastante viejas publicadas… ya las conoce la comunidad… no a una versión mucho más simple… sí se puede mejorar y actualizar la versión, eso sí, y pasarlas a un PBIP»)
