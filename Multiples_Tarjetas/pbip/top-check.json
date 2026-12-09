@@ -10,6 +10,11 @@
       "page": "*",
       "rule": "T23,T29",
       "reason": "Fixed monthly grain: each card shows the 12 months of the year chosen in the Year slicer, which is the cut-off window."
+    },
+    {
+      "page": "*",
+      "rule": "T25",
+      "reason": "The tooltip is an expression (mark.tooltip expr) so its row titles follow UI_lang; top-check only reads encoding.tooltip. It still adds the share of the month total, the trend since the first month and the rank in the month (checked by hover in Desktop, 2026-12-09)."
     }
   ]
 }

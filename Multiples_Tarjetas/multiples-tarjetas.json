@@ -4,7 +4,7 @@
   "usermeta": {
     "information": {
       "name": "Explorador de KPIs por categoría",
-      "description": "Una tarjeta por categoría con la métrica mes a mes, su tendencia, el total del año y un color que sigue la polaridad de la métrica. Autor: Cristobal Salcedo Beltrán.",
+      "description": "Una tarjeta por categoría con la métrica mes a mes, su tendencia, el total del año y un color que sigue la polaridad de la métrica. UI_lang elige el idioma (es o en). Autor: Cristobal Salcedo Beltrán.",
       "author": "Cristobal Salcedo Beltrán"
     },
     "deneb": {
@@ -47,7 +47,7 @@
       {
         "key": "__3__",
         "name": "Polarity",
-        "description": "1 si subir es bueno, -1 si subir es malo (un costo)",
+        "description": "Opcional: 1 si subir es bueno, -1 si subir es malo (un costo). Sin este campo vale DATA_polarity (1)",
         "kind": "column",
         "type": "numeric"
       },
@@ -64,6 +64,14 @@
     "name": "dataset"
   },
   "params": [
+    {
+      "name": "UI_lang",
+      "value": "es"
+    },
+    {
+      "name": "DATA_polarity",
+      "value": 1
+    },
     {
       "name": "DATA_metric",
       "expr": "length(data('dataset')) ? data('dataset')[0]['__2__'] : ''"
@@ -95,9 +103,11 @@
   ],
   "title": {
     "text": {
-      "expr": "DATA_metric + ' por categoría, mes a mes · ' + DATA_year"
+      "expr": "DATA_metric + (UI_lang == 'en' ? ' by category, month by month · ' : ' por categoría, mes a mes · ') + DATA_year"
     },
-    "subtitle": "Cada tarjeta es una categoría: total del año, tendencia punteada y color según si la métrica mejora · un clic en un punto filtra el informe",
+    "subtitle": {
+      "expr": "(UI_lang == 'en' ? 'Each card is one category: year total, dashed trend and a colour that tells whether the metric improves · click a point to filter the report' : 'Cada tarjeta es una categoría: total del año, tendencia punteada y color según si la métrica mejora · un clic en un punto filtra el informe')"
+    },
     "anchor": "start",
     "frame": "bounds",
     "fontSize": 18,
@@ -201,7 +211,7 @@
       "as": "Change"
     },
     {
-      "calculate": "datum['__3__'] * (datum.Last - datum.First) >= 0",
+      "calculate": "(isValid(datum['__3__']) ? datum['__3__'] : DATA_polarity) * (datum.Last - datum.First) >= 0",
       "as": "Good"
     },
     {
@@ -209,23 +219,23 @@
       "as": "Share"
     },
     {
-      "calculate": "['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.MonthDate)] + ' ' + year(datum.MonthDate)",
+      "calculate": "(UI_lang == 'en' ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[month(datum.MonthDate)] + ' ' + year(datum.MonthDate)",
       "as": "tt_month"
     },
     {
-      "calculate": "(DATA_isMoney ? '$ ' : '') + (abs(datum['__4__']) >= 1e6 ? replace(replace(replace(format((datum['__4__']) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum['__4__']) >= 1e4 ? replace(replace(replace(format((datum['__4__']) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum['__4__'], ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))",
+      "calculate": "(DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum['__4__']) >= 1e6 ? (UI_lang == 'en' ? format((datum['__4__']) / 1e6, ',.1f') : replace(replace(replace(format((datum['__4__']) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum['__4__']) >= 1e4 ? (UI_lang == 'en' ? format((datum['__4__']) / 1e3, ',.0f') : replace(replace(replace(format((datum['__4__']) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum['__4__'], ',.0f') : replace(replace(replace(format(datum['__4__'], ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')))",
       "as": "tt_value"
     },
     {
-      "calculate": "replace(replace(replace(format((datum.MonthTotal ? datum['__4__'] / datum.MonthTotal : 0) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
+      "calculate": "(UI_lang == 'en' ? format((datum.MonthTotal ? datum['__4__'] / datum.MonthTotal : 0) * 100, '.1f') : replace(replace(replace(format((datum.MonthTotal ? datum['__4__'] / datum.MonthTotal : 0) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '%' : ' %')",
       "as": "tt_share"
     },
     {
-      "calculate": "((datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0) >= 0 ? '▲ ' : '▼ ') + replace(replace(replace(format((abs(datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
+      "calculate": "((datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0) >= 0 ? '▲ ' : '▼ ') + (UI_lang == 'en' ? format((abs(datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0)) * 100, '.1f') : replace(replace(replace(format((abs(datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '%' : ' %')",
       "as": "tt_trend"
     },
     {
-      "calculate": "datum.RankInMonth + '.º'",
+      "calculate": "datum.RankInMonth + (UI_lang == 'en' ? (datum.RankInMonth == 1 ? 'st' : datum.RankInMonth == 2 ? 'nd' : datum.RankInMonth == 3 ? 'rd' : 'th') : '.º')",
       "as": "tt_rank"
     }
   ],
@@ -269,7 +279,7 @@
           "padding": 16
         },
         "axis": {
-          "labelExpr": "['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.value)]",
+          "labelExpr": "(UI_lang == 'en' ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[month(datum.value)]",
           "tickCount": "month",
           "grid": false,
           "labelFontSize": 10,
@@ -293,7 +303,7 @@
           "values": {
             "expr": "[DATA_min, DATA_max]"
           },
-          "labelExpr": "(DATA_isMoney ? '$ ' : '') + (abs(datum.value) >= 1e6 ? replace(replace(replace(format((datum.value) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.value) >= 1e4 ? replace(replace(replace(format((datum.value) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.value, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))",
+          "labelExpr": "(DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum.value) >= 1e6 ? (UI_lang == 'en' ? format((datum.value) / 1e6, ',.1f') : replace(replace(replace(format((datum.value) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum.value) >= 1e4 ? (UI_lang == 'en' ? format((datum.value) / 1e3, ',.0f') : replace(replace(replace(format((datum.value) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum.value, ',.0f') : replace(replace(replace(format(datum.value, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')))",
           "labelFontSize": 10,
           "labelColor": "#5F6368",
           "grid": true,
@@ -321,10 +331,14 @@
         },
         "encoding": {
           "x": {
-            "value": 538
+            "value": {
+              "expr": "child_width - 6"
+            }
           },
           "x2": {
-            "value": 544
+            "value": {
+              "expr": "child_width"
+            }
           },
           "y": {
             "value": 0
@@ -384,7 +398,10 @@
           "color": "#3C4043",
           "stroke": "white",
           "strokeWidth": 1,
-          "cursor": "pointer"
+          "cursor": "pointer",
+          "tooltip": {
+            "expr": "(UI_lang == 'en' ? {'Category': datum['__0__'], 'Month': datum.tt_month, 'Value': datum.tt_value, 'Share of month total': datum.tt_share, 'Trend since first month': datum.tt_trend, 'Category rank in the month': datum.tt_rank} : {'Categoría': datum['__0__'], 'Mes': datum.tt_month, 'Valor': datum.tt_value, '% del total del mes': datum.tt_share, 'Tendencia desde el primer mes': datum.tt_trend, 'Puesto de la categoría en el mes': datum.tt_rank})"
+          }
         },
         "encoding": {
           "opacity": {
@@ -393,33 +410,7 @@
               "value": 0.2
             },
             "value": 1
-          },
-          "tooltip": [
-            {
-              "field": "__0__",
-              "title": "Categoría"
-            },
-            {
-              "field": "tt_month",
-              "title": "Mes"
-            },
-            {
-              "field": "tt_value",
-              "title": "Valor"
-            },
-            {
-              "field": "tt_share",
-              "title": "% del total del mes"
-            },
-            {
-              "field": "tt_trend",
-              "title": "Tendencia desde el primer mes"
-            },
-            {
-              "field": "tt_rank",
-              "title": "Puesto de la categoría en el mes"
-            }
-          ]
+          }
         }
       },
       {
@@ -448,7 +439,7 @@
           },
           "text": {
             "value": {
-              "expr": "(DATA_isMoney ? '$ ' : '') + (abs(datum.Total) >= 1e6 ? replace(replace(replace(format((datum.Total) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.Total) >= 1e4 ? replace(replace(replace(format((datum.Total) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.Total, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))"
+              "expr": "(DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum.Total) >= 1e6 ? (UI_lang == 'en' ? format((datum.Total) / 1e6, ',.1f') : replace(replace(replace(format((datum.Total) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum.Total) >= 1e4 ? (UI_lang == 'en' ? format((datum.Total) / 1e3, ',.0f') : replace(replace(replace(format((datum.Total) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum.Total, ',.0f') : replace(replace(replace(format(datum.Total, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')))"
             }
           }
         }
@@ -476,7 +467,7 @@
           },
           "text": {
             "value": {
-              "expr": "'Promedio mensual: ' + (DATA_isMoney ? '$ ' : '') + (abs(datum.Total / datum.Months) >= 1e6 ? replace(replace(replace(format((datum.Total / datum.Months) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.Total / datum.Months) >= 1e4 ? replace(replace(replace(format((datum.Total / datum.Months) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.Total / datum.Months, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + ' · ' + datum.Months + ' meses'"
+              "expr": "(UI_lang == 'en' ? 'Monthly average: ' : 'Promedio mensual: ') + (DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum.Total / datum.Months) >= 1e6 ? (UI_lang == 'en' ? format((datum.Total / datum.Months) / 1e6, ',.1f') : replace(replace(replace(format((datum.Total / datum.Months) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum.Total / datum.Months) >= 1e4 ? (UI_lang == 'en' ? format((datum.Total / datum.Months) / 1e3, ',.0f') : replace(replace(replace(format((datum.Total / datum.Months) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum.Total / datum.Months, ',.0f') : replace(replace(replace(format(datum.Total / datum.Months, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))) + ' · ' + datum.Months + (UI_lang == 'en' ? ' months' : ' meses')"
             }
           }
         }
@@ -507,7 +498,7 @@
           },
           "text": {
             "value": {
-              "expr": "((datum.Change) >= 0 ? '▲ ' : '▼ ') + replace(replace(replace(format((abs(datum.Change)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %' + ' del primer al último mes · ' + replace(replace(replace(format(datum.Share * 100, '.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' % del total'"
+              "expr": "((datum.Change) >= 0 ? '▲ ' : '▼ ') + (UI_lang == 'en' ? format((abs(datum.Change)) * 100, '.1f') : replace(replace(replace(format((abs(datum.Change)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '%' : ' %') + (UI_lang == 'en' ? ' from first to last month · ' : ' del primer al último mes · ') + (UI_lang == 'en' ? format(datum.Share * 100, '.0f') : replace(replace(replace(format(datum.Share * 100, '.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '% of total' : ' % del total')"
             }
           }
         }
