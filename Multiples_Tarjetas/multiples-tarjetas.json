@@ -1,0 +1,517 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Explorador de KPIs por categoría: una tarjeta por categoría con la métrica elegida mes a mes, su tendencia y un color que sigue la polaridad. Un clic en un punto filtra el informe. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/multiples-tarjetas",
+  "usermeta": {
+    "information": {
+      "name": "Explorador de KPIs por categoría",
+      "description": "Una tarjeta por categoría con la métrica mes a mes, su tendencia, el total del año y un color que sigue la polaridad de la métrica. Autor: Cristobal Salcedo Beltrán.",
+      "author": "Cristobal Salcedo Beltrán"
+    },
+    "deneb": {
+      "build": "1.7.1.0",
+      "metaVersion": 1,
+      "provider": "vegaLite",
+      "providerVersion": "5.20.1"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": true,
+      "selectionMode": "simple",
+      "highlight": false,
+      "dataPointLimit": 50
+    },
+    "config": "{\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"fill\": \"#F6F7F8\",\n    \"stroke\": null,\n    \"cornerRadius\": 10\n  },\n  \"padding\": {\n    \"left\": 8,\n    \"right\": 8,\n    \"top\": 4,\n    \"bottom\": 4\n  }\n}",
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "Category",
+        "description": "Categoría (una tarjeta por categoría)",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__1__",
+        "name": "Month",
+        "description": "Fecha del mes (fin de mes)",
+        "kind": "column",
+        "type": "dateTime"
+      },
+      {
+        "key": "__2__",
+        "name": "Metric",
+        "description": "Nombre de la métrica elegida",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__3__",
+        "name": "Polarity",
+        "description": "1 si subir es bueno, -1 si subir es malo (un costo)",
+        "kind": "column",
+        "type": "numeric"
+      },
+      {
+        "key": "__4__",
+        "name": "Value",
+        "description": "Valor de la métrica en el mes",
+        "kind": "measure",
+        "type": "numeric"
+      }
+    ]
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "params": [
+    {
+      "name": "DATA_metric",
+      "expr": "length(data('dataset')) ? data('dataset')[0]['__2__'] : ''"
+    },
+    {
+      "name": "DATA_isMoney",
+      "expr": "length(data('dataset')) ? indexof(data('dataset')[0]['__4____format'] || '', '$') >= 0 : false"
+    },
+    {
+      "name": "DATA_year",
+      "expr": "length(data('dataset')) ? year(toDate(data('dataset')[0]['__1__'])) : ''"
+    },
+    {
+      "name": "DATA_min",
+      "expr": "length(data('dataset')) ? extent(pluck(data('dataset'), '__4__'))[0] : 0"
+    },
+    {
+      "name": "DATA_max",
+      "expr": "length(data('dataset')) ? extent(pluck(data('dataset'), '__4__'))[1] : 1"
+    },
+    {
+      "name": "UI_Good",
+      "value": "#1A7F4B"
+    },
+    {
+      "name": "UI_Bad",
+      "value": "#B3261E"
+    }
+  ],
+  "title": {
+    "text": {
+      "expr": "DATA_metric + ' por categoría, mes a mes · ' + DATA_year"
+    },
+    "subtitle": "Cada tarjeta es una categoría: total del año, tendencia punteada y color según si la métrica mejora · un clic en un punto filtra el informe",
+    "anchor": "start",
+    "frame": "bounds",
+    "fontSize": 18,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#5F6368",
+    "offset": 12
+  },
+  "transform": [
+    {
+      "calculate": "toDate(datum['__1__'])",
+      "as": "MonthDate"
+    },
+    {
+      "window": [
+        {
+          "op": "first_value",
+          "field": "__4__",
+          "as": "First"
+        },
+        {
+          "op": "last_value",
+          "field": "__4__",
+          "as": "Last"
+        },
+        {
+          "op": "row_number",
+          "as": "MonthNo"
+        },
+        {
+          "op": "count",
+          "as": "Months"
+        }
+      ],
+      "sort": [
+        {
+          "field": "MonthDate",
+          "order": "ascending"
+        }
+      ],
+      "groupby": [
+        "__0__"
+      ],
+      "frame": [
+        null,
+        null
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "__4__",
+          "as": "Total"
+        }
+      ],
+      "groupby": [
+        "__0__"
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "__4__",
+          "as": "GrandTotal"
+        }
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "__4__",
+          "as": "MonthTotal"
+        }
+      ],
+      "groupby": [
+        "MonthDate"
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "RankInMonth"
+        }
+      ],
+      "sort": [
+        {
+          "field": "__4__",
+          "order": "descending"
+        }
+      ],
+      "groupby": [
+        "MonthDate"
+      ]
+    },
+    {
+      "calculate": "datum.First ? (datum.Last - datum.First) / abs(datum.First) : 0",
+      "as": "Change"
+    },
+    {
+      "calculate": "datum['__3__'] * (datum.Last - datum.First) >= 0",
+      "as": "Good"
+    },
+    {
+      "calculate": "datum.GrandTotal ? datum.Total / datum.GrandTotal : 0",
+      "as": "Share"
+    },
+    {
+      "calculate": "['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.MonthDate)] + ' ' + year(datum.MonthDate)",
+      "as": "tt_month"
+    },
+    {
+      "calculate": "(DATA_isMoney ? '$ ' : '') + (abs(datum['__4__']) >= 1e6 ? replace(replace(replace(format((datum['__4__']) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum['__4__']) >= 1e4 ? replace(replace(replace(format((datum['__4__']) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum['__4__'], ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))",
+      "as": "tt_value"
+    },
+    {
+      "calculate": "replace(replace(replace(format((datum.MonthTotal ? datum['__4__'] / datum.MonthTotal : 0) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
+      "as": "tt_share"
+    },
+    {
+      "calculate": "((datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0) >= 0 ? '▲ ' : '▼ ') + replace(replace(replace(format((abs(datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %'",
+      "as": "tt_trend"
+    },
+    {
+      "calculate": "datum.RankInMonth + '.º'",
+      "as": "tt_rank"
+    }
+  ],
+  "facet": {
+    "field": "__0__",
+    "type": "nominal",
+    "sort": {
+      "field": "Total",
+      "op": "max",
+      "order": "descending"
+    },
+    "header": {
+      "title": null,
+      "labelFontSize": 14,
+      "labelFontWeight": 700,
+      "labelAnchor": "start",
+      "labelColor": "#202124",
+      "labelPadding": 6
+    }
+  },
+  "columns": 2,
+  "spacing": {
+    "row": 20,
+    "column": 24
+  },
+  "resolve": {
+    "scale": {
+      "y": "shared"
+    }
+  },
+  "spec": {
+    "width": 544,
+    "height": 212,
+    "encoding": {
+      "x": {
+        "field": "MonthDate",
+        "type": "temporal",
+        "timeUnit": "yearmonth",
+        "title": null,
+        "scale": {
+          "padding": 16
+        },
+        "axis": {
+          "labelExpr": "['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][month(datum.value)]",
+          "tickCount": "month",
+          "grid": false,
+          "labelFontSize": 10,
+          "labelColor": "#5F6368",
+          "domainColor": "#C4C7C5",
+          "tickColor": "#C4C7C5"
+        }
+      },
+      "y": {
+        "field": "__4__",
+        "type": "quantitative",
+        "title": null,
+        "scale": {
+          "domain": {
+            "expr": "[DATA_min - max(DATA_max - DATA_min, abs(DATA_max) * 0.1) * 0.12, DATA_min - max(DATA_max - DATA_min, abs(DATA_max) * 0.1) * 0.12 + max(DATA_max - DATA_min, abs(DATA_max) * 0.1) * 1.18 * 212 / 120]"
+          },
+          "nice": false,
+          "zero": false
+        },
+        "axis": {
+          "values": {
+            "expr": "[DATA_min, DATA_max]"
+          },
+          "labelExpr": "(DATA_isMoney ? '$ ' : '') + (abs(datum.value) >= 1e6 ? replace(replace(replace(format((datum.value) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.value) >= 1e4 ? replace(replace(replace(format((datum.value) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.value, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))",
+          "labelFontSize": 10,
+          "labelColor": "#5F6368",
+          "grid": true,
+          "gridColor": "#E3E3E3",
+          "domain": false,
+          "ticks": false
+        }
+      }
+    },
+    "layer": [
+      {
+        "name": "Mark_cardEdge",
+        "transform": [
+          {
+            "filter": "datum.MonthNo == 1"
+          }
+        ],
+        "mark": {
+          "type": "rect",
+          "color": {
+            "expr": "datum.Good ? UI_Good : UI_Bad"
+          },
+          "cornerRadiusTopRight": 10,
+          "cornerRadiusBottomRight": 10
+        },
+        "encoding": {
+          "x": {
+            "value": 538
+          },
+          "x2": {
+            "value": 544
+          },
+          "y": {
+            "value": 0
+          },
+          "y2": {
+            "value": 212
+          }
+        }
+      },
+      {
+        "name": "Mark_trend",
+        "transform": [
+          {
+            "regression": "__4__",
+            "on": "MonthDate",
+            "groupby": [
+              "__0__"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeDash": [
+            5,
+            5
+          ],
+          "strokeWidth": 2,
+          "color": {
+            "expr": "datum.Good ? UI_Good : UI_Bad"
+          }
+        }
+      },
+      {
+        "name": "Mark_line",
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "color": "#3C4043",
+          "point": false
+        }
+      },
+      {
+        "name": "Mark_points",
+        "params": [
+          {
+            "name": "__select__",
+            "select": {
+              "type": "point",
+              "on": "click"
+            }
+          }
+        ],
+        "mark": {
+          "type": "point",
+          "filled": true,
+          "size": 46,
+          "color": "#3C4043",
+          "stroke": "white",
+          "strokeWidth": 1,
+          "cursor": "pointer"
+        },
+        "encoding": {
+          "opacity": {
+            "condition": {
+              "test": "datum.__selected__ == 'off'",
+              "value": 0.2
+            },
+            "value": 1
+          },
+          "tooltip": [
+            {
+              "field": "__0__",
+              "title": "Categoría"
+            },
+            {
+              "field": "tt_month",
+              "title": "Mes"
+            },
+            {
+              "field": "tt_value",
+              "title": "Valor"
+            },
+            {
+              "field": "tt_share",
+              "title": "% del total del mes"
+            },
+            {
+              "field": "tt_trend",
+              "title": "Tendencia desde el primer mes"
+            },
+            {
+              "field": "tt_rank",
+              "title": "Puesto de la categoría en el mes"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Mark_textTotal",
+        "transform": [
+          {
+            "filter": "datum.MonthNo == 1"
+          }
+        ],
+        "mark": {
+          "type": "text",
+          "align": "left",
+          "baseline": "top",
+          "fontSize": 26,
+          "fontWeight": 700,
+          "color": {
+            "expr": "datum.Good ? UI_Good : UI_Bad"
+          }
+        },
+        "encoding": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "value": 10
+          },
+          "text": {
+            "value": {
+              "expr": "(DATA_isMoney ? '$ ' : '') + (abs(datum.Total) >= 1e6 ? replace(replace(replace(format((datum.Total) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.Total) >= 1e4 ? replace(replace(replace(format((datum.Total) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.Total, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))"
+            }
+          }
+        }
+      },
+      {
+        "name": "Mark_textAverage",
+        "transform": [
+          {
+            "filter": "datum.MonthNo == 1"
+          }
+        ],
+        "mark": {
+          "type": "text",
+          "align": "left",
+          "baseline": "top",
+          "fontSize": 11,
+          "color": "#5F6368"
+        },
+        "encoding": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "value": 42
+          },
+          "text": {
+            "value": {
+              "expr": "'Promedio mensual: ' + (DATA_isMoney ? '$ ' : '') + (abs(datum.Total / datum.Months) >= 1e6 ? replace(replace(replace(format((datum.Total / datum.Months) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' M' : abs(datum.Total / datum.Months) >= 1e4 ? replace(replace(replace(format((datum.Total / datum.Months) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' mil' : replace(replace(replace(format(datum.Total / datum.Months, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + ' · ' + datum.Months + ' meses'"
+            }
+          }
+        }
+      },
+      {
+        "name": "Mark_annotationChange",
+        "transform": [
+          {
+            "filter": "datum.MonthNo == 1"
+          }
+        ],
+        "mark": {
+          "type": "text",
+          "align": "left",
+          "baseline": "top",
+          "fontSize": 12,
+          "fontWeight": 600,
+          "color": {
+            "expr": "datum.Good ? UI_Good : UI_Bad"
+          }
+        },
+        "encoding": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "value": 60
+          },
+          "text": {
+            "value": {
+              "expr": "((datum.Change) >= 0 ? '▲ ' : '▼ ') + replace(replace(replace(format((abs(datum.Change)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' %' + ' del primer al último mes · ' + replace(replace(replace(format(datum.Share * 100, '.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.') + ' % del total'"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
