@@ -1,0 +1,40 @@
+/// The three colour styles of the .pbix: the Pareto reads the one picked through ParameterValue.
+table ParameterStyle
+	lineageTag: 5b1d0000-0000-4000-8000-000000000201
+
+	/// The style picked in the slicer, 1 to 3 (1 when none is picked).
+	measure ParameterValue = SELECTEDVALUE ( ParameterStyle[Value], 1 )
+		formatString: 0
+		lineageTag: 5b1d0000-0000-4000-8000-000000000202
+
+	column Style
+		dataType: string
+		lineageTag: 5b1d0000-0000-4000-8000-000000000203
+		summarizeBy: none
+		sourceColumn: Style
+		sortByColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b1d0000-0000-4000-8000-000000000204
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ParameterStyle = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Style = text, Value = Int64.Type],
+				        {{"Style 1", 1}, {"Style 2", 2}, {"Style 3", 3}}
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

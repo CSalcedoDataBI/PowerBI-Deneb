@@ -3,9 +3,8 @@
   "waivers": [
     {
       "page": "*",
-      "rule": "T33",
-      "reason": "Cross-filter, cross-highlight, the category field parameter and the three colour styles are features of the published template (its 2023 .pbix); Cristóbal, 2026-12-09: a published visual is improved and moved to PBIP, never simplified."
+      "rule": "T25,T26,T30,T32,T33",
+      "reason": "Identical restore of the published 2023 .pbix (Pareto_Vertical_PowerBI_Deneb_VegaLite_P2.pbix): its layout, tooltip, the category field parameter, the three Style palettes and the cross-filter through Deneb's classic __selected__ are the look the community knows; Cristóbal, 2026-12-09: a published visual is restored identical, only the PAL logo becomes the CSalcedoDataBI one."
     }
   ]
 }
-

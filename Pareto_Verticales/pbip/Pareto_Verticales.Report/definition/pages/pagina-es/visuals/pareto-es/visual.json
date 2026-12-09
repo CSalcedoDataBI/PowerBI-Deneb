@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "pareto-es",
   "position": {
-    "x": 24,
-    "y": 104,
-    "width": 1232,
-    "height": 592,
-    "z": 3000,
-    "tabOrder": 5
+    "x": 0,
+    "y": 115.53488372093024,
+    "z": 0,
+    "height": 604.4651162790698,
+    "width": 549.2093023255815,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
@@ -17,16 +17,30 @@
           "projections": [
             {
               "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Financials"
+                    }
+                  },
+                  "Property": "Total Ventas"
+                }
+              },
+              "queryRef": "Financials.Total Ventas",
+              "nativeQueryRef": "Total Ventas"
+            },
+            {
+              "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Financials"
                     }
                   },
-                  "Property": "Product"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "Financials.Product",
+              "queryRef": "Financials.Month",
               "nativeQueryRef": "Category",
               "displayName": "Category"
             },
@@ -35,30 +49,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Financials"
+                      "Entity": "ParameterStyle"
                     }
                   },
-                  "Property": "Total Sales"
+                  "Property": "ParameterValue"
                 }
               },
-              "queryRef": "Financials.Total Sales",
-              "nativeQueryRef": "Sales",
-              "displayName": "Sales"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Financials"
-                    }
-                  },
-                  "Property": "Style Value"
-                }
-              },
-              "queryRef": "Financials.Style Value",
-              "nativeQueryRef": "Style",
-              "displayName": "Style"
+              "queryRef": "ParameterStyle.ParameterValue",
+              "nativeQueryRef": "Parameter Value",
+              "displayName": "Parameter Value"
             }
           ],
           "fieldParameters": [
@@ -67,20 +66,78 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Categoría"
+                      "Entity": "ParameterCategory"
                     }
                   },
-                  "Property": "Categoría"
+                  "Property": "Category"
                 }
               },
-              "index": 0,
+              "index": 1,
               "length": 1
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Financials"
+                  }
+                },
+                "Property": "Total Ventas"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
+      "display": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "575.4651162790698D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "539.2093023255815D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.5.1.0'"
+                }
+              }
+            },
+            "showVersionNotification": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "vega": [
         {
           "properties": {
@@ -94,14 +151,28 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"description\": \"Pareto horizontal: barras de mayor a menor con color por % acumulado, % de cada barra, línea del % acumulado y umbral del 80 %. Categoría por parámetro de campo y tres estilos de color. Un clic filtra el informe. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/pareto-verticales\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"params\": [\n    {\n      \"name\": \"DATA_max\",\n      \"expr\": \"length(data(''dataset'')) ? extent(pluck(data(''dataset''), ''Sales''))[1] : 1\"\n    },\n    {\n      \"name\": \"DATA_style\",\n      \"expr\": \"length(data(''dataset'')) && isValid(data(''dataset'')[0][''Style'']) ? data(''dataset'')[0][''Style''] : 1\"\n    },\n    {\n      \"name\": \"UI_threshold\",\n      \"value\": 0.8\n    },\n    {\n      \"name\": \"UI_palettes\",\n      \"value\": [\n        [\n          \"#0D47A1\",\n          \"#42A5F5\",\n          \"#F57C00\"\n        ],\n        [\n          \"#2E7D32\",\n          \"#F2C230\",\n          \"#C62828\"\n        ],\n        [\n          \"#263238\",\n          \"#90A4AE\",\n          \"#E53935\"\n        ]\n      ]\n    },\n    {\n      \"name\": \"UI_colours\",\n      \"expr\": \"UI_palettes[clamp(DATA_style, 1, 3) - 1]\"\n    },\n    {\n      \"name\": \"UI_Line\",\n      \"value\": \"#212121\"\n    }\n  ],\n  \"title\": {\n    \"text\": \"Ventas por categoría (principio de Pareto)\",\n    \"subtitle\": \"De mayor a menor, con el % de cada barra y el % acumulado (eje de arriba); el color cambia al pasar el 80 % · un clic en una barra filtra el informe\",\n    \"anchor\": \"start\",\n    \"frame\": \"bounds\",\n    \"fontSize\": 18,\n    \"fontWeight\": 700,\n    \"subtitleFontSize\": 12,\n    \"subtitleColor\": \"#5F6368\",\n    \"offset\": 36\n  },\n  \"width\": 1000,\n  \"height\": 440,\n  \"transform\": [\n    {\n      \"calculate\": \"isValid(datum[''Category'']) ? datum[''Category''] : isValid(datum[''Categoría'']) ? datum[''Categoría''] : ''''\",\n      \"as\": \"Category\"\n    },\n    {\n      \"filter\": \"datum.Sales != null\"\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"Sales\",\n          \"as\": \"Cum\"\n        },\n        {\n          \"op\": \"row_number\",\n          \"as\": \"Rank\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"Sales\",\n          \"order\": \"descending\"\n        }\n      ],\n      \"ignorePeers\": true,\n      \"frame\": [\n        null,\n        0\n      ]\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"Sales\",\n          \"as\": \"Total\"\n        },\n        {\n          \"op\": \"count\",\n          \"as\": \"Items\"\n        }\n      ]\n    },\n    {\n      \"calculate\": \"datum.Total ? datum.Cum / datum.Total : 0\",\n      \"as\": \"CumPct\"\n    },\n    {\n      \"calculate\": \"datum.Total ? datum.Sales / datum.Total : 0\",\n      \"as\": \"Share\"\n    },\n    {\n      \"calculate\": \"datum.CumPct <= UI_threshold + 1e-9 ? 1 : 0\",\n      \"as\": \"IsVital\"\n    },\n    {\n      \"calculate\": \"datum.IsVital ? datum.CumPct : 0\",\n      \"as\": \"VitalPct\"\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"IsVital\",\n          \"as\": \"VitalCount\"\n        },\n        {\n          \"op\": \"max\",\n          \"field\": \"VitalPct\",\n          \"as\": \"VitalReach\"\n        }\n      ]\n    },\n    {\n      \"calculate\": \"datum.Sales / (DATA_max * 1.12) * 1000\",\n      \"as\": \"BarPx\"\n    },\n    {\n      \"calculate\": \"''$ '' + (abs(datum.Sales) >= 1e6 ? replace(replace(replace(format((datum.Sales) / 1e6, '',.1f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' M'' : abs(datum.Sales) >= 1e4 ? replace(replace(replace(format((datum.Sales) / 1e3, '',.0f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' mil'' : replace(replace(replace(format(datum.Sales, '',.0f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.''))\",\n      \"as\": \"tt_sales\"\n    },\n    {\n      \"calculate\": \"replace(replace(replace(format((datum.Share) * 100, ''.1f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' %''\",\n      \"as\": \"tt_share\"\n    },\n    {\n      \"calculate\": \"replace(replace(replace(format((datum.CumPct) * 100, ''.1f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' %''\",\n      \"as\": \"tt_cum\"\n    },\n    {\n      \"calculate\": \"datum.Rank + ''.º''\",\n      \"as\": \"tt_rank\"\n    }\n  ],\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"Category\",\n      \"type\": \"nominal\",\n      \"title\": null,\n      \"sort\": {\n        \"field\": \"Rank\",\n        \"op\": \"min\",\n        \"order\": \"ascending\"\n      },\n      \"axis\": {\n        \"labelFontSize\": 13,\n        \"labelColor\": \"#3C4043\",\n        \"domain\": false,\n        \"ticks\": false,\n        \"labelPadding\": 72,\n        \"labelLimit\": 160\n      },\n      \"scale\": {\n        \"paddingInner\": 0.22,\n        \"paddingOuter\": 0.1\n      }\n    }\n  },\n  \"layer\": [\n    {\n      \"name\": \"Group_bars\",\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Sales\",\n          \"type\": \"quantitative\",\n          \"title\": null,\n          \"scale\": {\n            \"domain\": {\n              \"expr\": \"[0, DATA_max * 1.12]\"\n            },\n            \"nice\": false,\n            \"zero\": true\n          },\n          \"axis\": {\n            \"values\": {\n              \"expr\": \"[0, DATA_max]\"\n            },\n            \"labelExpr\": \"''$ '' + (abs(datum.value) >= 1e6 ? replace(replace(replace(format((datum.value) / 1e6, '',.1f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' M'' : abs(datum.value) >= 1e4 ? replace(replace(replace(format((datum.value) / 1e3, '',.0f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' mil'' : replace(replace(replace(format(datum.value, '',.0f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.''))\",\n            \"labelFontSize\": 11,\n            \"labelColor\": \"#5F6368\",\n            \"grid\": true,\n            \"gridColor\": \"#E8EAED\",\n            \"domain\": false,\n            \"ticks\": false,\n            \"orient\": \"bottom\"\n          }\n        },\n        \"color\": {\n          \"field\": \"CumPct\",\n          \"type\": \"quantitative\",\n          \"legend\": null,\n          \"scale\": {\n            \"domain\": {\n              \"expr\": \"[0, UI_threshold, UI_threshold + 1e-6, 1]\"\n            },\n            \"range\": [\n              {\n                \"expr\": \"UI_colours[0]\"\n              },\n              {\n                \"expr\": \"UI_colours[1]\"\n              },\n              {\n                \"expr\": \"UI_colours[2]\"\n              },\n              {\n                \"expr\": \"UI_colours[2]\"\n              }\n            ],\n            \"interpolate\": \"rgb\"\n          }\n        }\n      },\n      \"layer\": [\n        {\n          \"name\": \"Mark_barsBase\",\n          \"mark\": {\n            \"type\": \"bar\",\n            \"opacity\": 0.3,\n            \"cornerRadiusEnd\": 4\n          }\n        },\n        {\n          \"name\": \"Mark_bars\",\n          \"params\": [\n            {\n              \"name\": \"__select__\",\n              \"select\": {\n                \"type\": \"point\",\n                \"on\": \"click\"\n              }\n            }\n          ],\n          \"mark\": {\n            \"type\": \"bar\",\n            \"cornerRadiusEnd\": 4,\n            \"cursor\": \"pointer\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"Sales__highlight\",\n              \"type\": \"quantitative\",\n              \"title\": null,\n              \"scale\": {\n                \"domain\": {\n                  \"expr\": \"[0, DATA_max * 1.12]\"\n                },\n                \"nice\": false,\n                \"zero\": true\n              },\n              \"axis\": {\n                \"values\": {\n                  \"expr\": \"[0, DATA_max]\"\n                },\n                \"labelExpr\": \"''$ '' + (abs(datum.value) >= 1e6 ? replace(replace(replace(format((datum.value) / 1e6, '',.1f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' M'' : abs(datum.value) >= 1e4 ? replace(replace(replace(format((datum.value) / 1e3, '',.0f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' mil'' : replace(replace(replace(format(datum.value, '',.0f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.''))\",\n                \"labelFontSize\": 11,\n                \"labelColor\": \"#5F6368\",\n                \"grid\": true,\n                \"gridColor\": \"#E8EAED\",\n                \"domain\": false,\n                \"ticks\": false,\n                \"orient\": \"bottom\"\n              }\n            },\n            \"opacity\": {\n              \"condition\": {\n                \"test\": \"datum.__selected__ == ''off''\",\n                \"value\": 0\n              },\n              \"value\": 1\n            },\n            \"tooltip\": [\n              {\n                \"field\": \"Category\",\n                \"title\": \"Categoría\"\n              },\n              {\n                \"field\": \"tt_sales\",\n                \"title\": \"Ventas\"\n              },\n              {\n                \"field\": \"tt_share\",\n                \"title\": \"% del total\"\n              },\n              {\n                \"field\": \"tt_cum\",\n                \"title\": \"% acumulado\"\n              },\n              {\n                \"field\": \"tt_rank\",\n                \"title\": \"Puesto\"\n              }\n            ]\n          }\n        },\n        {\n          \"name\": \"Mark_textSalesIn\",\n          \"transform\": [\n            {\n              \"filter\": \"datum.BarPx >= 84\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"dx\": 10,\n            \"fontSize\": 13,\n            \"fontWeight\": 700,\n            \"color\": \"white\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 0\n            },\n            \"text\": {\n              \"field\": \"tt_sales\"\n            },\n            \"color\": {\n              \"condition\": {\n                \"test\": \"datum.__selected__ == ''off''\",\n                \"value\": \"#3C4043\"\n              },\n              \"value\": \"white\"\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_textSalesOut\",\n          \"transform\": [\n            {\n              \"filter\": \"datum.BarPx < 84\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"dx\": 6,\n            \"fontSize\": 13,\n            \"fontWeight\": 700,\n            \"color\": \"#3C4043\"\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"tt_sales\"\n            },\n            \"color\": {\n              \"value\": \"#3C4043\"\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_textShare\",\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"right\",\n            \"fontSize\": 12,\n            \"fontWeight\": 600,\n            \"color\": \"#5F6368\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": -10\n            },\n            \"text\": {\n              \"field\": \"tt_share\"\n            },\n            \"color\": {\n              \"value\": \"#5F6368\"\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_headerShare\",\n          \"transform\": [\n            {\n              \"filter\": \"datum.Rank == 1\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"right\",\n            \"baseline\": \"bottom\",\n            \"fontSize\": 11,\n            \"color\": \"#5F6368\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": -10\n            },\n            \"y\": {\n              \"value\": -4\n            },\n            \"text\": {\n              \"value\": \"% del total\"\n            },\n            \"color\": {\n              \"value\": \"#5F6368\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"name\": \"Group_cumulative\",\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"CumPct\",\n          \"type\": \"quantitative\",\n          \"title\": null,\n          \"scale\": {\n            \"domain\": [\n              0,\n              1.12\n            ],\n            \"nice\": false,\n            \"zero\": true\n          },\n          \"axis\": {\n            \"values\": {\n              \"expr\": \"[0, UI_threshold, 1]\"\n            },\n            \"labelExpr\": \"replace(replace(replace(format((datum.value) * 100, ''.1f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' %''\",\n            \"labelFontSize\": 11,\n            \"labelColor\": \"#5F6368\",\n            \"grid\": false,\n            \"domain\": false,\n            \"ticks\": false,\n            \"orient\": \"top\"\n          }\n        }\n      },\n      \"layer\": [\n        {\n          \"name\": \"Mark_threshold\",\n          \"transform\": [\n            {\n              \"filter\": \"datum.Rank == 1\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"strokeDash\": [\n              6,\n              4\n            ],\n            \"strokeWidth\": 1.5,\n            \"color\": {\n              \"expr\": \"UI_colours[2]\"\n            }\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 0.8\n            },\n            \"y\": {\n              \"value\": 0\n            },\n            \"y2\": {\n              \"value\": 440\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_annotationThreshold\",\n          \"transform\": [\n            {\n              \"filter\": \"datum.Rank == 1\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"bottom\",\n            \"dx\": 4,\n            \"fontSize\": 12,\n            \"fontWeight\": 600,\n            \"color\": {\n              \"expr\": \"UI_colours[2]\"\n            }\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 0.8\n            },\n            \"y\": {\n              \"value\": 440\n            },\n            \"text\": {\n              \"value\": {\n                \"expr\": \"''80 %''\"\n              }\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_line\",\n          \"mark\": {\n            \"type\": \"line\",\n            \"strokeWidth\": 2.5,\n            \"color\": {\n              \"expr\": \"UI_Line\"\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_linePoints\",\n          \"mark\": {\n            \"type\": \"point\",\n            \"filled\": true,\n            \"fill\": \"white\",\n            \"stroke\": {\n              \"expr\": \"UI_Line\"\n            },\n            \"strokeWidth\": 2,\n            \"size\": 60\n          }\n        },\n        {\n          \"name\": \"Mark_textCumHalo\",\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"dx\": 8,\n            \"dy\": -8,\n            \"fontSize\": 12,\n            \"fontWeight\": 600,\n            \"stroke\": \"white\",\n            \"strokeWidth\": 4,\n            \"strokeJoin\": \"round\",\n            \"color\": \"white\"\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"tt_cum\"\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_textCum\",\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"dx\": 8,\n            \"dy\": -8,\n            \"fontSize\": 12,\n            \"fontWeight\": 600,\n            \"color\": {\n              \"expr\": \"UI_Line\"\n            }\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"tt_cum\"\n            }\n          }\n        },\n        {\n          \"name\": \"Mark_annotationVital\",\n          \"transform\": [\n            {\n              \"filter\": \"datum.Rank == 1\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"bottom\",\n            \"fontSize\": 14,\n            \"fontWeight\": 700,\n            \"color\": {\n              \"expr\": \"UI_colours[0]\"\n            }\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": -72\n            },\n            \"y\": {\n              \"value\": -26\n            },\n            \"text\": {\n              \"value\": {\n                \"expr\": \"datum.VitalCount + '' de '' + datum.Items + '' suman el '' + replace(replace(replace(format((datum.VitalReach) * 100, ''.1f''), regexp('','', ''g''), ''#''), regexp(''\\\\\\\\.'', ''g''), '',''), regexp(''#'', ''g''), ''.'') + '' %'' + '' de las ventas''\"\n              }\n            }\n          }\n        }\n      ]\n    }\n  ],\n  \"resolve\": {\n    \"scale\": {\n      \"x\": \"independent\",\n      \"color\": \"independent\"\n    }\n  },\n  \"config\": {\n    \"font\": \"Segoe UI\",\n    \"view\": {\n      \"stroke\": null\n    },\n    \"padding\": {\n      \"left\": 8,\n      \"right\": 16,\n      \"top\": 4,\n      \"bottom\": 4\n    }\n  }\n}'"
+                  "Value": "'{\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"params\": [\n    {\n      \"name\": \"INTERNAL_style\",\n      \"expr\": \"pluck(data(''dataset''),''ParameterValue'')[0]\"\n    },\n    {\n      \"name\": \"INTERNAL_palette\",\n      \"expr\": \"[INTERNAL_style === 1? ''black'': INTERNAL_style=== 2? ''#080202'': ''#799351'', INTERNAL_style ===1? ''gray'':INTERNAL_style===2? ''#454545'': ''#F7D060'', INTERNAL_style ===1? ''red'': INTERNAL_style=== 2?''#DDE6ED'': ''#CD1818'']\"\n    }\n  ],\n  \"transform\": [\n    {\n      \"calculate\": \"datum[''Category''] || datum[''Country''] || datum[''Month Name''] || datum[''Month''] || datum[''Product''] || datum[''Segment'']\",\n      \"as\": \"Category\"\n    },\n    {\n      \"sort\": [\n        {\n          \"field\": \"Total Ventas\",\n          \"order\": \"descending\"\n        }\n      ],\n      \"window\": [\n        {\n          \"field\": \"Total Ventas\",\n          \"op\": \"sum\",\n          \"as\": \"Total_Ventas_Acumulado\"\n        }\n      ],\n      \"ignorePeers\": true\n    },\n    {\n      \"sort\": [\n        {\n          \"field\": \"Total Ventas\"\n        }\n      ],\n      \"window\": [\n        {\n          \"field\": \"Total Ventas\",\n          \"op\": \"sum\",\n          \"as\": \"_GranTotal_Ventas\"\n        }\n      ],\n      \"frame\": [\n        null,\n        null\n      ]\n    },\n    {\n      \"calculate\": \"datum.Total_Ventas_Acumulado/datum._GranTotal_Ventas\",\n      \"as\": \"%_Acumulado\"\n    },\n    {\n      \"calculate\": \"datum[''Total Ventas'']/datum._GranTotal_Ventas\",\n      \"as\": \"PCT\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"opacity\": 0.3,\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"Total Ventas\"\n            },\n            \"color\": {\n              \"field\": \"%_Acumulado\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"range\": [\n                  {\n                    \"expr\": \"INTERNAL_palette[0]\"\n                  },\n                  {\n                    \"expr\": \"INTERNAL_palette[1]\"\n                  },\n                  {\n                    \"expr\": \"INTERNAL_palette[2]\"\n                  }\n                ]\n              },\n              \"legend\": null\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"Total Ventas__highlight\",\n              \"axis\": {\n                \"labels\": false\n              }\n            },\n            \"color\": {\n              \"field\": \"%_Acumulado\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"range\": [\n                  {\n                    \"expr\": \"INTERNAL_palette[0]\"\n                  },\n                  {\n                    \"expr\": \"INTERNAL_palette[1]\"\n                  },\n                  {\n                    \"expr\": \"INTERNAL_palette[2]\"\n                  }\n                ]\n              },\n              \"legend\": null\n            },\n            \"opacity\": {\n              \"condition\": {\n                \"test\": {\n                  \"field\": \"__selected__\",\n                  \"equal\": \"off\"\n                },\n                \"value\": 0\n              },\n              \"value\": 1\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"color\": \"#333333\",\n            \"xOffset\": 20\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"Total Ventas\",\n              \"format\": \"0.2s\"\n            },\n            \"x\": {\n              \"field\": \"Total Ventas\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"line\",\n            \"color\": \"black\",\n            \"point\": {\n              \"color\": \"black\",\n              \"filled\": false,\n              \"fill\": \"white\"\n            }\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"%_Acumulado\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"color\": \"#333333\",\n            \"xOffset\": 25\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"%_Acumulado\",\n              \"format\": \"0.0%\",\n              \"formatType\": \"pbiFormat\"\n            },\n            \"x\": {\n              \"field\": \"%_Acumulado\",\n              \"axis\": {\n                \"orient\": \"bottom\",\n                \"formatType\": \"pbiFormat\",\n                \"format\": \"0.0%\",\n                \"values\": [\n                  0,\n                  0.4,\n                  0.8,\n                  1\n                ],\n                \"tickCount\": 4\n              }\n            },\n            \"color\": {\n              \"field\": \"%_Acumulado\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"range\": [\n                  \"#17202A\",\n                  \"#D7DBDD\",\n                  \"#ECF0F1\"\n                ],\n                \"reverse\": true\n              },\n              \"legend\": null\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\"\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"PCT\",\n              \"format\": \"0.0%\",\n              \"formatType\": \"pbiFormat\"\n            },\n            \"x\": {\n              \"value\": -25\n            }\n          }\n        }\n      ]\n    }\n  ],\n  \"resolve\": {\n    \"scale\": {\n      \"x\": \"independent\",\n      \"color\": \"independent\"\n    }\n  },\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"Category\",\n      \"type\": \"nominal\",\n      \"sort\": {\n        \"field\": \"Total Ventas\",\n        \"op\": \"sum\",\n        \"order\": \"descending\"\n      },\n      \"axis\": {\n        \"labels\": true,\n        \"title\": \"\",\n        \"labelFontSize\": 14,\n        \"offset\": 40\n      }\n    },\n    \"x\": {\n      \"type\": \"quantitative\",\n      \"axis\": {\n        \"title\": \"\"\n      }\n    },\n    \"tooltip\": [\n      {\n        \"field\": \"Total Ventas\",\n        \"title\": \"Monto de Venta |\",\n        \"format\": \"$#0,,0\",\n        \"formatType\": \"pbiFormat\"\n      },\n      {\n        \"field\": \"%_Acumulado\",\n        \"title\": \"Porcentaje |\",\n        \"format\": \"0.0%\",\n        \"formatType\": \"pbiFormat\"\n      }\n    ]\n  },\n  \"description\": \"Pareto horizontal 80/20 con selector de categoría y tres estilos de color. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/pareto-verticales\"\n}'"
                 }
               }
             },
             "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'{}'"
+                  "Value": "'{\n  \"view\": {\"stroke\": \"transparent\"},\n  \"font\": \"Segoe UI\",\n  \"arc\": {},\n  \"area\": {\n    \"line\": true,\n    \"opacity\": 0.6\n  },\n  \"bar\": {},\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"path\": {},\n  \"point\": {\"filled\": true, \"size\": 75},\n  \"rect\": {},\n  \"shape\": {},\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#605E5C\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false,\n    \"labelColor\": \"#605E5C\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleColor\": \"#252423\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C6C4\",\n    \"gridDash\": [1, 5],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\n    \"labelPadding\": 5,\n    \"labelAngle\": 0\n  },\n  \"axisY\": {\n    \"labelPadding\": 10,\n    \"labels\": false\n  },\n  \"header\": {\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleFontSize\": 16,\n    \"titleColor\": \"#252423\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 12,\n    \"labelColor\": \"#605E5C\"\n  },\n  \"legend\": {\n    \"title\": \"Principio de Pareto\",\n    \"orient\": \"top\",\n    \"symbolStrokeWidth\": 0,\n    \"padding\": 10,\n    \"labelFont\": \"Helvetica Neue, Arial\",\n    \"labelFontSize\": 14,\n    \"labelFontWeight\": \"normal\",\n    \"labelColor\": \"#333333\",\n    \"titleFont\": \"Helvetica Neue, Arial\",\n    \"titleFontSize\": 14,\n    \"titleFontWeight\": \"normal\",\n    \"titleColor\": \"#333333\",\n    \"gradientLength\": 200,\n    \"gradientStrokeWidth\": 0,\n    \"gradientHeight\": 20,\n    \"gradientThickness\": 10,\n    \"gradientLabelOffset\": 4,\n    \"gradientLabelFont\": \"Helvetica Neue, Arial\",\n    \"gradientLabelFontSize\": 12,\n    \"gradientLabelFontWeight\": \"normal\",\n    \"gradientLabelColor\": \"#333333\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5.6.1'"
                 }
               }
             },
@@ -119,14 +190,14 @@
                 }
               }
             },
-            "enableSelection": {
+            "enableHighlight": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "enableHighlight": {
+            "enableSelection": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -139,24 +210,65 @@
                   "Value": "50D"
                 }
               }
-            },
-            "version": {
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "'5.20.1'"
+                  "Value": "false"
+                }
+              }
+            },
+            "showGutter": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showLineNumbers": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showViewportMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
-      ],
-      "developer": [
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
-            "version": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.7.1.0'"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Financials"
+                    }
+                  },
+                  "Property": "TextTitle"
                 }
               }
             }
