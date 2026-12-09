@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "stock-card-en",
   "position": {
-    "x": 24,
-    "y": 104,
-    "width": 1232,
-    "height": 592,
-    "z": 3000,
-    "tabOrder": 3
+    "x": 432.7912087912088,
+    "y": 132.13186813186815,
+    "z": 0,
+    "height": 246.06593406593407,
+    "width": 439.1208791208791,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
@@ -55,8 +55,8 @@
                 }
               },
               "queryRef": "StockPrices.Close Price",
-              "nativeQueryRef": "Price",
-              "displayName": "Price"
+              "nativeQueryRef": "Price__Total",
+              "displayName": "Price__Total"
             }
           ]
         }
@@ -81,6 +81,46 @@
       }
     },
     "objects": {
+      "display": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "236.06593406593407D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "429.1208791208791D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.5.1.0'"
+                }
+              }
+            },
+            "showVersionNotification": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "vega": [
         {
           "properties": {
@@ -94,14 +134,28 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"description\": \"Dynamic stock card: current price, change over the period, daily line with its trend and a colour that follows the polarity. Click a day to filter the report. By CSalcedoDataBI · https://csalcedodatabi.com/deneb/tarjetas-dinamicas\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"params\": [\n    {\n      \"name\": \"DATA_stock\",\n      \"expr\": \"length(data(''dataset'')) ? data(''dataset'')[0][''Stock''] : ''''\"\n    },\n    {\n      \"name\": \"DATA_min\",\n      \"expr\": \"length(data(''dataset'')) ? extent(pluck(data(''dataset''), ''Price''))[0] : 0\"\n    },\n    {\n      \"name\": \"DATA_max\",\n      \"expr\": \"length(data(''dataset'')) ? extent(pluck(data(''dataset''), ''Price''))[1] : 1\"\n    },\n    {\n      \"name\": \"DATA_polarity\",\n      \"value\": 1\n    },\n    {\n      \"name\": \"UI_Good\",\n      \"value\": \"#1A7F4B\"\n    },\n    {\n      \"name\": \"UI_Bad\",\n      \"value\": \"#B3261E\"\n    }\n  ],\n  \"title\": {\n    \"text\": {\n      \"expr\": \"DATA_stock + '': adjusted close price, day by day''\"\n    },\n    \"subtitle\": \"Current price, change over the period and dashed trend; the colour tells whether the price goes up or down · click a day to filter the report\",\n    \"anchor\": \"start\",\n    \"frame\": \"bounds\",\n    \"fontSize\": 18,\n    \"fontWeight\": 700,\n    \"subtitleFontSize\": 12,\n    \"subtitleColor\": \"#5F6368\",\n    \"offset\": 12\n  },\n  \"width\": 1192,\n  \"height\": 488,\n  \"transform\": [\n    {\n      \"filter\": \"datum.Stock == DATA_stock\"\n    },\n    {\n      \"calculate\": \"toDate(datum[''Date''])\",\n      \"as\": \"DateValue\"\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"first_value\",\n          \"field\": \"Price\",\n          \"as\": \"First\"\n        },\n        {\n          \"op\": \"last_value\",\n          \"field\": \"Price\",\n          \"as\": \"Last\"\n        },\n        {\n          \"op\": \"first_value\",\n          \"field\": \"DateValue\",\n          \"as\": \"FirstDate\"\n        },\n        {\n          \"op\": \"last_value\",\n          \"field\": \"DateValue\",\n          \"as\": \"LastDate\"\n        },\n        {\n          \"op\": \"count\",\n          \"as\": \"Days\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"DateValue\",\n          \"order\": \"ascending\"\n        }\n      ],\n      \"frame\": [\n        null,\n        null\n      ]\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"row_number\",\n          \"as\": \"DayNo\"\n        },\n        {\n          \"op\": \"lag\",\n          \"field\": \"Price\",\n          \"as\": \"Prev\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"DateValue\",\n          \"order\": \"ascending\"\n        }\n      ]\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"max\",\n          \"field\": \"Price\",\n          \"as\": \"High\"\n        },\n        {\n          \"op\": \"min\",\n          \"field\": \"Price\",\n          \"as\": \"Low\"\n        }\n      ]\n    },\n    {\n      \"calculate\": \"datum.First ? (datum.Last - datum.First) / abs(datum.First) : 0\",\n      \"as\": \"Change\"\n    },\n    {\n      \"calculate\": \"DATA_polarity * (datum.Last - datum.First) >= 0\",\n      \"as\": \"Good\"\n    },\n    {\n      \"calculate\": \"[''Jan'',''Feb'',''Mar'',''Apr'',''May'',''Jun'',''Jul'',''Aug'',''Sep'',''Oct'',''Nov'',''Dec''][month(datum.DateValue)] + '' '' + date(datum.DateValue) + '', '' + year(datum.DateValue)\",\n      \"as\": \"tt_date\"\n    },\n    {\n      \"calculate\": \"''$'' + format(datum.Price, '',.2f'')\",\n      \"as\": \"tt_price\"\n    },\n    {\n      \"calculate\": \"datum.Prev ? (((datum.Price - datum.Prev) / abs(datum.Prev)) >= 0 ? ''▲ '' : ''▼ '') + format((abs((datum.Price - datum.Prev) / abs(datum.Prev))) * 100, ''.1f'') + ''%'' : ''–''\",\n      \"as\": \"tt_day\"\n    },\n    {\n      \"calculate\": \"((datum.First ? (datum.Price - datum.First) / abs(datum.First) : 0) >= 0 ? ''▲ '' : ''▼ '') + format((abs(datum.First ? (datum.Price - datum.First) / abs(datum.First) : 0)) * 100, ''.1f'') + ''%''\",\n      \"as\": \"tt_trend\"\n    },\n    {\n      \"calculate\": \"format((datum.High ? datum.Price / datum.High : 0) * 100, ''.1f'') + ''%''\",\n      \"as\": \"tt_ofmax\"\n    }\n  ],\n  \"encoding\": {\n    \"x\": {\n      \"field\": \"DateValue\",\n      \"type\": \"temporal\",\n      \"timeUnit\": \"yearmonthdate\",\n      \"title\": null,\n      \"scale\": {\n        \"range\": [\n          420,\n          1144\n        ]\n      },\n      \"axis\": {\n        \"labelExpr\": \"[''Jan'',''Feb'',''Mar'',''Apr'',''May'',''Jun'',''Jul'',''Aug'',''Sep'',''Oct'',''Nov'',''Dec''][month(datum.value)] + '' '' + date(datum.value)\",\n        \"tickCount\": {\n          \"interval\": \"week\",\n          \"step\": 1\n        },\n        \"grid\": false,\n        \"labelFontSize\": 11,\n        \"labelColor\": \"#5F6368\",\n        \"domainColor\": \"#C4C7C5\",\n        \"tickColor\": \"#C4C7C5\"\n      }\n    },\n    \"y\": {\n      \"field\": \"Price\",\n      \"type\": \"quantitative\",\n      \"title\": null,\n      \"scale\": {\n        \"domain\": {\n          \"expr\": \"[DATA_min - (DATA_max - DATA_min) * 0.1, DATA_max + (DATA_max - DATA_min) * 0.14]\"\n        },\n        \"range\": [\n          472,\n          104\n        ],\n        \"nice\": false,\n        \"zero\": false\n      },\n      \"axis\": {\n        \"values\": {\n          \"expr\": \"[DATA_min, DATA_max]\"\n        },\n        \"labelExpr\": \"''$'' + format(datum.value, '',.2f'')\",\n        \"offset\": -408,\n        \"labelFontSize\": 11,\n        \"labelColor\": \"#5F6368\",\n        \"grid\": false,\n        \"domain\": false,\n        \"ticks\": false\n      }\n    }\n  },\n  \"layer\": [\n    {\n      \"name\": \"Mark_cardEdge\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.DayNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": {\n          \"expr\": \"datum.Good ? UI_Good : UI_Bad\"\n        },\n        \"cornerRadiusTopRight\": 10,\n        \"cornerRadiusBottomRight\": 10\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 1184\n        },\n        \"x2\": {\n          \"value\": 1192\n        },\n        \"y\": {\n          \"value\": 0\n        },\n        \"y2\": {\n          \"value\": 488\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_rangeRules\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.Price == datum.High || datum.Price == datum.Low\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#DADCE0\",\n        \"strokeDash\": [\n          2,\n          4\n        ]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 420\n        },\n        \"x2\": {\n          \"value\": 1144\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_trend\",\n      \"transform\": [\n        {\n          \"regression\": \"Price\",\n          \"on\": \"DateValue\",\n          \"groupby\": [\n            \"Good\"\n          ]\n        }\n      ],\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeDash\": [\n          6,\n          6\n        ],\n        \"strokeWidth\": 2,\n        \"color\": {\n          \"expr\": \"datum.Good ? UI_Good : UI_Bad\"\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_line\",\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeWidth\": 2.5,\n        \"color\": \"#3C4043\",\n        \"interpolate\": \"monotone\"\n      }\n    },\n    {\n      \"name\": \"Mark_points\",\n      \"params\": [\n        {\n          \"name\": \"__select__\",\n          \"select\": {\n            \"type\": \"point\",\n            \"on\": \"click\"\n          }\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": 40,\n        \"color\": \"#3C4043\",\n        \"stroke\": \"white\",\n        \"strokeWidth\": 1,\n        \"cursor\": \"pointer\"\n      },\n      \"encoding\": {\n        \"opacity\": {\n          \"condition\": {\n            \"test\": \"datum.__selected__ == ''off''\",\n            \"value\": 0.2\n          },\n          \"value\": 1\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"Stock\",\n            \"title\": \"Stock\"\n          },\n          {\n            \"field\": \"tt_date\",\n            \"title\": \"Date\"\n          },\n          {\n            \"field\": \"tt_price\",\n            \"title\": \"Close price\"\n          },\n          {\n            \"field\": \"tt_day\",\n            \"title\": \"Change on the day\"\n          },\n          {\n            \"field\": \"tt_trend\",\n            \"title\": \"Trend since the first day\"\n          },\n          {\n            \"field\": \"tt_ofmax\",\n            \"title\": \"% of the period high\"\n          }\n        ]\n      }\n    },\n    {\n      \"name\": \"Mark_annotationHigh\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.Price == datum.High\"\n        },\n        {\n          \"window\": [\n            {\n              \"op\": \"row_number\",\n              \"as\": \"HighNo\"\n            }\n          ]\n        },\n        {\n          \"filter\": \"datum.HighNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"bottom\",\n        \"dy\": -10,\n        \"fontSize\": 11,\n        \"color\": \"#5F6368\"\n      },\n      \"encoding\": {\n        \"text\": {\n          \"value\": {\n            \"expr\": \"''High: '' + ''$'' + format(datum.Price, '',.2f'')\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_textHeadline\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.DayNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"fontSize\": 22,\n        \"fontWeight\": 700,\n        \"color\": {\n          \"expr\": \"datum.Good ? UI_Good : UI_Bad\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 32\n        },\n        \"y\": {\n          \"value\": 28\n        },\n        \"text\": {\n          \"value\": {\n            \"expr\": \"DATA_stock + '' · '' + datum.Days + ''-day '' + (datum.Change >= 0 ? ''gain'' : ''loss'') + '' of '' + format((abs(datum.Change)) * 100, ''.1f'') + ''%''\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_textDates\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.DayNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"fontSize\": 13,\n        \"fontWeight\": 400,\n        \"color\": \"#5F6368\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 32\n        },\n        \"y\": {\n          \"value\": 62\n        },\n        \"text\": {\n          \"value\": {\n            \"expr\": \"[''Jan'',''Feb'',''Mar'',''Apr'',''May'',''Jun'',''Jul'',''Aug'',''Sep'',''Oct'',''Nov'',''Dec''][month(datum.FirstDate)] + '' '' + date(datum.FirstDate) + '', '' + year(datum.FirstDate) + '' – '' + [''Jan'',''Feb'',''Mar'',''Apr'',''May'',''Jun'',''Jul'',''Aug'',''Sep'',''Oct'',''Nov'',''Dec''][month(datum.LastDate)] + '' '' + date(datum.LastDate) + '', '' + year(datum.LastDate)\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_textCurrent\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.DayNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"fontSize\": 15,\n        \"fontWeight\": 600,\n        \"color\": \"#3C4043\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 32\n        },\n        \"y\": {\n          \"value\": 150\n        },\n        \"text\": {\n          \"value\": {\n            \"expr\": \"''Current price''\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_textPrice\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.DayNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"fontSize\": 52,\n        \"fontWeight\": 700,\n        \"color\": {\n          \"expr\": \"datum.Good ? UI_Good : UI_Bad\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 32\n        },\n        \"y\": {\n          \"value\": 174\n        },\n        \"text\": {\n          \"value\": {\n            \"expr\": \"''$'' + format(datum.Last, '',.2f'')\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_annotationChange\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.DayNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"fontSize\": 15,\n        \"fontWeight\": 600,\n        \"color\": {\n          \"expr\": \"datum.Good ? UI_Good : UI_Bad\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 32\n        },\n        \"y\": {\n          \"value\": 242\n        },\n        \"text\": {\n          \"value\": {\n            \"expr\": \"((datum.Change) >= 0 ? ''▲ '' : ''▼ '') + format((abs(datum.Change)) * 100, ''.1f'') + ''%'' + '' since '' + ''$'' + format(datum.First, '',.2f'')\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"Mark_textRange\",\n      \"transform\": [\n        {\n          \"filter\": \"datum.DayNo == 1\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"fontSize\": 12,\n        \"fontWeight\": 400,\n        \"color\": \"#5F6368\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 32\n        },\n        \"y\": {\n          \"value\": 270\n        },\n        \"text\": {\n          \"value\": {\n            \"expr\": \"''High '' + ''$'' + format(datum.High, '',.2f'') + '' · low '' + ''$'' + format(datum.Low, '',.2f'')\"\n          }\n        }\n      }\n    }\n  ],\n  \"config\": {\n    \"font\": \"Segoe UI\",\n    \"view\": {\n      \"fill\": \"#F6F7F8\",\n      \"stroke\": null,\n      \"cornerRadius\": 10\n    },\n    \"padding\": {\n      \"left\": 8,\n      \"right\": 8,\n      \"top\": 4,\n      \"bottom\": 4\n    }\n  }\n}'"
+                  "Value": "'{\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"transform\": [\n    {\n      \"window\": [\n        {\n          \"field\": \"Price__Total\",\n          \"op\": \"first_value\",\n          \"as\": \"first_value\"\n        },\n        {\n          \"field\": \"Date\",\n          \"op\": \"first_value\",\n          \"as\": \"first_date\"\n        }\n      ]\n    },\n    {\n      \"window\": [\n        {\n          \"field\": \"Price__Total\",\n          \"op\": \"last_value\",\n          \"as\": \"last_value\"\n        },\n        {\n          \"field\": \"Date\",\n          \"op\": \"last_value\",\n          \"as\": \"last_date\"\n        },\n        {\n          \"field\": \"Date\",\n          \"op\": \"count\",\n          \"as\": \"CountRow\"\n        }\n      ],\n      \"frame\": [\n        null,\n        null\n      ]\n    },\n    {\n      \"calculate\": \"datum.last_value - datum.first_value\",\n      \"as\": \"SentimentColor\"\n    },\n    {\n      \"calculate\": \"(datum.last_value - datum.first_value) / datum.first_value\",\n      \"as\": \"PctDiff\"\n    },\n    {\n      \"calculate\": \"pbiFormat(datum.first_date,''M-dd-yyyy'') + '' to ''+ pbiFormat(datum.last_date,''M-dd-yyyy'')\",\n      \"as\": \"__date__\"\n    },\n    {\n      \"calculate\": \"datum[''Stock''] + '' '' + datum.CountRow + ''-Day'' + (datum.PctDiff < 0 ? '' Loss '' : '' Gain '') + pbiFormat(datum.PctDiff, ''0.0%'')\",\n      \"as\": \"__title__\"\n    }\n  ],\n  \"width\": 200,\n  \"height\": 120,\n  \"layer\": [\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.__row__ == 1\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"align\": \"left\",\n            \"fill\": \"gray\",\n            \"opacity\": 0.1,\n            \"height\": 170,\n            \"width\": 385,\n            \"yOffset\": 60,\n            \"xOffset\": -180,\n            \"cornerRadius\": 15\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"align\": \"left\",\n            \"color\": {\n              \"expr\": \"datum.SentimentColor<0? ''firebrick'':''green''\"\n            },\n            \"height\": 170,\n            \"width\": 15,\n            \"yOffset\": 60,\n            \"xOffset\": 200\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"color\": \"black\",\n            \"fontWeight\": 600,\n            \"fontSize\": 14\n          },\n          \"encoding\": {\n            \"text\": {\n              \"value\": \"Current Price\"\n            },\n            \"x\": {\n              \"value\": -100\n            },\n            \"y\": {\n              \"value\": 40\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"color\": \"black\",\n            \"fontWeight\": 900,\n            \"fontSize\": 14\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"__title__\"\n            },\n            \"x\": {\n              \"value\": -160\n            },\n            \"y\": {\n              \"value\": -52\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"color\": \"black\",\n            \"align\": \"left\",\n            \"fontWeight\": 400,\n            \"fontSize\": 10\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"__date__\"\n            },\n            \"x\": {\n              \"value\": -160\n            },\n            \"y\": {\n              \"value\": -35\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"color\": {\n              \"expr\": \"datum.SentimentColor<0? ''firebrick'':''green''\"\n            },\n            \"fontWeight\": 700,\n            \"fontSize\": 25\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"last_value\",\n              \"formatType\": \"pbiFormat\",\n              \"format\": \"$0.0\"\n            },\n            \"x\": {\n              \"value\": -100\n            },\n            \"y\": {\n              \"value\": 70\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeWidth\": 1.5,\n        \"color\": \"black\",\n        \"opacity\": 0.7,\n        \"tooltip\": true\n      },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"Price__Total\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"regression\": \"Price__Total\",\n          \"on\": \"Date\"\n        },\n        {\n          \"window\": [\n            {\n              \"field\": \"Price__Total\",\n              \"op\": \"first_value\",\n              \"as\": \"first_value\"\n            }\n          ]\n        },\n        {\n          \"window\": [\n            {\n              \"field\": \"Price__Total\",\n              \"op\": \"last_value\",\n              \"as\": \"last_value\"\n            }\n          ],\n          \"frame\": [\n            null,\n            null\n          ]\n        },\n        {\n          \"calculate\": \"datum.last_value-datum.first_value\",\n          \"as\": \"SentimentColor\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeWidth\": 1.5,\n        \"strokeDash\": [\n          4,\n          8\n        ],\n        \"color\": {\n          \"expr\": \"datum.SentimentColor<0? ''firebrick'' : ''green'' \"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Date\",\n          \"type\": \"ordinal\"\n        },\n        \"y\": {\n          \"field\": \"Price__Total\",\n          \"type\": \"quantitative\"\n        }\n      }\n    }\n  ],\n  \"encoding\": {\n    \"x\": {\n      \"field\": \"Date\",\n      \"timeUnit\": \"monthdate\",\n      \"type\": \"nominal\",\n      \"axis\": {\n        \"labelExpr\": \"[datum.label[0] + ''-'' +split(datum.label,'' '')[1]]\",\n        \"title\": \"\",\n        \"labelFontSize\": 8,\n        \"labelSeparation\": 1,\n        \"tickCount\": 10\n      }\n    },\n    \"y\": {\n      \"type\": \"quantitative\",\n      \"axis\": {\n        \"labelFontSize\": 8,\n        \"title\": \"\"\n      },\n      \"scale\": {\n        \"type\": \"linear\",\n        \"zero\": false\n      }\n    }\n  },\n  \"description\": \"Dynamic stock card with its trend line. By CSalcedoDataBI · https://csalcedodatabi.com/deneb/tarjetas-dinamicas\"\n}'"
                 }
               }
             },
             "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'{}'"
+                  "Value": "'{\n  \"view\": {\"stroke\": \"transparent\"},\n  \"font\": \"Segoe UI\",\n  \"arc\": {},\n  \"area\": {\n    \"line\": true,\n    \"opacity\": 0.6\n  },\n  \"bar\": {},\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"path\": {},\n  \"point\": {\"filled\": true, \"size\": 75},\n  \"rect\": {},\n  \"shape\": {},\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  },\n  \"text\": {\n    \"font\": \"Segoe UI\",\n    \"fontSize\": 12,\n    \"fill\": \"#605E5C\"\n  },\n  \"axis\": {\n    \"ticks\": false,\n    \"grid\": false,\n    \"domain\": false,\n    \"labelColor\": \"#605E5C\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleColor\": \"#252423\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C6C4\",\n    \"gridDash\": [1, 5],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\"labelPadding\": 5},\n  \"axisY\": {\"labelPadding\": 10},\n  \"header\": {\n    \"titleFont\": \"wf_standard-font, helvetica, arial, sans-serif\",\n    \"titleFontSize\": 16,\n    \"titleColor\": \"#252423\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#605E5C\"\n  },\n  \"legend\": {\n    \"titleFont\": \"Segoe UI\",\n    \"titleFontWeight\": \"bold\",\n    \"titleColor\": \"#605E5C\",\n    \"labelFont\": \"Segoe UI\",\n    \"labelFontSize\": 13.333333333333332,\n    \"labelColor\": \"#605E5C\",\n    \"symbolType\": \"circle\",\n    \"symbolSize\": 75\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5.6.1'"
                 }
               }
             },
@@ -119,6 +173,13 @@
                 }
               }
             },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "enableSelection": {
               "expr": {
                 "Literal": {
@@ -126,37 +187,10 @@
                 }
               }
             },
-            "enableHighlight": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "selectionMaxDataPoints": {
               "expr": {
                 "Literal": {
                   "Value": "50D"
-                }
-              }
-            },
-            "version": {
-              "expr": {
-                "Literal": {
-                  "Value": "'5.20.1'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "developer": [
-        {
-          "properties": {
-            "version": {
-              "expr": {
-                "Literal": {
-                  "Value": "'1.7.1.0'"
                 }
               }
             }
