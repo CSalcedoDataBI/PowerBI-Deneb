@@ -92,6 +92,30 @@ table DimProduct
 		lineageTag: d1829387-54f1-5897-bfa6-de0279881a8e
 		sourceColumn: SubCategoryName
 
+	/// Product subcategory in English, for the English report page. Display only: it maps SubCategoryName one to one.
+	column SubCategoryNameEN = ```
+			SWITCH (
+				DimProduct[SubCategoryName],
+				"Computadoras", "Computers",
+				"Consolas de Videojuegos", "Game Consoles",
+				"Cámaras y Videocámaras", "Cameras and Camcorders",
+				"Dispositivos de Streaming", "Streaming Devices",
+				"Electrodomésticos Grandes", "Large Appliances",
+				"Hogar Inteligente", "Smart Home",
+				"Juguetes e Infantil", "Toys and Kids",
+				"Música Física", "Physical Music",
+				"Películas y Series (Físico)", "Movies and TV (Physical)",
+				"Pequeños Electrodomésticos", "Small Appliances",
+				"TV y Video", "TV and Video",
+				"Teléfonos Móviles", "Mobile Phones",
+				"Videojuegos", "Video Games",
+				DimProduct[SubCategoryName]
+			)
+			```
+		dataType: string
+		lineageTag: 6f1c2a4e-8b3d-4e5f-9a7b-2c4d6e8f0a1b
+		summarizeBy: none
+
 	partition DimProduct = m
 		mode: import
 		source =
