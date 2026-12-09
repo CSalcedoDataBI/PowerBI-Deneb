@@ -36,7 +36,7 @@ orden.
 ## Páginas
 
 - **«Español»**: el diseño publicado (Month Name, banda de descuento None,
-  Style 3).
+  Style 3), con los meses del gráfico en español.
 - **«English»**: una copia de la anterior; cambia solo el texto del enlace a la
   publicación.
 - **«ParetoVetical»**: la primera versión, sin estilos ni título, por producto.

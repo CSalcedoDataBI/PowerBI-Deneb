@@ -94,11 +94,11 @@
       "as": "PctDiff"
     },
     {
-      "calculate": "pbiFormat(datum.first_date,'M-dd-yyyy') + ' to '+ pbiFormat(datum.last_date,'M-dd-yyyy')",
+      "calculate": "pbiFormat(datum.first_date,'dd-MM-yyyy') + ' a '+ pbiFormat(datum.last_date,'dd-MM-yyyy')",
       "as": "__date__"
     },
     {
-      "calculate": "datum['__1__'] + ' ' + datum.CountRow + '-Day' + (datum.PctDiff < 0 ? ' Loss ' : ' Gain ') + pbiFormat(datum.PctDiff, '0.0%')",
+      "calculate": "datum['__1__'] + (datum.PctDiff < 0 ? ' Pérdida ' : ' Ganancia ') + datum.CountRow + ' días ' + pbiFormat(datum.PctDiff, '0.0%')",
       "as": "__title__"
     }
   ],
@@ -147,7 +147,7 @@
           },
           "encoding": {
             "text": {
-              "value": "Current Price"
+              "value": "Precio actual"
             },
             "x": {
               "value": -100
@@ -298,7 +298,7 @@
       "timeUnit": "monthdate",
       "type": "nominal",
       "axis": {
-        "labelExpr": "[datum.label[0] + '-' +split(datum.label,' ')[1]]",
+        "labelExpr": "[slice('EFMAMJJASOND', month(datum.value), month(datum.value) + 1) + '-' +split(datum.label,' ')[1]]",
         "title": "",
         "labelFontSize": 8,
         "labelSeparation": 1,

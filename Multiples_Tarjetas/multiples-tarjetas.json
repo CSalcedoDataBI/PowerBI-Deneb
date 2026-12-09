@@ -147,7 +147,7 @@
       "as": "PctDiff"
     },
     {
-      "calculate": "pbiFormat(datum.first_date,'MM-dd-yyyy') + ' to '+ pbiFormat(datum.last_date,'MM-dd-yyyy')",
+      "calculate": "pbiFormat(datum.first_date,'dd-MM-yyyy') + ' a '+ pbiFormat(datum.last_date,'dd-MM-yyyy')",
       "as": "__date__"
     },
     {
@@ -244,7 +244,7 @@
               "encoding": {
                 "text": {
                   "value": {
-                    "expr": "INTERNAL_metricName"
+                    "expr": "({'Margin': 'Margen', 'Raw Amount': 'Importe bruto', 'Sales Amount': 'Ventas', 'Total Cost': 'Costo total', 'Total Quantity': 'Cantidad total'})[INTERNAL_metricName] || INTERNAL_metricName"
                   }
                 },
                 "x": {
@@ -483,7 +483,7 @@
               "encoding": {
                 "text": {
                   "value": {
-                    "expr": "INTERNAL_metricName"
+                    "expr": "({'Margin': 'Margen', 'Raw Amount': 'Importe bruto', 'Sales Amount': 'Ventas', 'Total Cost': 'Costo total', 'Total Quantity': 'Cantidad total'})[INTERNAL_metricName] || INTERNAL_metricName"
                   }
                 },
                 "x": {
@@ -722,7 +722,7 @@
               "encoding": {
                 "text": {
                   "value": {
-                    "expr": "INTERNAL_metricName"
+                    "expr": "({'Margin': 'Margen', 'Raw Amount': 'Importe bruto', 'Sales Amount': 'Ventas', 'Total Cost': 'Costo total', 'Total Quantity': 'Cantidad total'})[INTERNAL_metricName] || INTERNAL_metricName"
                   }
                 },
                 "x": {
@@ -961,7 +961,7 @@
               "encoding": {
                 "text": {
                   "value": {
-                    "expr": "INTERNAL_metricName"
+                    "expr": "({'Margin': 'Margen', 'Raw Amount': 'Importe bruto', 'Sales Amount': 'Ventas', 'Total Cost': 'Costo total', 'Total Quantity': 'Cantidad total'})[INTERNAL_metricName] || INTERNAL_metricName"
                   }
                 },
                 "x": {
@@ -1200,7 +1200,7 @@
               "encoding": {
                 "text": {
                   "value": {
-                    "expr": "INTERNAL_metricName"
+                    "expr": "({'Margin': 'Margen', 'Raw Amount': 'Importe bruto', 'Sales Amount': 'Ventas', 'Total Cost': 'Costo total', 'Total Quantity': 'Cantidad total'})[INTERNAL_metricName] || INTERNAL_metricName"
                   }
                 },
                 "x": {
@@ -1439,7 +1439,7 @@
               "encoding": {
                 "text": {
                   "value": {
-                    "expr": "INTERNAL_metricName"
+                    "expr": "({'Margin': 'Margen', 'Raw Amount': 'Importe bruto', 'Sales Amount': 'Ventas', 'Total Cost': 'Costo total', 'Total Quantity': 'Cantidad total'})[INTERNAL_metricName] || INTERNAL_metricName"
                   }
                 },
                 "x": {

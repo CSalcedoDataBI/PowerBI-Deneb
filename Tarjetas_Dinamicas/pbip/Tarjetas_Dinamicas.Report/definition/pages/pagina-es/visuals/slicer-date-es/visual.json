@@ -28,7 +28,8 @@
               },
               "queryRef": "StockPrices.Date",
               "nativeQueryRef": "Date",
-              "active": true
+              "active": true,
+              "displayName": "Fecha"
             }
           ]
         }

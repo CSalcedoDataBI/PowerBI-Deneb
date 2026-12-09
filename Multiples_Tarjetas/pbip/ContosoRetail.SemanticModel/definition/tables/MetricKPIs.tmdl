@@ -35,17 +35,26 @@ table MetricKPIs
 
 		annotation SummarizationSetBy = Automatic
 
+	column Metrica
+		dataType: string
+		lineageTag: d1a5c0de-0000-4000-8000-000000000101
+		summarizeBy: none
+		sourceColumn: Metrica
+		sortByColumn: MetricName
+
+		annotation SummarizationSetBy = Automatic
+
 	partition MetricKPIs = m
 		mode: import
 		source =
 				#table(
-					type table [MetricName = text, Polarity = Int64.Type],
+					type table [MetricName = text, Polarity = Int64.Type, Metrica = text],
 					{
-						{"Margin", 1},
-						{"Raw Amount", 1},
-						{"Sales Amount", 1},
-						{"Total Cost", -1},
-						{"Total Quantity", 1}
+						{"Margin", 1, "Margen"},
+						{"Raw Amount", 1, "Importe bruto"},
+						{"Sales Amount", 1, "Ventas"},
+						{"Total Cost", -1, "Costo total"},
+						{"Total Quantity", 1, "Cantidad total"}
 					}
 				)
 

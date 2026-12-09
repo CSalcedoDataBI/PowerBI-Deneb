@@ -28,7 +28,8 @@
               },
               "queryRef": "StockPrices.Stock",
               "nativeQueryRef": "Stock",
-              "active": true
+              "active": true,
+              "displayName": "Acción"
             }
           ]
         }
