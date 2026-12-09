@@ -1,0 +1,374 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Diagrama de Gantt: cada barra es una tarea, desde el día en que empieza hasta el día en que termina, con su duración dentro. Un clic en una tarea filtra el informe. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/gantt-chart",
+  "usermeta": {
+    "information": {
+      "name": "Diagrama de Gantt",
+      "description": "Diagrama de Gantt con la duración de cada tarea, el eje de días de 0 al último día de los datos y cross-filter al hacer clic. Autor: Cristobal Salcedo Beltrán.",
+      "author": "Cristobal Salcedo Beltrán"
+    },
+    "deneb": {
+      "build": "1.7.1.0",
+      "metaVersion": 1,
+      "provider": "vegaLite",
+      "providerVersion": "5.20.1"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": true,
+      "selectionMode": "simple",
+      "highlight": false,
+      "dataPointLimit": 50
+    },
+    "config": "{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"background\": \"transparent\",\n  \"axisX\": {\n    \"orient\": \"bottom\",\n    \"offset\": 5,\n    \"grid\": true,\n    \"tickRound\": true,\n    \"labelFontSize\": 14\n  },\n  \"axisY\": {\n    \"domain\": false,\n    \"tickWidth\": 46,\n    \"tickSize\": 300,\n    \"tickColor\": {\n      \"expr\": \"split(datum.value,'|')[0]=='on'?'#08534b': '#eee'\"\n    },\n    \"labelColor\": {\n      \"expr\": \"split(datum.value,'|')[0]=='on'?'white': 'black'\"\n    },\n    \"offset\": 15,\n    \"grid\": false,\n    \"tickRound\": true,\n    \"labelFontSize\": 18,\n    \"labelAlign\": \"left\",\n    \"labelLimit\": 370,\n    \"labelPadding\": -4,\n    \"titleAlign\": \"left\",\n    \"titleAnchor\": \"start\",\n    \"titleAngle\": 0,\n    \"titleFontSize\": 20,\n    \"titlePadding\": -12,\n    \"titleY\": -5\n  }\n}",
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "Tarea",
+        "description": "Nombre de la tarea (una barra por tarea)",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__1__",
+        "name": "Start_Day",
+        "description": "Día en que empieza la tarea",
+        "kind": "column",
+        "type": "numeric"
+      },
+      {
+        "key": "__2__",
+        "name": "End_Day",
+        "description": "Día en que termina la tarea",
+        "kind": "column",
+        "type": "numeric"
+      },
+      {
+        "key": "__3__",
+        "name": "Task_Order",
+        "description": "Orden de la tarea en el eje",
+        "kind": "column",
+        "type": "numeric"
+      },
+      {
+        "key": "__4__",
+        "name": "Duration",
+        "description": "Duración de la tarea en días",
+        "kind": "column",
+        "type": "numeric"
+      }
+    ]
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "params": [
+    {
+      "name": "DATA_lastDay",
+      "expr": "max(1, extent(pluck(data('dataset'), '__2__'))[1])"
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.__selected__ + '|' + datum['__0__']",
+      "as": "selectedTask"
+    },
+    {
+      "calculate": "replace(format(datum['__4__'] / DATA_lastDay * 100, '.1f'), '.', ',') + ' %'",
+      "as": "shareLabel"
+    },
+    {
+      "calculate": "replace(format(datum['__2__'] / DATA_lastDay * 100, '.1f'), '.', ',') + ' %'",
+      "as": "cumulLabel"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "longestRank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "__4__",
+          "order": "descending"
+        },
+        {
+          "field": "__3__"
+        }
+      ]
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "selectedTask",
+      "type": "ordinal",
+      "axis": {
+        "title": "Tarea",
+        "labelExpr": "split(datum.value, '|')[1]"
+      },
+      "sort": {
+        "field": "__3__"
+      }
+    },
+    "x": {
+      "field": "__1__",
+      "type": "quantitative",
+      "title": "Día del proceso",
+      "scale": {
+        "domain": [
+          0,
+          {
+            "expr": "DATA_lastDay"
+          }
+        ],
+        "nice": false
+      },
+      "axis": {
+        "values": {
+          "expr": "DATA_lastDay % 7 == 0 ? sequence(0, DATA_lastDay + 1, 7) : [0, round(DATA_lastDay / 4), round(DATA_lastDay / 2), round(3 * DATA_lastDay / 4), DATA_lastDay]"
+        },
+        "titleFontSize": 14,
+        "titleColor": "#555"
+      }
+    },
+    "x2": {
+      "field": "__2__"
+    },
+    "tooltip": [
+      {
+        "field": "__0__",
+        "type": "nominal",
+        "title": "Tarea"
+      },
+      {
+        "field": "__1__",
+        "type": "quantitative",
+        "title": "Empieza el día"
+      },
+      {
+        "field": "__2__",
+        "type": "quantitative",
+        "title": "Termina el día"
+      },
+      {
+        "field": "__4__",
+        "type": "quantitative",
+        "title": "Duración (días)"
+      },
+      {
+        "field": "shareLabel",
+        "type": "nominal",
+        "title": "% del total del proceso"
+      },
+      {
+        "field": "cumulLabel",
+        "type": "nominal",
+        "title": "Avance acumulado al terminar"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "name": "Mark_barLegend",
+      "mark": {
+        "type": "bar",
+        "color": "#08534b",
+        "height": 20
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width/2.5"
+          }
+        },
+        "x2": {
+          "value": {
+            "expr": "width/2.3"
+          }
+        },
+        "y": {
+          "value": -25
+        },
+        "tooltip": null
+      }
+    },
+    {
+      "name": "Mark_textLegend",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "color": "#020202",
+        "fontSize": 18
+      },
+      "encoding": {
+        "text": {
+          "value": "Duración (días)"
+        },
+        "x": {
+          "value": {
+            "expr": "width/2.2"
+          }
+        },
+        "y": {
+          "value": -25
+        },
+        "tooltip": null
+      }
+    },
+    {
+      "name": "Mark_barChart",
+      "mark": {
+        "type": "bar",
+        "color": "#08534b",
+        "cornerRadiusTopRight": 5,
+        "cornerRadiusBottomRight": 5
+      },
+      "params": [
+        {
+          "name": "__select__",
+          "select": {
+            "type": "point",
+            "on": "click"
+          }
+        }
+      ],
+      "encoding": {
+        "opacity": {
+          "condition": {
+            "test": {
+              "field": "__selected__",
+              "equal": "off"
+            },
+            "value": 0.3
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "name": "Mark_textChart",
+      "transform": [
+        {
+          "filter": "datum['__4__'] >= 4"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 15,
+        "align": "left",
+        "color": "#fff",
+        "dx": 8
+      },
+      "encoding": {
+        "text": {
+          "value": {
+            "expr": "datum['__4__'] + (datum['__4__'] == 1 ? ' día' : ' días')"
+          }
+        },
+        "x2": null
+      }
+    },
+    {
+      "name": "Mark_textChartShort",
+      "transform": [
+        {
+          "filter": "datum['__4__'] < 4"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 15,
+        "align": "left",
+        "color": "#08534b",
+        "dx": 6
+      },
+      "encoding": {
+        "x": {
+          "field": "__2__",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              {
+                "expr": "DATA_lastDay"
+              }
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": {
+              "expr": "DATA_lastDay % 7 == 0 ? sequence(0, DATA_lastDay + 1, 7) : [0, round(DATA_lastDay / 4), round(DATA_lastDay / 2), round(3 * DATA_lastDay / 4), DATA_lastDay]"
+            },
+            "titleFontSize": 14,
+            "titleColor": "#555"
+          }
+        },
+        "text": {
+          "value": {
+            "expr": "datum['__4__'] + (datum['__4__'] == 1 ? ' día' : ' días')"
+          }
+        },
+        "x2": null
+      }
+    },
+    {
+      "name": "Mark_annotationLongest",
+      "transform": [
+        {
+          "filter": "datum.longestRank == 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 14,
+        "fontStyle": "italic",
+        "align": "left",
+        "color": "#08534b",
+        "dx": 8
+      },
+      "encoding": {
+        "x": {
+          "field": "__2__",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              {
+                "expr": "DATA_lastDay"
+              }
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": {
+              "expr": "DATA_lastDay % 7 == 0 ? sequence(0, DATA_lastDay + 1, 7) : [0, round(DATA_lastDay / 4), round(DATA_lastDay / 2), round(3 * DATA_lastDay / 4), DATA_lastDay]"
+            },
+            "titleFontSize": 14,
+            "titleColor": "#555"
+          }
+        },
+        "text": {
+          "value": {
+            "expr": "'◀ la etapa más larga: ' + datum.shareLabel + ' del proceso'"
+          }
+        },
+        "x2": null
+      }
+    }
+  ],
+  "title": {
+    "text": {
+      "expr": "'Proceso de contratación: ' + DATA_lastDay + ' días de principio a fin'"
+    },
+    "subtitle": "Cada barra va del día en que empieza la tarea al día en que termina · un clic en una tarea filtra el informe",
+    "fontSize": 25,
+    "subtitleFontSize": 14,
+    "subtitleColor": "#555",
+    "subtitlePadding": 8,
+    "anchor": "middle",
+    "frame": "bounds",
+    "offset": 40
+  }
+}

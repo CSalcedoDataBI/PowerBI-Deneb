@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Gantt_Chart"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "56dc46d9-adfa-c2d5-3812-788df91b8c20"
+  }
+}
