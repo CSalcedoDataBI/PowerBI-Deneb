@@ -82,7 +82,7 @@
   ],
   "title": {
     "text": "Ventas por producto (Principio de Pareto)",
-    "subtitle": "'Muestra la contribución de los productos al total de ventas",
+    "subtitle": "Muestra la contribución de los productos al total de ventas",
     "fontSize": 20,
     "color": "#333333"
   },
@@ -194,7 +194,7 @@
           "mark": {
             "type": "text",
             "color": "#333333",
-            "yOffset": -16
+            "yOffset": 16
           },
           "encoding": {
             "text": {
