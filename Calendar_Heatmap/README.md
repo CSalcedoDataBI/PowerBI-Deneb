@@ -52,13 +52,24 @@ del domingo (4.637.342 frente a 927.270).
 - **Los días sin venta van en gris** (`#E8E6E3`), distinto del extremo claro de la
   rampa: «no vendimos» y «vendimos poco» son cosas distintas.
 
+## Dos idiomas
+
+El informe trae el mismo visual en dos páginas:
+
+- **«Español»**: meses (`ene`, `feb`…) y días (`L`, `M`, `X`…) en español, la fecha larga del
+  tooltip («sábado, 6 de abril de 2024») y las cifras en formato es-CO (`$81.234`, `81 mil`).
+  El spec arma esos textos él mismo, así que salen igual aunque tu Power BI esté en inglés.
+- **«English»**: título, subtítulo, meses, días, tooltip («Saturday, April 6, 2024») y leyenda
+  en inglés.
+
 ## Contenido
 
 | | |
 |---|---|
 | `calendar-heatmap.json` | La plantilla para importar en Deneb |
-| `pbip/` | El informe en texto, contra el modelo Contoso Retail |
-| `Calendar_Heatmap.zip` | Todo lo anterior, empaquetado |
+| `pbip/` | El informe en texto, contra el modelo Contoso Retail: la portada y las páginas «Español» y «English» |
+| `social/` | Las imágenes del post: el gráfico en español y en inglés |
+| `Calendar_Heatmap.zip` | El PBIP y la plantilla, empaquetados |
 
 ## Licencia
 
