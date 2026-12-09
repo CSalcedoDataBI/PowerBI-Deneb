@@ -1,0 +1,902 @@
+/// Microsoft's Financial Sample (700 rows, 2013-2014), with Spanish columns for the slicers and the Spanish category selector.
+table Financials
+	lineageTag: d61d7062-f784-491b-6a19-5829aaeec037
+
+	/// Closing page of a delivered PBIP (html-studio gallery: thank-you).
+	measure 'HTML Thank You' =
+			VAR _head = "Galería Deneb" & IF ( "Pareto Chart" <> "", IF ( "Galería Deneb" <> "", " · " ) & "Pareto Chart" )
+			VAR _stamp = _head & IF ( "1.0.0" <> "", IF ( _head <> "", " · " ) & "v1.0.0" )
+			RETURN
+			    "<div class=""ty""> "
+			        & "<div class=""ty-bar""></div> "
+			        & "<aside class=""ty-side""> "
+			        & "<img class=""ty-logo"" alt=""CSalcedoDataBI"" src=""data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0iYWctbG9nby1pc290aXBvIj4NCiAgICA8ZGVmcz4NCiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJub2RlR3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPg0KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBkOTQ4OCIvPg0KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGVhNWU5Ii8+DQogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+DQogICAgPC9kZWZzPg0KICAgIDwhLS0gT3V0ZXIgcmluZyAtLT4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25vZGVHcmFkaWVudCkiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMTUiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25vZGVHcmFkaWVudCkiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGNsYXNzPSJvdXRlci1yaW5nIi8+DQogICAgPCEtLSBJbm5lciByb3RhdGluZyBncm91cCAtLT4NCiAgICA8ZyBjbGFzcz0iaW5uZXItbm9kZXMiPg0KICAgICAgICA8IS0tIENvbm5lY3Rpb25zIC0tPg0KICAgICAgICA8ZyBzdHJva2U9InVybCgjbm9kZUdyYWRpZW50KSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGZpbGw9Im5vbmUiIGNsYXNzPSJjb25uZWN0aW9uIiBzdHJva2Utb3BhY2l0eT0iMC41Ij4NCiAgICAgICAgICAgIDxwYXRoIGQ9Ik0gNTAsMjIgTCA3NSw0MCIvPg0KICAgICAgICAgICAgPHBhdGggZD0iTSA3NSw0MCBMIDY1LDcwIi8+DQogICAgICAgICAgICA8cGF0aCBkPSJNIDY1LDcwIEwgMzUsNzAiLz4NCiAgICAgICAgICAgIDxwYXRoIGQ9Ik0gMzUsNzAgTCAyNSw0MCIvPg0KICAgICAgICAgICAgPHBhdGggZD0iTSAyNSw0MCBMIDUwLDIyIi8+DQogICAgICAgICAgICA8cGF0aCBkPSJNIDUwLDIyIEwgNTAsNTAiLz4NCiAgICAgICAgICAgIDxwYXRoIGQ9Ik0gNzUsNDAgTCA1MCw1MCIvPg0KICAgICAgICAgICAgPHBhdGggZD0iTSA2NSw3MCBMIDUwLDUwIi8+DQogICAgICAgICAgICA8cGF0aCBkPSJNIDM1LDcwIEwgNTAsNTAiLz4NCiAgICAgICAgICAgIDxwYXRoIGQ9Ik0gMjUsNDAgTCA1MCw1MCIvPg0KICAgICAgICA8L2c+DQogICAgICAgIDwhLS0gTm9kZXMgLS0+DQogICAgICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iMjIiIHI9IjMuMiIgZmlsbD0idXJsKCNub2RlR3JhZGllbnQpIiBjbGFzcz0ibm9kZSIvPg0KICAgICAgICA8Y2lyY2xlIGN4PSI3NSIgY3k9IjQwIiByPSIzLjIiIGZpbGw9InVybCgjbm9kZUdyYWRpZW50KSIgY2xhc3M9Im5vZGUiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC41cyIvPg0KICAgICAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjcwIiByPSIzLjIiIGZpbGw9InVybCgjbm9kZUdyYWRpZW50KSIgY2xhc3M9Im5vZGUiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MXMiLz4NCiAgICAgICAgPGNpcmNsZSBjeD0iMzUiIGN5PSI3MCIgcj0iMy4yIiBmaWxsPSJ1cmwoI25vZGVHcmFkaWVudCkiIGNsYXNzPSJub2RlIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuNXMiLz4NCiAgICAgICAgPGNpcmNsZSBjeD0iMjUiIGN5PSI0MCIgcj0iMy4yIiBmaWxsPSJ1cmwoI25vZGVHcmFkaWVudCkiIGNsYXNzPSJub2RlIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjJzIi8+DQogICAgICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQuNSIgZmlsbD0idXJsKCNub2RlR3JhZGllbnQpIiBjbGFzcz0ibm9kZSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToxLjJzIi8+DQogICAgPC9nPg0KPC9zdmc+DQo=""> "
+			        & "<div class=""ty-brand"">CSalcedoDataBI</div> "
+			        & "<img class=""ty-photo"" alt=""Cristóbal Salcedo Beltrán"" src=""data:image/jpeg;base64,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""> "
+			        & "<img class=""ty-badge"" alt=""Microsoft Certified"" src=""data:image/jpeg;base64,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""> "
+			        & "<div class=""ty-name"">Cristóbal Salcedo Beltrán</div> "
+			        & "<div class=""ty-skills"">Power BI · Fabric · Deneb</div> "
+			        & "<div class=""ty-rule""></div> "
+			        & "<div class=""ty-small"">Production engineer.</div> "
+			        & "<div class=""ty-small"">Power BI and Deneb products · csalcedodatabi.com</div> "
+			        & "<div class=""ty-site"">csalcedodatabi.com</div> "
+			        & "</aside> "
+			        & "<main class=""ty-main""> "
+			        & "<div class=""ty-stamp"">" & SUBSTITUTE ( SUBSTITUTE ( _stamp, "&", "&amp;" ), "<", "&lt;" ) & "</div> "
+			        & "<h1 class=""ty-headline"">Thanks for stopping by.</h1> "
+			        & "<div class=""ty-tagline"">Templates, articles and reproducible examples for Power BI.</div> "
+			        & "<div class=""ty-accent""></div> "
+			        & "<a class=""ty-link primary"" href=""https://csalcedodatabi.com/""> "
+			        & "<span class=""ty-glyph"">&#10022;</span> "
+			        & "<span class=""ty-text""><span class=""ty-label"">Consulting services</span><span class=""ty-url"">" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( "https://csalcedodatabi.com/", "https://", "" ), "www.", "" ), "&", "&amp;" ) & "</span></span> "
+			        & "<span class=""ty-arrow"">&#8250;</span> "
+			        & "</a> "
+			        & "<a class=""ty-link"" href=""https://github.com/CSalcedoDataBI/PowerBI-Deneb""> "
+			        & "<span class=""ty-glyph"">&#11042;</span> "
+			        & "<span class=""ty-text""><span class=""ty-label"">Files and templates</span><span class=""ty-url"">" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( "https://github.com/CSalcedoDataBI/PowerBI-Deneb", "https://", "" ), "www.", "" ), "&", "&amp;" ) & "</span></span> "
+			        & "<span class=""ty-arrow"">&#8250;</span> "
+			        & "</a> "
+			        & "<a class=""ty-link"" href=""https://www.linkedin.com/build-relation/newsletter""> "
+			        & "<span class=""ty-glyph"">&#9993;</span> "
+			        & "<span class=""ty-text""><span class=""ty-label"">LinkedIn newsletter</span><span class=""ty-url"">" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( "https://www.linkedin.com/build-relation/newsletter", "https://", "" ), "www.", "" ), "&", "&amp;" ) & "</span></span> "
+			        & "<span class=""ty-arrow"">&#8250;</span> "
+			        & "</a> "
+			        & "<a class=""ty-link"" href=""https://www.youtube.com/@CSalcedoDataBI""> "
+			        & "<span class=""ty-glyph"">&#9654;</span> "
+			        & "<span class=""ty-text""><span class=""ty-label"">YouTube channel</span><span class=""ty-url"">" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( "https://www.youtube.com/@CSalcedoDataBI", "https://", "" ), "www.", "" ), "&", "&amp;" ) & "</span></span> "
+			        & "<span class=""ty-arrow"">&#8250;</span> "
+			        & "</a> "
+			        & "<a class=""ty-link"" href=""https://www.linkedin.com/in/cristobal-salcedo""> "
+			        & "<span class=""ty-glyph"">in</span> "
+			        & "<span class=""ty-text""><span class=""ty-label"">LinkedIn profile</span><span class=""ty-url"">" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( "https://www.linkedin.com/in/cristobal-salcedo", "https://", "" ), "www.", "" ), "&", "&amp;" ) & "</span></span> "
+			        & "<span class=""ty-arrow"">&#8250;</span> "
+			        & "</a> "
+			        & "<div class=""ty-author"">Author: Cristóbal Salcedo Beltrán</div> "
+			        & "</main> "
+			        & "</div>"
+		lineageTag: c3c17743-6d48-6199-9a8d-c24e6e7fd36a
+
+		annotation HtmlStudio_Template = thank-you/thank-you.html
+
+	/// Sales of the rows in context.
+	measure 'Total Sales' =
+			SUM ( Financials[Sales] )
+		formatString: \$ #,0
+		lineageTag: 94d919b7-d9a4-2dbc-b492-63f4b8cdde09
+
+	/// Running total of sales by product, largest first (the DAX way to the Pareto line).
+	measure 'Cumulative Sales' =
+			SUMX (
+			    WINDOW ( 1, ABS, 0, REL, ALLSELECTED ( Financials[Product] ), ORDERBY ( [Total Sales], DESC ) ),
+			    [Total Sales]
+			)
+		formatString: \$ #,0
+		lineageTag: 7a6b40c0-d912-6f00-f017-9a0fa1cb8a90
+
+	/// Share of the running total in the sales of every selected product.
+	measure 'Cumulative %' =
+			DIVIDE ( [Cumulative Sales], CALCULATE ( [Total Sales], ALLSELECTED ( Financials[Product] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a518fb69-a2b0-1ecf-02e2-62ce8450e40b
+
+	/// Colour style picked in the Style slicer (1 when none is picked); the Pareto reads it as its palette.
+	measure 'Style Value' =
+			SELECTEDVALUE ( Styles[Style], 1 )
+		formatString: 0
+		lineageTag: d352211d-90e4-7077-f9f0-816444d3d85f
+
+	column Product
+		dataType: string
+		lineageTag: 7fdf7e90-aedf-85bf-2d88-b97bd3c38053
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = User
+
+	column Segment
+		dataType: string
+		lineageTag: 270f36b6-2261-687b-ad0b-4b6e89879a95
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = User
+
+	column Segmento
+		dataType: string
+		lineageTag: 21e44500-eade-6c3b-53d3-765118dc2709
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: 47b3927f-516e-328b-5555-24eb82f2f406
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column 'País'
+		dataType: string
+		lineageTag: 41f814b2-a525-6107-8cbc-4c874ac044e8
+		summarizeBy: none
+		sourceColumn: País
+
+		annotation SummarizationSetBy = User
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 162bb037-af87-4566-9453-af200ccad229
+		summarizeBy: none
+		sourceColumn: Discount Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Banda de descuento'
+		dataType: string
+		lineageTag: cb991fa1-8cc4-b6f0-9f4b-a3893fff86ce
+		summarizeBy: none
+		sourceColumn: Banda de descuento
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		sortByColumn: 'Month Number'
+		lineageTag: bda40080-8284-7a5a-ed19-6d7a2049f523
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: string
+		sortByColumn: 'Month Number'
+		lineageTag: da94d2a7-5078-2b0b-e276-b116f3ed0832
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7633820e-2aa8-c5fb-e8db-8a7697e2a1e1
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f8ce08d2-666c-46e4-6968-17f8d93f4c41
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Sales
+		dataType: double
+		isHidden
+		lineageTag: 94bdbbbf-03f3-af86-867d-457973abdf39
+		summarizeBy: none
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = User
+
+	partition Financials = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Product = text, Segment = text, Segmento = text, Country = text, #"País" = text, #"Discount Band" = text, #"Banda de descuento" = text, Month = text, Mes = text, #"Month Number" = Int64.Type, Date = date, Sales = number],
+				        {
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "None", "Sin descuento", "December", "Diciembre", 12, #date(2014, 12, 1), 529550},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 352100},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "None", "Sin descuento", "November", "Noviembre", 11, #date(2013, 11, 1), 603750},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "None", "Sin descuento", "December", "Diciembre", 12, #date(2014, 12, 1), 529550},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 352100},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "None", "Sin descuento", "September", "Septiembre", 9, #date(2013, 9, 1), 534450},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "None", "Sin descuento", "February", "Febrero", 2, #date(2014, 2, 1), 962500},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 419265},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 484060.5},
+				            {"Carretera", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 746707.5},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 746707.5},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 326922.75},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 484060.5},
+				            {"Carretera", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 978236},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 978236},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 1017338},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 986811},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 986811},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 91238},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 665420},
+				            {"Amarilla", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 1017338},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 610081.5},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "August", "Agosto", 8, #date(2014, 8, 1), 557459},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 92064},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "July", "Julio", 7, #date(2014, 7, 1), 1159200},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 92064},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 731472},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 117264},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 731472},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "February", "Febrero", 2, #date(2014, 2, 1), 626640},
+				            {"Amarilla", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 640752},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 597408},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 460346.25},
+				            {"Montana", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 239400},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 200165},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 408310},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 200165},
+				            {"Amarilla", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 448875},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 183540},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 408310},
+				            {"Montana", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 322420},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 480340},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 492184},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 239183},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 492184},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 683004},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 552391},
+				            {"Amarilla", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 239183},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 683004},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 573205.5},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 936138},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 438564},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 691012},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 438564},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 184989},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 122682},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 135884},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 530621},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 769814.5},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 416279.5},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 404176.5},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 430452.75},
+				            {"Amarilla", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 659613.5},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 404176.5},
+				            {"Montana", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 728595},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 201285},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 884205},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 589050},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 705600},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 222705},
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 246708},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 238609},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 655551.75},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 107156},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 107156},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 272888},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 272888},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 490952},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 368676},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 429660},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 303688},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 191884},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 303688},
+				            {"Amarilla", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 83160},
+				            {"Carretera", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 281053.5},
+				            {"Carretera", "Government", "Gobierno", "France", "Francia", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 545055},
+				            {"Montana", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 299171.25},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 801444},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 108706.5},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 801444},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 670477.5},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 360899},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 60200},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 210700},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 354277},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 578522},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 385581},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 848172.5},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 597082.5},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 639922.5},
+				            {"Carretera", "Government", "Gobierno", "Canada", "Canadá", "None", "Sin descuento", "January", "Enero", 1, #date(2014, 1, 1), 32370},
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "None", "Sin descuento", "January", "Enero", 1, #date(2014, 1, 1), 26420},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 37980},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "None", "Sin descuento", "February", "Febrero", 2, #date(2014, 2, 1), 5840},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "None", "Sin descuento", "December", "Diciembre", 12, #date(2014, 12, 1), 36340},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "None", "Sin descuento", "December", "Diciembre", 12, #date(2014, 12, 1), 36340},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 37980},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "July", "Julio", 7, #date(2014, 7, 1), 27234.9},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 76507.2},
+				            {"Montana", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 30693.6},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 30693.6},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 10662.4},
+				            {"Amarilla", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "November", "Noviembre", 11, #date(2014, 11, 1), 24225.6},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "November", "Noviembre", 11, #date(2014, 11, 1), 18443.6},
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 50052},
+				            {"Carretera", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 16121.4},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 74699.7},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 14131.2},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 39820.8},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 20275.2},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 50803.2},
+				            {"Carretera", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 29697},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 24757},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 26391},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 34238},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 50597},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 53808},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 30001},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 19627},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 26391},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 24035},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 43643},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 50597},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 21009},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 21112.4},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 33031.6},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 33031.6},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 18818.8},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 34112.4},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 36753.6},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 28551},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 11327.4},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 36753.6},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 26430.6},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 10936.8},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 20794.8},
+				            {"Montana", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 23588.8},
+				            {"Amarilla", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 23588.8},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 13027.2},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 11868},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 25134.4},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 35585.6},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 55071.2},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 13027.2},
+				            {"Amarilla", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 25134.4},
+				            {"Amarilla", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 27968},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 8031.6},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 30830.8},
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 12066.6},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 17708.6},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 18891.6},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 48812.4},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 18891.6},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 35172},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 4338},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 4338},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 36702},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 53257.6},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 19971.6},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 42613.2},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 53257.6},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 49929},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 52243},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 46796.2},
+				            {"Montana", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 30184},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 15928},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 30184},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 21700.8},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 15928},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 21700.8},
+				            {"Carretera", "Government", "Gobierno", "France", "Francia", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 44378.4},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 26945.6},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 26945.6},
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 7690.8},
+				            {"Montana", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 39237},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 21732.6},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 45953.4},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 47119.2},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 21732.6},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 44358.8},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 29979.6},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 41761.6},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 4472},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 10423.2},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 19686},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 4539},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 4981},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 14713.5},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 4539},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 4981},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "None", "Sin descuento", "September", "Septiembre", 9, #date(2014, 9, 1), 15022},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "None", "Sin descuento", "August", "Agosto", 8, #date(2014, 8, 1), 6181},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "None", "Sin descuento", "October", "Octubre", 10, #date(2014, 10, 1), 8001},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "None", "Sin descuento", "January", "Enero", 1, #date(2014, 1, 1), 10451},
+				            {"Amarilla", "Government", "Gobierno", "Germany", "Alemania", "None", "Sin descuento", "July", "Julio", 7, #date(2014, 7, 1), 11802},
+				            {"Amarilla", "Government", "Gobierno", "United States of America", "Estados Unidos", "None", "Sin descuento", "October", "Octubre", 10, #date(2014, 10, 1), 8001},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "January", "Enero", 1, #date(2014, 1, 1), 27338.85},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 7137.9},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "November", "Noviembre", 11, #date(2014, 11, 1), 4428.27},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 9189.18},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "July", "Julio", 7, #date(2014, 7, 1), 17525.97},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "August", "Agosto", 8, #date(2014, 8, 1), 12681.9},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 31133.025},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 2508.66},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "November", "Noviembre", 11, #date(2013, 11, 1), 14497.56},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 1822.59},
+				            {"Carretera", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "November", "Noviembre", 11, #date(2013, 11, 1), 14714.7},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 13809.18},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "Low", "Bajo", "February", "Febrero", 2, #date(2014, 2, 1), 13294.82},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 3693.76},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 11950.4},
+				            {"Carretera", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 19158.72},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 19158.72},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Low", "Bajo", "January", "Enero", 1, #date(2014, 1, 1), 28566.72},
+				            {"Montana", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 7707.35},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 9123.8},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 15620.85},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 17881.85},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 17881.85},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 11191.95},
+				            {"Amarilla", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 7707.35},
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 6756.4},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 3790.5},
+				            {"Carretera", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 16538.55},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 15474.55},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 14204.4},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 3790.5},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 16538.55},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 1730.54},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 9231.74},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 9856.84},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 9856.84},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 9231.74},
+				            {"Velo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 8771.14},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 6711.81},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 7388.85},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 3560.97},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 10298.82},
+				            {"VTT", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 10298.82},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 7388.85},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 13833.75},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 3142.72},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 1655.08},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 8107.96},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 7051.8},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 4366.32},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 10291.12},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 15513.96},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 12532.24},
+				            {"Velo", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 18721.08},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 15056.72},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 15056.72},
+				            {"Amarilla", "Government", "Gobierno", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 18721.08},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 10262.07},
+				            {"Carretera", "Government", "Gobierno", "Canada", "Canadá", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 5217.03},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 3318.77},
+				            {"Paseo", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 2293.2},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 2293.2},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 3318.77},
+				            {"Montana", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 14666.4},
+				            {"Velo", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 16789.5},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 15774.36},
+				            {"VTT", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 9837.17},
+				            {"Carretera", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 16858.38},
+				            {"Velo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 11263.84},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 2367.4},
+				            {"Montana", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 14907.2},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 16841.44},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 21076.44},
+				            {"Amarilla", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 16841.44},
+				            {"VTT", "Government", "Gobierno", "France", "Francia", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 9184.56},
+				            {"Montana", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 7904.82},
+				            {"Paseo", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 8760.465},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 16418.64},
+				            {"Velo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 7247.1},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 7247.1},
+				            {"Carretera", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 18035.92},
+				            {"Carretera", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 1685.6},
+				            {"Montana", "Government", "Gobierno", "France", "Francia", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 1763.86},
+				            {"Montana", "Government", "Gobierno", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 18035.92},
+				            {"VTT", "Government", "Gobierno", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 1685.6},
+				            {"Montana", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 2335.76},
+				            {"Montana", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 10396.54},
+				            {"Paseo", "Government", "Gobierno", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 10420.62},
+				            {"VTT", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 17476.06},
+				            {"Amarilla", "Government", "Gobierno", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 10420.62},
+				            {"Amarilla", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 10396.54},
+				            {"Paseo", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 15083.25},
+				            {"Montana", "Government", "Gobierno", "Mexico", "México", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 8139.6},
+				            {"Paseo", "Government", "Gobierno", "Canada", "Canadá", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 4301.85},
+				            {"Carretera", "Midmarket", "Mediana empresa", "France", "Francia", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 32670},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Germany", "Alemania", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 13320},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Mexico", "México", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 37050},
+				            {"Montana", "Midmarket", "Mediana empresa", "Germany", "Alemania", "None", "Sin descuento", "March", "Marzo", 3, #date(2014, 3, 1), 13815},
+				            {"Montana", "Channel Partners", "Socios de canal", "Canada", "Canadá", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 30216},
+				            {"Montana", "Channel Partners", "Socios de canal", "Germany", "Alemania", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 18540},
+				            {"Montana", "Midmarket", "Mediana empresa", "Mexico", "México", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 37050},
+				            {"Montana", "Enterprise", "Gran empresa", "Canada", "Canadá", "None", "Sin descuento", "July", "Julio", 7, #date(2014, 7, 1), 333187.5},
+				            {"Montana", "Small Business", "Pequeña empresa", "Mexico", "México", "None", "Sin descuento", "August", "Agosto", 8, #date(2014, 8, 1), 287400},
+				            {"Montana", "Enterprise", "Gran empresa", "Canada", "Canadá", "None", "Sin descuento", "October", "Octubre", 10, #date(2013, 10, 1), 43125},
+				            {"Montana", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "None", "Sin descuento", "December", "Diciembre", 12, #date(2014, 12, 1), 9225},
+				            {"Velo", "Enterprise", "Gran empresa", "France", "Francia", "None", "Sin descuento", "February", "Febrero", 2, #date(2014, 2, 1), 225500},
+				            {"Velo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "None", "Sin descuento", "March", "Marzo", 3, #date(2014, 3, 1), 25932},
+				            {"Velo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 18540},
+				            {"Velo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "None", "Sin descuento", "August", "Agosto", 8, #date(2014, 8, 1), 352625},
+				            {"Velo", "Enterprise", "Gran empresa", "Canada", "Canadá", "None", "Sin descuento", "October", "Octubre", 10, #date(2013, 10, 1), 43125},
+				            {"VTT", "Small Business", "Pequeña empresa", "Canada", "Canadá", "None", "Sin descuento", "February", "Febrero", 2, #date(2014, 2, 1), 600300},
+				            {"VTT", "Channel Partners", "Socios de canal", "Germany", "Alemania", "None", "Sin descuento", "April", "Abril", 4, #date(2014, 4, 1), 34056},
+				            {"VTT", "Midmarket", "Mediana empresa", "France", "Francia", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 32670},
+				            {"VTT", "Midmarket", "Mediana empresa", "Germany", "Alemania", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 13320},
+				            {"VTT", "Small Business", "Pequeña empresa", "France", "Francia", "None", "Sin descuento", "September", "Septiembre", 9, #date(2014, 9, 1), 645300},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "None", "Sin descuento", "April", "Abril", 4, #date(2014, 4, 1), 23436},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Germany", "Alemania", "None", "Sin descuento", "April", "Abril", 4, #date(2014, 4, 1), 527437.5},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "None", "Sin descuento", "August", "Agosto", 8, #date(2014, 8, 1), 25692},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "None", "Sin descuento", "December", "Diciembre", 12, #date(2014, 12, 1), 9225},
+				            {"Carretera", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Low", "Bajo", "February", "Febrero", 2, #date(2014, 2, 1), 22073.04},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 17166.6},
+				            {"Carretera", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 40837.5},
+				            {"Carretera", "Channel Partners", "Socios de canal", "France", "Francia", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 31731.48},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 9100.08},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 146718},
+				            {"Montana", "Midmarket", "Mediana empresa", "Mexico", "México", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 32877.9},
+				            {"Montana", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 683397},
+				            {"Montana", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 741906},
+				            {"Montana", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 82046.25},
+				            {"Velo", "Enterprise", "Gran empresa", "Canada", "Canadá", "Low", "Bajo", "August", "Agosto", 8, #date(2014, 8, 1), 114221.25},
+				            {"Velo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 82046.25},
+				            {"VTT", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 89966.25},
+				            {"VTT", "Enterprise", "Gran empresa", "France", "Francia", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 97391.25},
+				            {"VTT", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 292842},
+				            {"VTT", "Small Business", "Pequeña empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 146718},
+				            {"VTT", "Enterprise", "Gran empresa", "France", "Francia", "Low", "Bajo", "November", "Noviembre", 11, #date(2014, 11, 1), 215820},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Low", "Bajo", "September", "Septiembre", 9, #date(2013, 9, 1), 23629.32},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "France", "Francia", "Low", "Bajo", "November", "Noviembre", 11, #date(2013, 11, 1), 4766.85},
+				            {"Carretera", "Enterprise", "Gran empresa", "Canada", "Canadá", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 90956.25},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 15229.2},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 62916},
+				            {"Montana", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 13429.92},
+				            {"Montana", "Channel Partners", "Socios de canal", "Mexico", "México", "Low", "Bajo", "November", "Noviembre", 11, #date(2014, 11, 1), 8114.4},
+				            {"Montana", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "November", "Noviembre", 11, #date(2013, 11, 1), 203350},
+				            {"Velo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 99102.5},
+				            {"Velo", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 262762.5},
+				            {"Velo", "Channel Partners", "Socios de canal", "France", "Francia", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 12406.8},
+				            {"Velo", "Channel Partners", "Socios de canal", "Mexico", "México", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 12747.84},
+				            {"VTT", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 81095},
+				            {"VTT", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 62916},
+				            {"VTT", "Enterprise", "Gran empresa", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 334302.5},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 76146},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Mexico", "México", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 323694},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 278810},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 563304},
+				            {"Carretera", "Enterprise", "Gran empresa", "France", "Francia", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 514524.375},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 200499},
+				            {"Carretera", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 22663.08},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 10569.12},
+				            {"Montana", "Channel Partners", "Socios de canal", "France", "Francia", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 22127.64},
+				            {"Montana", "Enterprise", "Gran empresa", "France", "Francia", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 156048.75},
+				            {"Montana", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 206852.5},
+				            {"Velo", "Enterprise", "Gran empresa", "Canada", "Canadá", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 243591.25},
+				            {"VTT", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "February", "Febrero", 2, #date(2014, 2, 1), 827604},
+				            {"VTT", "Channel Partners", "Socios de canal", "Mexico", "México", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 22302.24},
+				            {"VTT", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 190362.5},
+				            {"VTT", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Low", "Bajo", "August", "Agosto", 8, #date(2014, 8, 1), 545334},
+				            {"VTT", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 28299.75},
+				            {"VTT", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Low", "Bajo", "January", "Enero", 1, #date(2014, 1, 1), 28855.56},
+				            {"Montana", "Midmarket", "Mediana empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 29246.4},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 582048},
+				            {"Montana", "Midmarket", "Mediana empresa", "Canada", "Canadá", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 28324.8},
+				            {"Montana", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "August", "Agosto", 8, #date(2014, 8, 1), 535392},
+				            {"Montana", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 582048},
+				            {"Montana", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 136560},
+				            {"Velo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 16876.8},
+				            {"VTT", "Channel Partners", "Socios de canal", "France", "Francia", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 9976.32},
+				            {"VTT", "Midmarket", "Mediana empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 21801.6},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 128880},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 9662.4},
+				            {"Velo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 27713.4},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 12802.2},
+				            {"Carretera", "Channel Partners", "Socios de canal", "France", "Francia", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 21261},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 12722.4},
+				            {"Carretera", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 282435},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Mexico", "México", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 39771.75},
+				            {"Montana", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 430706.25},
+				            {"Montana", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 26698.8},
+				            {"Montana", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 313500},
+				            {"Velo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 7908.75},
+				            {"Velo", "Midmarket", "Mediana empresa", "Mexico", "México", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 40769.25},
+				            {"Velo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 95831.25},
+				            {"Velo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 102243.75},
+				            {"Velo", "Enterprise", "Gran empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 83600},
+				            {"Velo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 356250},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 356250},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 40100.4},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 6339.36},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 25932.72},
+				            {"Carretera", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 28623},
+				            {"Carretera", "Enterprise", "Gran empresa", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 104222.5},
+				            {"Montana", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 30715.44},
+				            {"Velo", "Enterprise", "Gran empresa", "Canada", "Canadá", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 111860},
+				            {"Velo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 323712.5},
+				            {"Velo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 21573},
+				            {"Velo", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 344322},
+				            {"VTT", "Midmarket", "Mediana empresa", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 40100.4},
+				            {"VTT", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 344322},
+				            {"VTT", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 686952},
+				            {"Amarilla", "Enterprise", "Gran empresa", "France", "Francia", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 233531.25},
+				            {"VTT", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 16257.3},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 8113.32},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 21025.44},
+				            {"Montana", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 26114.4},
+				            {"Montana", "Channel Partners", "Socios de canal", "France", "Francia", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 26136.72},
+				            {"Velo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 17604.9},
+				            {"VTT", "Channel Partners", "Socios de canal", "France", "Francia", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 19401.66},
+				            {"VTT", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 24719.4},
+				            {"Carretera", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 124992},
+				            {"Carretera", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 608499},
+				            {"Montana", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 608499},
+				            {"Montana", "Enterprise", "Gran empresa", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 290625},
+				            {"Velo", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 462861},
+				            {"Velo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 242613.75},
+				            {"Velo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 382788},
+				            {"VTT", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 36208.62},
+				            {"VTT", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 267561},
+				            {"VTT", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 766413},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Canada", "Canadá", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 191231.25},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Germany", "Alemania", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 115552.5},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 382788},
+				            {"Carretera", "Enterprise", "Gran empresa", "Mexico", "México", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 177100},
+				            {"Carretera", "Midmarket", "Mediana empresa", "France", "Francia", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 6762},
+				            {"Montana", "Midmarket", "Mediana empresa", "France", "Francia", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 34513.8},
+				            {"Montana", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 431112},
+				            {"Montana", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 354108},
+				            {"Montana", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 9811.8},
+				            {"Velo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 6601.92},
+				            {"Velo", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 106536},
+				            {"Velo", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 175260},
+				            {"VTT", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 588984},
+				            {"VTT", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 223008},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 678960},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 9811.8},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 15180},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 175260},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 298662},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 4007.64},
+				            {"Montana", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 1038082.5},
+				            {"Montana", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 87906},
+				            {"Montana", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 25345.32},
+				            {"Montana", "Enterprise", "Gran empresa", "France", "Francia", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 211233.75},
+				            {"Montana", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 318158.75},
+				            {"Montana", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 91182},
+				            {"Velo", "Midmarket", "Mediana empresa", "Mexico", "México", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 3344.25},
+				            {"Velo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 1035625.5},
+				            {"Velo", "Enterprise", "Gran empresa", "Canada", "Canadá", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 64496.25},
+				            {"Velo", "Enterprise", "Gran empresa", "Mexico", "México", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 240012.5},
+				            {"VTT", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 21359.52},
+				            {"VTT", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Medium", "Medio", "February", "Febrero", 2, #date(2014, 2, 1), 725907},
+				            {"VTT", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 9609.6},
+				            {"VTT", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 509691},
+				            {"VTT", "Channel Partners", "Socios de canal", "France", "Francia", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 24395.28},
+				            {"VTT", "Midmarket", "Mediana empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 16748.55},
+				            {"VTT", "Enterprise", "Gran empresa", "Mexico", "México", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 99758.75},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 13240.5},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 17253.6},
+				            {"Velo", "Channel Partners", "Socios de canal", "France", "Francia", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 21479.64},
+				            {"Velo", "Midmarket", "Mediana empresa", "Mexico", "México", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 35872.2},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "Canada", "Canadá", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 22256.325},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "France", "Francia", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 3341.52},
+				            {"Carretera", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 4168.8},
+				            {"Carretera", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 387618.75},
+				            {"Carretera", "Enterprise", "Gran empresa", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 166725},
+				            {"Montana", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 202950},
+				            {"Montana", "Midmarket", "Mediana empresa", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 27972},
+				            {"Velo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 9193.5},
+				            {"Velo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 6885},
+				            {"Velo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 10665},
+				            {"Velo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 179550},
+				            {"Velo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 619380},
+				            {"Velo", "Enterprise", "Gran empresa", "Canada", "Canadá", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 215550},
+				            {"Velo", "Small Business", "Pequeña empresa", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 230310},
+				            {"VTT", "Enterprise", "Gran empresa", "Mexico", "México", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 38362.5},
+				            {"VTT", "Midmarket", "Mediana empresa", "Mexico", "México", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 8653.5},
+				            {"VTT", "Small Business", "Pequeña empresa", "Mexico", "México", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 116640},
+				            {"VTT", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 619380},
+				            {"VTT", "Midmarket", "Mediana empresa", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 29254.5},
+				            {"VTT", "Enterprise", "Gran empresa", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 284512.5},
+				            {"Amarilla", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 65137.5},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 808110},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Canada", "Canadá", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 38021.4},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Germany", "Alemania", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 27799.2},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 27972},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 230310},
+				            {"Carretera", "Channel Partners", "Socios de canal", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 12794.64},
+				            {"Velo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 5126.4},
+				            {"Velo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 5040.96},
+				            {"VTT", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 10733.4},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 42713.325},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 5040.96},
+				            {"Carretera", "Channel Partners", "Socios de canal", "Canada", "Canadá", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 20687.16},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Germany", "Alemania", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 750537},
+				            {"Carretera", "Enterprise", "Gran empresa", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 271561.25},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 20826},
+				            {"Montana", "Midmarket", "Mediana empresa", "Mexico", "México", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 28795.95},
+				            {"Velo", "Midmarket", "Mediana empresa", "Mexico", "México", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 8744.25},
+				            {"VTT", "Channel Partners", "Socios de canal", "France", "Francia", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 18519.12},
+				            {"VTT", "Enterprise", "Gran empresa", "Mexico", "México", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 61632.5},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Germany", "Alemania", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 352106.25},
+				            {"Amarilla", "Enterprise", "Gran empresa", "France", "Francia", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 159421.25},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Mexico", "México", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 105353.75},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "Mexico", "México", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 28795.95},
+				            {"Carretera", "Enterprise", "Gran empresa", "Canada", "Canadá", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 265760},
+				            {"Carretera", "Enterprise", "Gran empresa", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 237160},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 35494.8},
+				            {"Montana", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 8936.4},
+				            {"Montana", "Small Business", "Pequeña empresa", "France", "Francia", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 468072},
+				            {"Montana", "Small Business", "Pequeña empresa", "France", "Francia", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 313104},
+				            {"VTT", "Channel Partners", "Socios de canal", "Canada", "Canadá", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 22271.04},
+				            {"VTT", "Midmarket", "Mediana empresa", "France", "Francia", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 51143.4},
+				            {"VTT", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 262570},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 33633.6},
+				            {"Montana", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 28100.16},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Canada", "Canadá", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 29156.16},
+				            {"Carretera", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 33499.35},
+				            {"VTT", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 33499.35},
+				            {"Montana", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 6305.76},
+				            {"Velo", "Midmarket", "Mediana empresa", "France", "Francia", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 52167.375},
+				            {"Velo", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 6305.76},
+				            {"Velo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 8613},
+				            {"Velo", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 4280.4},
+				            {"Velo", "Small Business", "Pequeña empresa", "Mexico", "México", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 679905},
+				            {"Velo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 10575.72},
+				            {"VTT", "Enterprise", "Gran empresa", "Canada", "Canadá", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 172151.25},
+				            {"VTT", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 20423.25},
+				            {"Amarilla", "Enterprise", "Gran empresa", "Canada", "Canadá", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 180416.25},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 4280.4},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 18478.8},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 14375.76},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 20794.8},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Mexico", "México", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 206658},
+				            {"Carretera", "Enterprise", "Gran empresa", "France", "Francia", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 109972.5},
+				            {"Carretera", "Small Business", "Pequeña empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 385968},
+				            {"Carretera", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 260580},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 19517.7},
+				            {"Carretera", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 29670},
+				            {"Carretera", "Enterprise", "Gran empresa", "Mexico", "México", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 303257.5},
+				            {"Montana", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 29670},
+				            {"Velo", "Enterprise", "Gran empresa", "Mexico", "México", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 169312.5},
+				            {"Velo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 634680},
+				            {"Velo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 69402},
+				            {"Velo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 654288},
+				            {"VTT", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 655578},
+				            {"VTT", "Small Business", "Pequeña empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 69402},
+				            {"VTT", "Small Business", "Pequeña empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 385968},
+				            {"VTT", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 260580},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Canada", "Canadá", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 229104},
+				            {"Amarilla", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 305730},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "France", "Francia", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 25542},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 22484.7},
+				            {"Amarilla", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 30072.48},
+				            {"Amarilla", "Midmarket", "Mediana empresa", "Mexico", "México", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 24123},
+				            {"Carretera", "Enterprise", "Gran empresa", "France", "Francia", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 124737.5},
+				            {"Carretera", "Enterprise", "Gran empresa", "Germany", "Alemania", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 293993.75},
+				            {"Carretera", "Enterprise", "Gran empresa", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 115281.25},
+				            {"Montana", "Small Business", "Pequeña empresa", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 139230},
+				            {"Velo", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 5100},
+				            {"Velo", "Midmarket", "Mediana empresa", "France", "Francia", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 36031.5},
+				            {"Velo", "Enterprise", "Gran empresa", "France", "Francia", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 70443.75},
+				            {"Velo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 656370},
+				            {"Velo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 259037.5},
+				            {"Velo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 9322.8},
+				            {"VTT", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 6273},
+				            {"VTT", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 14981.25},
+				            {"VTT", "Enterprise", "Gran empresa", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 313862.5},
+				            {"VTT", "Enterprise", "Gran empresa", "Germany", "Alemania", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 58650},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "France", "Francia", "High", "Alto", "March", "Marzo", 3, #date(2014, 3, 1), 631125},
+				            {"Amarilla", "Small Business", "Pequeña empresa", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 139230},
+				            {"VTT", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 18421.2},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Mexico", "México", "None", "Sin descuento", "February", "Febrero", 2, #date(2014, 2, 1), 14610},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "None", "Sin descuento", "June", "Junio", 6, #date(2014, 6, 1), 30216},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "None", "Sin descuento", "July", "Julio", 7, #date(2014, 7, 1), 4404},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "None", "Sin descuento", "September", "Septiembre", 9, #date(2013, 9, 1), 8235},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Mexico", "México", "None", "Sin descuento", "September", "Septiembre", 9, #date(2013, 9, 1), 236400},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Mexico", "México", "None", "Sin descuento", "September", "Septiembre", 9, #date(2014, 9, 1), 37080},
+				            {"Paseo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "None", "Sin descuento", "November", "Noviembre", 11, #date(2013, 11, 1), 10944},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "None", "Sin descuento", "December", "Diciembre", 12, #date(2013, 12, 1), 32280},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "Low", "Bajo", "February", "Febrero", 2, #date(2014, 2, 1), 34095.6},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "February", "Febrero", 2, #date(2014, 2, 1), 22482.9},
+				            {"Paseo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 89966.25},
+				            {"Paseo", "Enterprise", "Gran empresa", "France", "Francia", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 97391.25},
+				            {"Paseo", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "July", "Julio", 7, #date(2014, 7, 1), 225596.25},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 11092.95},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 9100.08},
+				            {"Paseo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "November", "Noviembre", 11, #date(2014, 11, 1), 862785},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "Low", "Bajo", "February", "Febrero", 2, #date(2014, 2, 1), 34736.1},
+				            {"Paseo", "Small Business", "Pequeña empresa", "France", "Francia", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 269892},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 508032},
+				            {"Paseo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 13429.92},
+				            {"Paseo", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 81095},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 15229.2},
+				            {"Paseo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 99102.5},
+				            {"Paseo", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 262762.5},
+				            {"Paseo", "Channel Partners", "Socios de canal", "France", "Francia", "Low", "Bajo", "November", "Noviembre", 11, #date(2013, 11, 1), 20991.6},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 563304},
+				            {"Paseo", "Enterprise", "Gran empresa", "Canada", "Canadá", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 334302.5},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 28297.5},
+				            {"Paseo", "Channel Partners", "Socios de canal", "France", "Francia", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 12406.8},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Mexico", "México", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 12747.84},
+				            {"Paseo", "Small Business", "Pequeña empresa", "France", "Francia", "Low", "Bajo", "January", "Enero", 1, #date(2014, 1, 1), 708439.5},
+				            {"Paseo", "Enterprise", "Gran empresa", "Canada", "Canadá", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 215097.5},
+				            {"Paseo", "Channel Partners", "Socios de canal", "France", "Francia", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 22127.64},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 200499},
+				            {"Paseo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "June", "Junio", 6, #date(2014, 6, 1), 190362.5},
+				            {"Paseo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "Low", "Bajo", "July", "Julio", 7, #date(2014, 7, 1), 15940.98},
+				            {"Paseo", "Enterprise", "Gran empresa", "Canada", "Canadá", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 243591.25},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 28299.75},
+				            {"Paseo", "Enterprise", "Gran empresa", "France", "Francia", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 156048.75},
+				            {"Paseo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 206852.5},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2014, 10, 1), 29246.4},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "Low", "Bajo", "December", "Diciembre", 12, #date(2013, 12, 1), 32558.4},
+				            {"Paseo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Low", "Bajo", "March", "Marzo", 3, #date(2014, 3, 1), 95400},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Low", "Bajo", "April", "Abril", 4, #date(2014, 4, 1), 407376},
+				            {"Paseo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "May", "Mayo", 5, #date(2014, 5, 1), 840384},
+				            {"Paseo", "Enterprise", "Gran empresa", "France", "Francia", "Low", "Bajo", "July", "Julio", 7, #date(2014, 7, 1), 358560},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "Low", "Bajo", "September", "Septiembre", 9, #date(2014, 9, 1), 3139.2},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 9662.4},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Mexico", "México", "Low", "Bajo", "October", "Octubre", 10, #date(2013, 10, 1), 21801.6},
+				            {"Paseo", "Enterprise", "Gran empresa", "Mexico", "México", "Low", "Bajo", "December", "Diciembre", 12, #date(2014, 12, 1), 136560},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 27713.4},
+				            {"Paseo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 355300},
+				            {"Paseo", "Enterprise", "Gran empresa", "France", "Francia", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 283218.75},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 457995},
+				            {"Paseo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 282435},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "Medium", "Medio", "September", "Septiembre", 9, #date(2014, 9, 1), 37335},
+				            {"Paseo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 102243.75},
+				            {"Paseo", "Enterprise", "Gran empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 83600},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Medium", "Medio", "December", "Diciembre", 12, #date(2013, 12, 1), 30153},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 53594.1},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 25932.72},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 30991.8},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 24576.3},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 16257.3},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "May", "Mayo", 5, #date(2014, 5, 1), 474858},
+				            {"Paseo", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 124992},
+				            {"Paseo", "Enterprise", "Gran empresa", "Germany", "Alemania", "Medium", "Medio", "July", "Julio", 7, #date(2014, 7, 1), 408386.25},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "Medium", "Medio", "August", "Agosto", 8, #date(2014, 8, 1), 29308.95},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 40887.45},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "Medium", "Medio", "September", "Septiembre", 9, #date(2013, 9, 1), 313317},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 391716},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 30835.08},
+				            {"Paseo", "Enterprise", "Gran empresa", "Mexico", "México", "Medium", "Medio", "March", "Marzo", 3, #date(2014, 3, 1), 128110},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 678960},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Mexico", "México", "Medium", "Medio", "January", "Enero", 1, #date(2014, 1, 1), 700245},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "April", "Abril", 4, #date(2014, 4, 1), 50163.75},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "Medium", "Medio", "June", "Junio", 6, #date(2014, 6, 1), 298662},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "Medium", "Medio", "October", "Octubre", 10, #date(2014, 10, 1), 16748.55},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Mexico", "México", "Medium", "Medio", "October", "Octubre", 10, #date(2013, 10, 1), 4007.64},
+				            {"Paseo", "Small Business", "Pequeña empresa", "France", "Francia", "Medium", "Medio", "November", "Noviembre", 11, #date(2014, 11, 1), 361452},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "Medium", "Medio", "November", "Noviembre", 11, #date(2013, 11, 1), 19383},
+				            {"Paseo", "Enterprise", "Gran empresa", "United States of America", "Estados Unidos", "Medium", "Medio", "December", "Diciembre", 12, #date(2014, 12, 1), 318158.75},
+				            {"Paseo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 4168.8},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Mexico", "México", "High", "Alto", "May", "Mayo", 5, #date(2014, 5, 1), 159570},
+				            {"Paseo", "Midmarket", "Mediana empresa", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 29254.5},
+				            {"Paseo", "Channel Partners", "Socios de canal", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 12794.64},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 233091},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 42997.68},
+				            {"Paseo", "Channel Partners", "Socios de canal", "France", "Francia", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 25904.34},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Mexico", "México", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 26486.4},
+				            {"Paseo", "Enterprise", "Gran empresa", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 271561.25},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 364722},
+				            {"Paseo", "Small Business", "Pequeña empresa", "United States of America", "Estados Unidos", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 922680},
+				            {"Paseo", "Enterprise", "Gran empresa", "Mexico", "México", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 237160},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 358776},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Mexico", "México", "High", "Alto", "November", "Noviembre", 11, #date(2014, 11, 1), 567600},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Mexico", "México", "High", "Alto", "December", "Diciembre", 12, #date(2013, 12, 1), 5016},
+				            {"Paseo", "Small Business", "Pequeña empresa", "Germany", "Alemania", "High", "Alto", "January", "Enero", 1, #date(2014, 1, 1), 210627},
+				            {"Paseo", "Enterprise", "Gran empresa", "Canada", "Canadá", "High", "Alto", "June", "Junio", 6, #date(2014, 6, 1), 172151.25},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Mexico", "México", "High", "Alto", "July", "Julio", 7, #date(2014, 7, 1), 5961.24},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 20423.25},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Germany", "Alemania", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 10575.72},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "February", "Febrero", 2, #date(2014, 2, 1), 3586.2},
+				            {"Paseo", "Midmarket", "Mediana empresa", "United States of America", "Estados Unidos", "High", "Alto", "September", "Septiembre", 9, #date(2014, 9, 1), 22794.3},
+				            {"Paseo", "Channel Partners", "Socios de canal", "France", "Francia", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 14375.76},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "September", "Septiembre", 9, #date(2013, 9, 1), 31863},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "October", "Octubre", 10, #date(2013, 10, 1), 22484.7},
+				            {"Paseo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 30072.48},
+				            {"Paseo", "Channel Partners", "Socios de canal", "Canada", "Canadá", "High", "Alto", "November", "Noviembre", 11, #date(2013, 11, 1), 22931.04},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "April", "Abril", 4, #date(2014, 4, 1), 20578.5},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Canada", "Canadá", "High", "Alto", "August", "Agosto", 8, #date(2014, 8, 1), 32627.25},
+				            {"Paseo", "Enterprise", "Gran empresa", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 115281.25},
+				            {"Paseo", "Midmarket", "Mediana empresa", "Germany", "Alemania", "High", "Alto", "October", "Octubre", 10, #date(2014, 10, 1), 14981.25},
+				            {"Paseo", "Channel Partners", "Socios de canal", "United States of America", "Estados Unidos", "High", "Alto", "December", "Diciembre", 12, #date(2014, 12, 1), 9322.8}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

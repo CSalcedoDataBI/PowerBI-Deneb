@@ -1,0 +1,11 @@
+{
+  "tier": "free",
+  "waivers": [
+    {
+      "page": "*",
+      "rule": "T33",
+      "reason": "Cross-filter, cross-highlight, the category field parameter and the three colour styles are features of the published template (its 2023 .pbix); Cristóbal, 2026-12-09: a published visual is improved and moved to PBIP, never simplified."
+    }
+  ]
+}
+
