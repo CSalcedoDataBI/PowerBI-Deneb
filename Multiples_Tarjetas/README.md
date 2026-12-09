@@ -33,7 +33,7 @@ la tendencia desde el primer mes y su puesto en ese mes.
 | `__0__` la categoría (una tarjeta cada una) | texto | `DimProduct[CategoryName]` («Español») o `[CategoryNameEN]` («English») |
 | `__1__` el mes | fecha | `DimDate[Month End]`, el último día del mes |
 | `__2__` el nombre de la métrica | texto | `Metric[Métrica]` («Español») o `Metric[Metric]` («English») |
-| `__3__` la polaridad | número | `Metric[Polarity]` |
+| `__3__` la polaridad (opcional) | número | `Metric[Polarity]` |
 | `__4__` el valor | medida | `[Metric Value]` |
 
 Deneb mapea los roles por posición: sobre tu modelo enlazas lo tuyo en ese mismo
@@ -43,6 +43,47 @@ con su propio formato.
 
 **Un mes = una fila por categoría.** Por eso el ejemplo enlaza `DimDate[Month End]`
 y no la fecha diaria. El segmentador de año deja los 12 meses de ese año.
+
+## Adaptarla a tus datos
+
+**La polaridad es opcional.** Si tus métricas no la traen, deja `__3__` sin
+campo: el spec usa `DATA_polarity`, que vale `1` (subir es bueno). Si todas tus
+métricas son costos, ponlo en `-1`.
+
+**El idioma está en un parámetro.** `UI_lang` vale `'es'` en la plantilla. Con
+`'en'`, los meses, los separadores de miles y decimales, el título, las
+anotaciones y el tooltip pasan a inglés (`$3.5M`, `19.4%`, `Jan`). Las dos páginas
+del informe usan el mismo spec, cada una con su valor.
+
+**Tres tarjetas por fila.** Cambia `"columns": 2` por `"columns": 3`, el `"width"`
+de cada tarjeta de `544` a `354` y añade `"bounds": "flush"` junto a `"columns"`,
+para que las tres quepan en el mismo ancho del visual. La franja de color sigue
+sola el nuevo ancho; el alto (`"height": 212`) puede quedarse igual.
+
+**El selector de métrica es una tabla y una medida.** La tabla `Metric` tiene una
+fila por métrica (`MetricKey`, su nombre en español y en inglés y su polaridad).
+La medida devuelve la métrica elegida en el segmentador:
+
+```dax
+Metric Value =
+VAR _metric = SELECTEDVALUE ( Metric[MetricKey], 1 )
+RETURN
+    SWITCH (
+        _metric,
+        1, [Total Sales],
+        2, [Gross Margin],
+        3, [Total Cost],
+        4, [Total Quantity],
+        5, [Orders]
+    )
+```
+
+Con tus medidas, cambias las de la lista. Su cadena de formato dinámica le da a
+cada métrica su formato, y el spec la lee para poner o no el signo `$`:
+
+```dax
+IF ( SELECTEDVALUE ( Metric[MetricKey], 1 ) IN { 4, 5 }, "#,0", "$ #,0" )
+```
 
 ## Dos idiomas
 
