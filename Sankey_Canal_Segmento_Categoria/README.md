@@ -32,13 +32,25 @@ Contoso Retail, 2023–2024: `Total Sales` por `FactSales[Channel]` × `DimCusto
 
 El modelo es una copia del maestro Contoso Retail: carga los Parquet públicos de [SampleDataSets](https://github.com/CSalcedoDataBI/SampleDataSets) desde el parámetro `DataBaseUrl`, sin credenciales. Al abrirlo, pulsa **Actualizar** si las tablas salen vacías.
 
+## Dos idiomas
+
+El informe trae el mismo visual en dos páginas:
+
+- **«Español»**: encabezados, tooltips y nota en español; los nombres de los nodos también
+  (`En línea`, `Tienda`, `Alto valor`, `Electrónica`), y las cifras en formato es-CO
+  (`1,2 M`, `850 mil`, `12,5%`). El spec traduce los nombres solo para mostrarlos: el
+  cross-filter sigue usando los valores del modelo.
+- **«English»**: todo en inglés, con los nombres tal como vienen del modelo
+  (`Online`, `Store`, `High value`, `Electronics`).
+
 ## Contenido
 
 | | |
 |---|---|
 | `sankey-canal-segmento-categoria.json` | La plantilla para importar en Deneb |
-| `pbip/` | El informe en texto: la portada «Thank You!!» y la página del visual |
-| `Sankey_Canal_Segmento_Categoria.zip` | Todo lo anterior, empaquetado |
+| `pbip/` | El informe en texto: la portada «Thank You!!» y las páginas «Español» y «English» |
+| `social/` | Las imágenes del post: el gráfico en español y en inglés |
+| `Sankey_Canal_Segmento_Categoria.zip` | El PBIP y la plantilla, empaquetados |
 
 ## Licencia
 
