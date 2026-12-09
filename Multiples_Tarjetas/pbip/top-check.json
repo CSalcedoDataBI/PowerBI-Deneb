@@ -1,0 +1,15 @@
+{
+  "tier": "free",
+  "waivers": [
+    {
+      "page": "*",
+      "rule": "T33",
+      "reason": "Small multiples (one card per category) is the single technique of this visual, already published free; Cristóbal kept it free with its metric selector (2026-12-08)."
+    },
+    {
+      "page": "*",
+      "rule": "T23,T29",
+      "reason": "Fixed monthly grain: each card shows the 12 months of the year chosen in the Year slicer, which is the cut-off window."
+    }
+  ]
+}

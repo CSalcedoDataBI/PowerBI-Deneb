@@ -1,0 +1,49 @@
+/// Metric selector of the KPI explorer: one row per metric, its Spanish (Métrica) and English (Metric) name,
+/// and its polarity (1: higher is better, -1: lower is better, as a cost). The visual colours good and bad by it.
+table Metric
+	lineageTag: 7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c60
+
+	column MetricKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c61
+		summarizeBy: none
+		sourceColumn: MetricKey
+
+	column Métrica
+		dataType: string
+		lineageTag: 7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c62
+		summarizeBy: none
+		sourceColumn: Métrica
+		sortByColumn: MetricKey
+
+	column Metric
+		dataType: string
+		lineageTag: 7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c63
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: MetricKey
+
+	column Polarity
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c64
+		summarizeBy: none
+		sourceColumn: Polarity
+
+	partition Metric = m
+		mode: import
+		source =
+				#table(
+					type table [MetricKey = Int64.Type, Métrica = text, Metric = text, Polarity = Int64.Type],
+					{
+						{1, "Ventas", "Sales", 1},
+						{2, "Margen bruto", "Gross margin", 1},
+						{3, "Costo total", "Total cost", -1},
+						{4, "Unidades", "Units", 1},
+						{5, "Pedidos", "Orders", 1}
+					}
+				)
+
+	annotation PBI_ResultType = Table
