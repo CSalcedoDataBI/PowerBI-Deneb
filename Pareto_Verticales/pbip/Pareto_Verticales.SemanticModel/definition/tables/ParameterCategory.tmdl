@@ -1,0 +1,63 @@
+/// Field parameter of the .pbix: the Pareto groups by the field picked in its slicer (Value4). Deneb names the
+/// picked field after this column, Category, the name the spec reads.
+table ParameterCategory
+	lineageTag: 5b1d0000-0000-4000-8000-000000000101
+
+	column Category
+		dataType: string
+		lineageTag: 5b1d0000-0000-4000-8000-000000000102
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Category Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Category Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Fields'
+		dataType: string
+		isHidden
+		lineageTag: 5b1d0000-0000-4000-8000-000000000103
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Category Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b1d0000-0000-4000-8000-000000000104
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		dataType: string
+		lineageTag: 5b1d0000-0000-4000-8000-000000000105
+		summarizeBy: none
+		sourceColumn: [Value4]
+		sortByColumn: 'Category Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ParameterCategory = calculated
+		mode: import
+		source =
+				{
+				    ("Country", NAMEOF('Financials'[Country]), 0, "Country"),
+				    ("Month Name", NAMEOF('Financials'[Month]), 1, "Month Name"),
+				    ("Product", NAMEOF('Financials'[Product]), 2, "Product"),
+				    ("Segment", NAMEOF('Financials'[Segment]), 3, "Segment")
+				}
+
+	annotation PBI_Id = 5b1d000000004000800000000000010a

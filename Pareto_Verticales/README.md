@@ -1,69 +1,53 @@
-# Pareto horizontal con selector de categoría y estilos
+# Pareto horizontal 80/20 con selector de categoría y estilos
 
-Un Pareto de barras horizontales para ver qué pocos elementos explican casi
-todo el total. Las barras van de mayor a menor. Junto a cada una se ve qué parte
-del total pesa, y arriba corre la línea del % acumulado con su propio eje. El
-color cambia al pasar el umbral del 80 %. El ejemplo usa la muestra financiera
-de Microsoft: ventas de 2013-2014 por producto, país, segmento o mes.
+El «Vertical Pareto 80/20» de 2023: barras horizontales de mayor a menor para ver
+qué pocos elementos explican casi todo el total. A la izquierda de cada barra va
+qué parte del total pesa, a la derecha su valor, y encima corre la línea del %
+acumulado hasta el 100 %. La idea es de Jon Peltier y Carlos Barboza. El ejemplo
+usa la muestra financiera de Microsoft.
 
 Ficha con vista previa en vivo:
 <https://csalcedodatabi.com/deneb/pareto-verticales>
 
 ## Lo que tiene de particular
 
-**Eliges qué se ordena.** El segmentador «Ver por» es un parámetro de campo:
-Producto, País, Segmento o Mes. El visual recalcula el orden, los porcentajes y
-el color con cada elección.
+**Eliges qué se ordena.** El segmentador «ParameterCategory» es un parámetro de
+campo: Country, Month Name, Product o Segment. El título del gráfico, «Sales by
+… (Pareto Principle)», cambia con la elección.
 
-**Tres estilos de color.** El segmentador «Estilo» cambia la paleta: azul y
-naranja, verde, ámbar y rojo, o grafito y rojo. En cada uno, las barras que
-suman hasta el 80 % van en un degradado del primer color, y las demás en el
-tercer color.
+**Tres estilos de color.** El segmentador «Style» cambia la paleta: negro, gris y
+rojo (Style 1), grafito y gris claro (Style 2), o verde, ámbar y rojo (Style 3).
+El color sigue el % acumulado de cada barra.
 
-**La frase de arriba se escribe sola.** «4 de 6 suman el 75,4 % de las ventas»
-sale de los datos y cambia con la categoría y con los filtros de banda de
-descuento y mes.
+**Un clic en una barra filtra el informe**, y si otro visual resalta una parte de
+los datos, cada barra la muestra sobre su total atenuado.
 
-**El umbral se cambia en un parámetro.** `UI_threshold` vale `0.8`, y las
-paletas están en `UI_palettes`.
-
-**El tooltip añade lo que no se ve:** cuánto pesa cada barra en el total, el %
-acumulado hasta ella y su puesto.
-
-**Un clic en una barra filtra el informe**, y las demás se atenúan. Un segundo
-clic quita el filtro. Si otro visual resalta una parte de los datos, cada barra
-muestra esa parte en color sobre su total atenuado.
-
-## Qué necesita (3 campos, en este orden)
+## Qué necesita (3 campos)
 
 | Rol | Tipo | En el ejemplo |
 |-----|------|---------------|
-| `__0__` la categoría | texto o parámetro de campo | `'Categoría'` (Producto, País, Segmento, Mes) |
-| `__1__` la medida que se acumula | medida | `[Total Sales]` |
-| `__2__` el estilo de color (1, 2 o 3) | medida | `[Style Value]` = `SELECTEDVALUE ( Styles[Style], 1 )` |
+| `__0__` la categoría | texto o parámetro de campo | `ParameterCategory` (Country, Month Name, Product, Segment) |
+| `__1__` la medida que se acumula | medida | `[Total Ventas]` |
+| `__2__` el estilo de color (1, 2 o 3) | medida | `[ParameterValue]` = `SELECTEDVALUE ( ParameterStyle[Value], 1 )` |
 
 Deneb mapea los roles por posición: sobre tu modelo enlazas lo tuyo en ese mismo
-orden. Sin el tercer campo, el visual usa el estilo 1. Si la categoría viene de
-un parámetro de campo, el spec la lee con el nombre de la etiqueta
-(`Categoría` o `Category`) o con el del campo, como la entregue tu versión de
-Deneb.
+orden.
 
-## Dos idiomas
+## Páginas
 
-El informe trae el mismo visual en dos páginas, cada una con su propio
-parámetro de campo y sus segmentadores:
-
-- **«Español»**: título, frase, ejes y tooltip en español, con números en
-  formato es-CO (`$ 33,0 M`, `75,4 %`). Los segmentadores son «Ver por»,
-  «Estilo», «Banda de descuento» y «Mes», con los valores en español.
-- **«English»**: los mismos elementos en inglés (`$33.0M`, `75.4%`), con los
-  segmentadores «View by», «Style», «Discount band» y «Month».
+- **«Español»**: el diseño publicado (Month Name, banda de descuento None,
+  Style 3).
+- **«English»**: una copia de la anterior; cambia solo el texto del enlace a la
+  publicación.
+- **«ParetoVetical»**: la primera versión, sin estilos ni título, por producto.
+- **«Pareto Usando Vega-Lite V2»**: el Pareto de columnas del mismo informe, con
+  sus segmentadores de país y banda de descuento.
 
 ## Contenido
 
 ```
-pbip/                   Proyecto Power BI en texto (PBIR + TMDL): portada «Thank You!!» y páginas «Español» y «English»
-pareto-verticales.json  La plantilla para importar en Deneb (versión en español)
+pbip/                   Proyecto Power BI en texto (PBIR + TMDL): portada «Thank You!!» y las cuatro páginas
+pareto-verticales.json  La plantilla para importar en Deneb
 social/                 Las imágenes del post: el gráfico en español y en inglés
 Pareto_Verticales.zip   El PBIP y la plantilla, empaquetados: descomprime y abre el .pbip
 Files/                  Los informes originales de 2023 (.pbix) y sus animaciones

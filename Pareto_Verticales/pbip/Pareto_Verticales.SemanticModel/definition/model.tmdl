@@ -6,15 +6,14 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Financials","Styles"]
+annotation PBI_QueryOrder = ["Financials","ParameterStyle"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Financials
-ref table Styles
-ref table 'Categoría'
-ref table Category
+ref table ParameterCategory
+ref table ParameterStyle
 
 ref cultureInfo en-US

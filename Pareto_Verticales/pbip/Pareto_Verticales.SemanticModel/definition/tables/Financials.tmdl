@@ -79,11 +79,15 @@ table Financials
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: a518fb69-a2b0-1ecf-02e2-62ce8450e40b
 
-	/// Colour style picked in the Style slicer (1 when none is picked); the Pareto reads it as its palette.
-	measure 'Style Value' =
-			SELECTEDVALUE ( Styles[Style], 1 )
-		formatString: 0
-		lineageTag: d352211d-90e4-7077-f9f0-816444d3d85f
+
+	/// Sales of the original template (its Deneb visuals bind this name).
+	measure 'Total Ventas' = SUM ( Financials[Sales] )
+		formatString: \$ #,0
+		lineageTag: 5b1d0000-0000-4000-8000-000000000001
+
+	/// Title of the published Pareto: it names the category picked in the field parameter.
+	measure 'TextTitle' = "Sales by " & SELECTEDVALUE ( ParameterCategory[Value4], "Category" ) & " (Pareto Principle)"
+		lineageTag: 5b1d0000-0000-4000-8000-000000000002
 
 	column Product
 		dataType: string
