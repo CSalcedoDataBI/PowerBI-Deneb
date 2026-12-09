@@ -1,7 +1,7 @@
 # Gráfico de Pareto dinámico con filtrado cruzado
 
-Un Pareto de columnas por producto, con la línea del % acumulado encima. Las
-columnas que suman hasta el 80 % de las ventas van en gris, y el resto en rojo.
+Un Pareto de columnas por producto, de mayor a menor, con la línea del %
+acumulado encima, que sube hasta el 100 %. Las columnas que suman hasta el 80 % de las ventas van en gris, y el resto en rojo.
 Al lado, un gráfico de columnas por segmento: un clic en cualquiera de los dos
 filtra y resalta el otro. Arriba, los segmentadores de país y de banda de
 descuento. El ejemplo usa la muestra financiera de Microsoft: ventas de 6

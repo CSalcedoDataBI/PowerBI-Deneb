@@ -221,7 +221,7 @@
       "type": "nominal",
       "sort": {
         "field": "__1__",
-        "op": "sum",
+        "op": "max",
         "order": "descending"
       }
     },
