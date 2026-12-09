@@ -1,155 +1,162 @@
-/// Date dimension — one row per calendar day. Primary date table; relate to FactSales[OrderDate]. Use Year / Quarter / Month for time analysis.
+/// Calendar of the KPI explorer at month grain: one row per month from 2015 to 2024.
 table DimDate
-	lineageTag: 202c6da8-3b39-57d7-91ad-55d15a545e68
+	lineageTag: d1a5c0de-0000-4000-8000-000000000001
 
-	/// Integer date key (yyyymmdd).
-	column DateKey
+	column 'Year'
 		dataType: int64
-		lineageTag: dddd20d8-b103-563f-b08e-1271b9f1e46e
-		summarizeBy: none
-		sourceColumn: DateKey
-
-	/// Calendar date. Primary column for time intelligence; related to FactSales[OrderDate].
-	column Date
-		dataType: dateTime
-		formatString: yyyy-mm-dd
-		lineageTag: 8376b581-3d72-58ca-9ce5-f4c06731ae0c
-		summarizeBy: none
-		sourceColumn: Date
-
-		annotation UnderlyingDateTimeDataType = Date
-
-		annotation SummarizationSetBy = Automatic
-
-	/// Calendar year.
-	column Year
-		dataType: int64
-		lineageTag: e4a6ba08-243a-53bb-8d75-c28e5c8e5dc1
+		formatString: 0
+		lineageTag: d1a5c0de-0000-4000-8000-000000000002
 		summarizeBy: none
 		sourceColumn: Year
 
-	/// Calendar quarter number (1–4).
-	column Quarter
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
 		dataType: int64
-		lineageTag: e8c1f519-5730-564c-9c6a-d553b7a0792f
+		formatString: 0
+		isHidden
+		lineageTag: d1a5c0de-0000-4000-8000-000000000003
 		summarizeBy: none
-		sourceColumn: Quarter
+		sourceColumn: Month Number
 
-	/// Calendar month number (1–12).
-	column Month
-		dataType: int64
-		lineageTag: 5cf25456-f7c3-5d95-9d85-bc7b519292f1
-		summarizeBy: none
-		sourceColumn: Month
+		annotation SummarizationSetBy = Automatic
 
-	/// Month name (full).
-	column MonthName
-		dataType: string
-		lineageTag: 9ef226bb-74cc-5e3c-93da-cf819eea1189
-		sourceColumn: MonthName
-
-	/// Month name (abbreviated).
-	column MonthNameShort
-		dataType: string
-		lineageTag: 6a8d6856-ef27-5e3c-8d7d-99c13d0c6e52
-		sourceColumn: MonthNameShort
-
-	/// ISO week number.
-	column Week
-		dataType: int64
-		lineageTag: 1ad6c6bb-8989-572a-98ce-cdce2f1fc5b4
-		summarizeBy: none
-		sourceColumn: Week
-
-	/// Day number within the year (1–366).
-	column DayOfYear
-		dataType: int64
-		lineageTag: c785108c-ee17-5759-a8ec-5ceb72e63af3
-		summarizeBy: none
-		sourceColumn: DayOfYear
-
-	/// Day number within the month (1–31).
-	column DayOfMonth
-		dataType: int64
-		lineageTag: 136b8acf-9ed9-5d81-bf3e-5296d6a54696
-		summarizeBy: none
-		sourceColumn: DayOfMonth
-
-	/// Day number within the week.
-	column DayOfWeek
-		dataType: int64
-		lineageTag: ceb70daa-5a7d-5005-831a-9b38853fa8e6
-		summarizeBy: none
-		sourceColumn: DayOfWeek
-
-	/// Weekday name (full).
-	column DayName
-		dataType: string
-		lineageTag: 29ef3d46-51c0-525c-8387-2338308e84ed
-		sourceColumn: DayName
-
-	/// Weekday name (abbreviated).
-	column DayNameShort
-		dataType: string
-		lineageTag: 109b16c7-563b-5409-895f-6b9f5fb4d1a2
-		sourceColumn: DayNameShort
-
-	/// True if the day is a weekend.
-	column IsWeekend
-		dataType: boolean
-		lineageTag: 92e7297f-391e-536a-b591-b94520b2d4ab
-		sourceColumn: IsWeekend
-
-	/// True if the day is a public holiday.
-	column IsHoliday
-		dataType: boolean
-		lineageTag: ce0a626f-6669-54d5-bf88-9ed13fb5dcc2
-		sourceColumn: IsHoliday
-
-	/// Holiday name, if any.
-	column HolidayName
-		dataType: string
-		lineageTag: c731411a-8bc2-572c-a666-adb186c132d9
-		sourceColumn: HolidayName
-
-	/// True if the day is a working day.
-	column IsWorkingDay
-		dataType: boolean
-		lineageTag: 8f7c3070-636b-590b-809c-31b8969464bc
-		sourceColumn: IsWorkingDay
-
-	/// Working-day ordinal within the month.
-	column WorkingDayOfMonth
-		dataType: int64
-		lineageTag: b7d46a74-2c8f-5aef-898a-2069de7d10cb
-		summarizeBy: none
-		sourceColumn: WorkingDayOfMonth
-
-	/// Year-month label (e.g., 2024-01).
-	column YearMonth
-		dataType: string
-		lineageTag: 19945a80-ad1f-5a05-a4df-32ad2b6ee3d5
-		sourceColumn: YearMonth
-
-	/// Year-quarter label (e.g., 2024-Q1).
-	column YearQuarter
-		dataType: string
-		lineageTag: 6593da63-46bc-5a0d-9e49-2bf6278fb377
-		sourceColumn: YearQuarter
-
-	column 'Month End' = EOMONTH ( DimDate[Date], 0 )
+	column 'End Of Month'
 		dataType: dateTime
-		formatString: yyyy-mm-dd
-		lineageTag: 7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5e
+		formatString: mm-dd-yyyy
+		lineageTag: d1a5c0de-0000-4000-8000-000000000004
 		summarizeBy: none
+		sourceColumn: End Of Month
 
-		annotation UnderlyingDateTimeDataType = Date
+		annotation SummarizationSetBy = Automatic
 
 	partition DimDate = m
 		mode: import
 		source =
-				let
-					Source = Parquet.Document(Web.Contents(DataBaseUrl, [RelativePath="DimDate.parquet"]))
-				in
-					Source
+				#table(
+					type table [Year = Int64.Type, #"Month Number" = Int64.Type, #"End Of Month" = date],
+					{
+						{2015, 1, #date(2015, 1, 31)},
+						{2015, 2, #date(2015, 2, 28)},
+						{2015, 3, #date(2015, 3, 31)},
+						{2015, 4, #date(2015, 4, 30)},
+						{2015, 5, #date(2015, 5, 31)},
+						{2015, 6, #date(2015, 6, 30)},
+						{2015, 7, #date(2015, 7, 31)},
+						{2015, 8, #date(2015, 8, 31)},
+						{2015, 9, #date(2015, 9, 30)},
+						{2015, 10, #date(2015, 10, 31)},
+						{2015, 11, #date(2015, 11, 30)},
+						{2015, 12, #date(2015, 12, 31)},
+						{2016, 1, #date(2016, 1, 31)},
+						{2016, 2, #date(2016, 2, 29)},
+						{2016, 3, #date(2016, 3, 31)},
+						{2016, 4, #date(2016, 4, 30)},
+						{2016, 5, #date(2016, 5, 31)},
+						{2016, 6, #date(2016, 6, 30)},
+						{2016, 7, #date(2016, 7, 31)},
+						{2016, 8, #date(2016, 8, 31)},
+						{2016, 9, #date(2016, 9, 30)},
+						{2016, 10, #date(2016, 10, 31)},
+						{2016, 11, #date(2016, 11, 30)},
+						{2016, 12, #date(2016, 12, 31)},
+						{2017, 1, #date(2017, 1, 31)},
+						{2017, 2, #date(2017, 2, 28)},
+						{2017, 3, #date(2017, 3, 31)},
+						{2017, 4, #date(2017, 4, 30)},
+						{2017, 5, #date(2017, 5, 31)},
+						{2017, 6, #date(2017, 6, 30)},
+						{2017, 7, #date(2017, 7, 31)},
+						{2017, 8, #date(2017, 8, 31)},
+						{2017, 9, #date(2017, 9, 30)},
+						{2017, 10, #date(2017, 10, 31)},
+						{2017, 11, #date(2017, 11, 30)},
+						{2017, 12, #date(2017, 12, 31)},
+						{2018, 1, #date(2018, 1, 31)},
+						{2018, 2, #date(2018, 2, 28)},
+						{2018, 3, #date(2018, 3, 31)},
+						{2018, 4, #date(2018, 4, 30)},
+						{2018, 5, #date(2018, 5, 31)},
+						{2018, 6, #date(2018, 6, 30)},
+						{2018, 7, #date(2018, 7, 31)},
+						{2018, 8, #date(2018, 8, 31)},
+						{2018, 9, #date(2018, 9, 30)},
+						{2018, 10, #date(2018, 10, 31)},
+						{2018, 11, #date(2018, 11, 30)},
+						{2018, 12, #date(2018, 12, 31)},
+						{2019, 1, #date(2019, 1, 31)},
+						{2019, 2, #date(2019, 2, 28)},
+						{2019, 3, #date(2019, 3, 31)},
+						{2019, 4, #date(2019, 4, 30)},
+						{2019, 5, #date(2019, 5, 31)},
+						{2019, 6, #date(2019, 6, 30)},
+						{2019, 7, #date(2019, 7, 31)},
+						{2019, 8, #date(2019, 8, 31)},
+						{2019, 9, #date(2019, 9, 30)},
+						{2019, 10, #date(2019, 10, 31)},
+						{2019, 11, #date(2019, 11, 30)},
+						{2019, 12, #date(2019, 12, 31)},
+						{2020, 1, #date(2020, 1, 31)},
+						{2020, 2, #date(2020, 2, 29)},
+						{2020, 3, #date(2020, 3, 31)},
+						{2020, 4, #date(2020, 4, 30)},
+						{2020, 5, #date(2020, 5, 31)},
+						{2020, 6, #date(2020, 6, 30)},
+						{2020, 7, #date(2020, 7, 31)},
+						{2020, 8, #date(2020, 8, 31)},
+						{2020, 9, #date(2020, 9, 30)},
+						{2020, 10, #date(2020, 10, 31)},
+						{2020, 11, #date(2020, 11, 30)},
+						{2020, 12, #date(2020, 12, 31)},
+						{2021, 1, #date(2021, 1, 31)},
+						{2021, 2, #date(2021, 2, 28)},
+						{2021, 3, #date(2021, 3, 31)},
+						{2021, 4, #date(2021, 4, 30)},
+						{2021, 5, #date(2021, 5, 31)},
+						{2021, 6, #date(2021, 6, 30)},
+						{2021, 7, #date(2021, 7, 31)},
+						{2021, 8, #date(2021, 8, 31)},
+						{2021, 9, #date(2021, 9, 30)},
+						{2021, 10, #date(2021, 10, 31)},
+						{2021, 11, #date(2021, 11, 30)},
+						{2021, 12, #date(2021, 12, 31)},
+						{2022, 1, #date(2022, 1, 31)},
+						{2022, 2, #date(2022, 2, 28)},
+						{2022, 3, #date(2022, 3, 31)},
+						{2022, 4, #date(2022, 4, 30)},
+						{2022, 5, #date(2022, 5, 31)},
+						{2022, 6, #date(2022, 6, 30)},
+						{2022, 7, #date(2022, 7, 31)},
+						{2022, 8, #date(2022, 8, 31)},
+						{2022, 9, #date(2022, 9, 30)},
+						{2022, 10, #date(2022, 10, 31)},
+						{2022, 11, #date(2022, 11, 30)},
+						{2022, 12, #date(2022, 12, 31)},
+						{2023, 1, #date(2023, 1, 31)},
+						{2023, 2, #date(2023, 2, 28)},
+						{2023, 3, #date(2023, 3, 31)},
+						{2023, 4, #date(2023, 4, 30)},
+						{2023, 5, #date(2023, 5, 31)},
+						{2023, 6, #date(2023, 6, 30)},
+						{2023, 7, #date(2023, 7, 31)},
+						{2023, 8, #date(2023, 8, 31)},
+						{2023, 9, #date(2023, 9, 30)},
+						{2023, 10, #date(2023, 10, 31)},
+						{2023, 11, #date(2023, 11, 30)},
+						{2023, 12, #date(2023, 12, 31)},
+						{2024, 1, #date(2024, 1, 31)},
+						{2024, 2, #date(2024, 2, 29)},
+						{2024, 3, #date(2024, 3, 31)},
+						{2024, 4, #date(2024, 4, 30)},
+						{2024, 5, #date(2024, 5, 31)},
+						{2024, 6, #date(2024, 6, 30)},
+						{2024, 7, #date(2024, 7, 31)},
+						{2024, 8, #date(2024, 8, 31)},
+						{2024, 9, #date(2024, 9, 30)},
+						{2024, 10, #date(2024, 10, 31)},
+						{2024, 11, #date(2024, 11, 30)},
+						{2024, 12, #date(2024, 12, 31)}
+					}
+				)
 
+	annotation PBI_ResultType = Table

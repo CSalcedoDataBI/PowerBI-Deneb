@@ -1,10 +1,10 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Explorador de KPIs por categoría: una tarjeta por categoría con la métrica elegida mes a mes, su tendencia y un color que sigue la polaridad. Un clic en un punto filtra el informe. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/multiples-tarjetas",
+  "description": "Explorador de KPIs por categoría: seis tarjetas (las categorías de mayor total) con la métrica elegida mes a mes, su promedio, su tendencia y un color que sigue la polaridad. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/multiples-tarjetas",
   "usermeta": {
     "information": {
       "name": "Explorador de KPIs por categoría",
-      "description": "Una tarjeta por categoría con la métrica mes a mes, su tendencia, el total del año y un color que sigue la polaridad de la métrica. UI_lang elige el idioma (es o en). Autor: Cristobal Salcedo Beltrán.",
+      "description": "Seis tarjetas (las categorías con mayor total) con la métrica elegida mes a mes, su promedio, su tendencia punteada y un color que sigue la polaridad de la métrica. UI_lang elige el idioma (es o en). Autor: Cristobal Salcedo Beltrán.",
       "author": "Cristobal Salcedo Beltrán"
     },
     "deneb": {
@@ -15,47 +15,46 @@
     },
     "interactivity": {
       "tooltip": true,
-      "contextMenu": true,
-      "selection": true,
-      "selectionMode": "simple",
+      "contextMenu": false,
+      "selection": false,
       "highlight": false,
       "dataPointLimit": 50
     },
-    "config": "{\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"fill\": \"#F6F7F8\",\n    \"stroke\": null,\n    \"cornerRadius\": 10\n  },\n  \"padding\": {\n    \"left\": 8,\n    \"right\": 8,\n    \"top\": 4,\n    \"bottom\": 4\n  }\n}",
+    "config": "{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"line\": {\n    \"strokeWidth\": 3,\n    \"strokeCap\": \"round\",\n    \"strokeJoin\": \"round\"\n  },\n  \"symbol\": {\n    \"strokeWidth\": 1.5,\n    \"size\": 50\n  },\n  \"text\": {\n    \"font\": \"Times New Roman\",\n    \"fontSize\": 12,\n    \"fill\": \"#605E5C\"\n  },\n  \"axis\": {\n    \"ticks\": true,\n    \"tickSize\":3,\n    \"tickWidth\":0.1,\n    \"grid\": false,\n    \"domain\": true,\n    \"domainWidth\":0.1,\n    \"labelColor\": \"#605E5C\",\n    \"labelFontSize\": 12,\n    \"titleFont\": \"Times New Roman\",\n    \"titleColor\": \"#252423\",\n    \"titleFontSize\": 16,\n    \"titleFontWeight\": \"normal\"\n  },\n  \"axisQuantitative\": {\n    \"tickCount\": 3,\n    \"grid\": true,\n    \"gridColor\": \"#C8C6C4\",\n    \"gridDash\": [\n      1,\n      5\n    ],\n    \"labelFlush\": false\n  },\n  \"axisX\": {\n    \"labelPadding\": 5\n  },\n  \"axisY\": {\n    \"labelPadding\": 4,\n    \"labelExpr\": \"pbiFormatAutoUnit(datum.value,INTERNAL_formatString)\"\n  }\n}\r\n",
     "dataset": [
       {
         "key": "__0__",
-        "name": "Category",
-        "description": "Categoría (una tarjeta por categoría)",
+        "name": "MetricName",
+        "description": "Nombre de la métrica elegida",
         "kind": "column",
         "type": "text"
       },
       {
         "key": "__1__",
-        "name": "Month",
+        "name": "End Of Month",
         "description": "Fecha del mes (fin de mes)",
         "kind": "column",
         "type": "dateTime"
       },
       {
         "key": "__2__",
-        "name": "Metric",
-        "description": "Nombre de la métrica elegida",
+        "name": "Category",
+        "description": "Categoría (una tarjeta por categoría, las 6 de mayor total)",
         "kind": "column",
         "type": "text"
       },
       {
         "key": "__3__",
-        "name": "Polarity",
-        "description": "Opcional: 1 si subir es bueno, -1 si subir es malo (un costo). Sin este campo vale DATA_polarity (1)",
-        "kind": "column",
+        "name": "MetricKPIValue",
+        "description": "Valor de la métrica en el mes, con su cadena de formato",
+        "kind": "measure",
         "type": "numeric"
       },
       {
         "key": "__4__",
-        "name": "Value",
-        "description": "Valor de la métrica en el mes",
-        "kind": "measure",
+        "name": "Polarity",
+        "description": "Opcional: 1 si subir es bueno, -1 si subir es malo (un costo). Sin este campo vale DATA_polarity (1)",
+        "kind": "column",
         "type": "numeric"
       }
     ]
@@ -73,83 +72,101 @@
       "value": 1
     },
     {
-      "name": "DATA_metric",
-      "expr": "length(data('dataset')) ? data('dataset')[0]['__2__'] : ''"
+      "name": "INTERNAL_metricName",
+      "expr": "pluck(data('dataset'),'__0__')[0]"
     },
     {
-      "name": "DATA_isMoney",
-      "expr": "length(data('dataset')) ? indexof(data('dataset')[0]['__4____format'] || '', '$') >= 0 : false"
+      "name": "INTERNAL_formatString",
+      "expr": "pluck(data('dataset'),'__3____format')[0]"
     },
     {
-      "name": "DATA_year",
-      "expr": "length(data('dataset')) ? year(toDate(data('dataset')[0]['__1__'])) : ''"
-    },
-    {
-      "name": "DATA_min",
-      "expr": "length(data('dataset')) ? extent(pluck(data('dataset'), '__4__'))[0] : 0"
-    },
-    {
-      "name": "DATA_max",
-      "expr": "length(data('dataset')) ? extent(pluck(data('dataset'), '__4__'))[1] : 1"
-    },
-    {
-      "name": "UI_Good",
-      "value": "#1A7F4B"
-    },
-    {
-      "name": "UI_Bad",
-      "value": "#B3261E"
+      "name": "INTERNAL_polarity",
+      "expr": "length(data('dataset')) && isValid(data('dataset')[0]['__4__']) ? data('dataset')[0]['__4__'] : DATA_polarity"
     }
   ],
-  "title": {
-    "text": {
-      "expr": "DATA_metric + (UI_lang == 'en' ? ' by category, month by month · ' : ' por categoría, mes a mes · ') + DATA_year"
-    },
-    "subtitle": {
-      "expr": "(UI_lang == 'en' ? 'Each card is one category: year total, dashed trend and a colour that tells whether the metric improves · click a point to filter the report' : 'Cada tarjeta es una categoría: total del año, tendencia punteada y color según si la métrica mejora · un clic en un punto filtra el informe')"
-    },
-    "anchor": "start",
-    "frame": "bounds",
-    "fontSize": 18,
-    "fontWeight": 700,
-    "subtitleFontSize": 12,
-    "subtitleColor": "#5F6368",
-    "offset": 12
-  },
   "transform": [
     {
-      "calculate": "toDate(datum['__1__'])",
-      "as": "MonthDate"
+      "window": [
+        {
+          "field": "__3__",
+          "op": "first_value",
+          "as": "first_value"
+        },
+        {
+          "field": "__1__",
+          "op": "first_value",
+          "as": "first_date"
+        }
+      ],
+      "groupby": [
+        "__2__"
+      ]
     },
     {
       "window": [
         {
-          "op": "first_value",
-          "field": "__4__",
-          "as": "First"
-        },
-        {
+          "field": "__3__",
           "op": "last_value",
-          "field": "__4__",
-          "as": "Last"
+          "as": "last_value"
         },
         {
-          "op": "row_number",
-          "as": "MonthNo"
+          "field": "__1__",
+          "op": "last_value",
+          "as": "last_date"
         },
         {
+          "field": "__1__",
           "op": "count",
-          "as": "Months"
+          "as": "CountRow"
+        },
+        {
+          "field": "__3__",
+          "op": "average",
+          "as": "PromedioDeVentas"
+        },
+        {
+          "field": "__3__",
+          "op": "sum",
+          "as": "totalDeVentas"
+        }
+      ],
+      "frame": [
+        null,
+        null
+      ],
+      "groupby": [
+        "__2__"
+      ]
+    },
+    {
+      "calculate": "datum.last_value - datum.first_value",
+      "as": "SentimentColor"
+    },
+    {
+      "calculate": "(datum.last_value - datum.first_value) / datum.first_value",
+      "as": "PctDiff"
+    },
+    {
+      "calculate": "pbiFormat(datum.first_date,'MM-dd-yyyy') + ' to '+ pbiFormat(datum.last_date,'MM-dd-yyyy')",
+      "as": "__date__"
+    },
+    {
+      "calculate": "datum['__2__'] + (UI_lang == 'en' ? ': Average: ' : ': Promedio: ')   + pbiFormat(datum.PromedioDeVentas,INTERNAL_formatString,{value: datum.PromedioDeVentas >= 1e12 ? 1e12: datum.PromedioDeVentas >= 1e9? 1e9 : datum.PromedioDeVentas >= 1e6 ? 1e6: datum.PromedioDeVentas >= 1e3? 1e3: 1, precision:0 })",
+      "as": "__title__"
+    },
+    {
+      "window": [
+        {
+          "field": "__2__",
+          "op": "dense_rank",
+          "as": "CategoryRank"
         }
       ],
       "sort": [
         {
-          "field": "MonthDate",
-          "order": "ascending"
+          "field": "totalDeVentas",
+          "order": "descending"
         }
-      ],
-      "groupby": [
-        "__0__"
       ],
       "frame": [
         null,
@@ -157,352 +174,1459 @@
       ]
     },
     {
-      "joinaggregate": [
-        {
-          "op": "sum",
-          "field": "__4__",
-          "as": "Total"
-        }
-      ],
-      "groupby": [
-        "__0__"
-      ]
-    },
-    {
-      "joinaggregate": [
-        {
-          "op": "sum",
-          "field": "__4__",
-          "as": "GrandTotal"
-        }
-      ]
-    },
-    {
-      "joinaggregate": [
-        {
-          "op": "sum",
-          "field": "__4__",
-          "as": "MonthTotal"
-        }
-      ],
-      "groupby": [
-        "MonthDate"
-      ]
-    },
-    {
       "window": [
         {
-          "op": "rank",
-          "as": "RankInMonth"
-        }
-      ],
-      "sort": [
-        {
-          "field": "__4__",
-          "order": "descending"
+          "field": "__2__",
+          "op": "dense_rank",
+          "as": "filasPorCategoria"
         }
       ],
       "groupby": [
-        "MonthDate"
+        "__2__"
       ]
-    },
-    {
-      "calculate": "datum.First ? (datum.Last - datum.First) / abs(datum.First) : 0",
-      "as": "Change"
-    },
-    {
-      "calculate": "(isValid(datum['__3__']) ? datum['__3__'] : DATA_polarity) * (datum.Last - datum.First) >= 0",
-      "as": "Good"
-    },
-    {
-      "calculate": "datum.GrandTotal ? datum.Total / datum.GrandTotal : 0",
-      "as": "Share"
-    },
-    {
-      "calculate": "(UI_lang == 'en' ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[month(datum.MonthDate)] + ' ' + year(datum.MonthDate)",
-      "as": "tt_month"
-    },
-    {
-      "calculate": "(DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum['__4__']) >= 1e6 ? (UI_lang == 'en' ? format((datum['__4__']) / 1e6, ',.1f') : replace(replace(replace(format((datum['__4__']) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum['__4__']) >= 1e4 ? (UI_lang == 'en' ? format((datum['__4__']) / 1e3, ',.0f') : replace(replace(replace(format((datum['__4__']) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum['__4__'], ',.0f') : replace(replace(replace(format(datum['__4__'], ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')))",
-      "as": "tt_value"
-    },
-    {
-      "calculate": "(UI_lang == 'en' ? format((datum.MonthTotal ? datum['__4__'] / datum.MonthTotal : 0) * 100, '.1f') : replace(replace(replace(format((datum.MonthTotal ? datum['__4__'] / datum.MonthTotal : 0) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '%' : ' %')",
-      "as": "tt_share"
-    },
-    {
-      "calculate": "((datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0) >= 0 ? '▲ ' : '▼ ') + (UI_lang == 'en' ? format((abs(datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0)) * 100, '.1f') : replace(replace(replace(format((abs(datum.First ? (datum['__4__'] - datum.First) / abs(datum.First) : 0)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '%' : ' %')",
-      "as": "tt_trend"
-    },
-    {
-      "calculate": "datum.RankInMonth + (UI_lang == 'en' ? (datum.RankInMonth == 1 ? 'st' : datum.RankInMonth == 2 ? 'nd' : datum.RankInMonth == 3 ? 'rd' : 'th') : '.º')",
-      "as": "tt_rank"
     }
   ],
-  "facet": {
-    "field": "__0__",
-    "type": "nominal",
-    "sort": {
-      "field": "Total",
-      "op": "max",
-      "order": "descending"
+  "spacing": 10,
+  "columns": 3,
+  "concat": [
+    {
+      "transform": [
+        {
+          "filter": "datum.CategoryRank == 1"
+        }
+      ],
+      "width": 180,
+      "height": 120,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.filasPorCategoria== 1"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "fill": "gray",
+                "opacity": 0.1,
+                "height": 170,
+                "width": 365,
+                "yOffset": 60,
+                "xOffset": -180,
+                "cornerRadiusTopLeft": 15,
+                "cornerRadiusBottomLeft": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "height": 170,
+                "width": 15,
+                "yOffset": 60,
+                "xOffset": 180,
+                "cornerRadiusTopRight": 15,
+                "cornerRadiusBottomRight": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "fontWeight": 700,
+                "fontSize": 15
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "INTERNAL_metricName"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 40
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "color": "black",
+                "fontWeight": 600,
+                "fontSize": 14
+              },
+              "encoding": {
+                "text": {
+                  "field": "__title__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -52
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "align": "left",
+                "fontWeight": 400,
+                "fontSize": 10
+              },
+              "encoding": {
+                "text": {
+                  "field": "__date__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -35
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "fontWeight": 700,
+                "fontSize": 25
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "pbiFormat(datum.totalDeVentas,INTERNAL_formatString,{value: datum.totalDeVentas>=1e12? 1e12: datum.totalDeVentas>=1e9? 1e9: datum.totalDeVentas>= 1e6? 1e6: datum.totalDeVentas>=1e3? 1e3: 1,precision:0 })"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "color": "black",
+            "opacity": 0.7,
+            "tooltip": true,
+            "point": {
+              "stroke": "white",
+              "strokeWidth": 0.5,
+              "size": 20,
+              "fill": "black"
+            }
+          },
+          "encoding": {
+            "y": {
+              "field": "__3__"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "regression": "__3__",
+              "on": "__1__"
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "first_value",
+                  "as": "first_value"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "last_value",
+                  "as": "last_value"
+                }
+              ],
+              "frame": [
+                null,
+                null
+              ]
+            },
+            {
+              "calculate": "datum.last_value-datum.first_value",
+              "as": "SentimentColor"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              4,
+              8
+            ],
+            "color": {
+              "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "__1__",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "__3__",
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "__1__",
+          "timeUnit": "monthdate",
+          "type": "nominal",
+          "axis": {
+            "labelExpr": "pbiFormat(datum.value,'MM')",
+            "title": "",
+            "labelFontSize": 8,
+            "labelSeparation": 1,
+            "tickCount": 10,
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',1) ? 'gray': 'transparent' "
+            }
+          }
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": {
+            "labelFontSize": 8,
+            "title": "",
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',1) ? 'gray': 'transparent' "
+            }
+          },
+          "scale": {
+            "type": "linear",
+            "zero": false
+          }
+        }
+      }
     },
-    "header": {
-      "title": null,
-      "labelFontSize": 14,
-      "labelFontWeight": 700,
-      "labelAnchor": "start",
-      "labelColor": "#202124",
-      "labelPadding": 6
+    {
+      "transform": [
+        {
+          "filter": "datum.CategoryRank == 2"
+        }
+      ],
+      "width": 180,
+      "height": 120,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.filasPorCategoria== 1"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "fill": "gray",
+                "opacity": 0.1,
+                "height": 170,
+                "width": 365,
+                "yOffset": 60,
+                "xOffset": -180,
+                "cornerRadiusTopLeft": 15,
+                "cornerRadiusBottomLeft": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "height": 170,
+                "width": 15,
+                "yOffset": 60,
+                "xOffset": 180,
+                "cornerRadiusTopRight": 15,
+                "cornerRadiusBottomRight": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "fontWeight": 700,
+                "fontSize": 15
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "INTERNAL_metricName"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 40
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "color": "black",
+                "fontWeight": 600,
+                "fontSize": 14
+              },
+              "encoding": {
+                "text": {
+                  "field": "__title__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -52
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "align": "left",
+                "fontWeight": 400,
+                "fontSize": 10
+              },
+              "encoding": {
+                "text": {
+                  "field": "__date__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -35
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "fontWeight": 700,
+                "fontSize": 25
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "pbiFormat(datum.totalDeVentas,INTERNAL_formatString,{value: datum.totalDeVentas>=1e12? 1e12: datum.totalDeVentas>=1e9? 1e9: datum.totalDeVentas>= 1e6? 1e6: datum.totalDeVentas>=1e3? 1e3: 1,precision:0 })"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "color": "black",
+            "opacity": 0.7,
+            "tooltip": true,
+            "point": {
+              "stroke": "white",
+              "strokeWidth": 0.5,
+              "size": 20,
+              "fill": "black"
+            }
+          },
+          "encoding": {
+            "y": {
+              "field": "__3__"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "regression": "__3__",
+              "on": "__1__"
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "first_value",
+                  "as": "first_value"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "last_value",
+                  "as": "last_value"
+                }
+              ],
+              "frame": [
+                null,
+                null
+              ]
+            },
+            {
+              "calculate": "datum.last_value-datum.first_value",
+              "as": "SentimentColor"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              4,
+              8
+            ],
+            "color": {
+              "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "__1__",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "__3__",
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "__1__",
+          "timeUnit": "monthdate",
+          "type": "nominal",
+          "axis": {
+            "labelExpr": "pbiFormat(datum.value,'MM')",
+            "title": "",
+            "labelFontSize": 8,
+            "labelSeparation": 1,
+            "tickCount": 10,
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',2) ? 'gray': 'transparent' "
+            }
+          }
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": {
+            "labelFontSize": 8,
+            "title": "",
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',2) ? 'gray': 'transparent' "
+            }
+          },
+          "scale": {
+            "type": "linear",
+            "zero": false
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.CategoryRank == 3"
+        }
+      ],
+      "width": 180,
+      "height": 120,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.filasPorCategoria== 1"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "fill": "gray",
+                "opacity": 0.1,
+                "height": 170,
+                "width": 365,
+                "yOffset": 60,
+                "xOffset": -180,
+                "cornerRadiusTopLeft": 15,
+                "cornerRadiusBottomLeft": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "height": 170,
+                "width": 15,
+                "yOffset": 60,
+                "xOffset": 180,
+                "cornerRadiusTopRight": 15,
+                "cornerRadiusBottomRight": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "fontWeight": 700,
+                "fontSize": 15
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "INTERNAL_metricName"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 40
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "color": "black",
+                "fontWeight": 600,
+                "fontSize": 14
+              },
+              "encoding": {
+                "text": {
+                  "field": "__title__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -52
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "align": "left",
+                "fontWeight": 400,
+                "fontSize": 10
+              },
+              "encoding": {
+                "text": {
+                  "field": "__date__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -35
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "fontWeight": 700,
+                "fontSize": 25
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "pbiFormat(datum.totalDeVentas,INTERNAL_formatString,{value: datum.totalDeVentas>=1e12? 1e12: datum.totalDeVentas>=1e9? 1e9: datum.totalDeVentas>= 1e6? 1e6: datum.totalDeVentas>=1e3? 1e3: 1,precision:0 })"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "color": "black",
+            "opacity": 0.7,
+            "tooltip": true,
+            "point": {
+              "stroke": "white",
+              "strokeWidth": 0.5,
+              "size": 20,
+              "fill": "black"
+            }
+          },
+          "encoding": {
+            "y": {
+              "field": "__3__"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "regression": "__3__",
+              "on": "__1__"
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "first_value",
+                  "as": "first_value"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "last_value",
+                  "as": "last_value"
+                }
+              ],
+              "frame": [
+                null,
+                null
+              ]
+            },
+            {
+              "calculate": "datum.last_value-datum.first_value",
+              "as": "SentimentColor"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              4,
+              8
+            ],
+            "color": {
+              "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "__1__",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "__3__",
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "__1__",
+          "timeUnit": "monthdate",
+          "type": "nominal",
+          "axis": {
+            "labelExpr": "pbiFormat(datum.value,'MM')",
+            "title": "",
+            "labelFontSize": 8,
+            "labelSeparation": 1,
+            "tickCount": 10,
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',3) ? 'gray': 'transparent' "
+            }
+          }
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": {
+            "labelFontSize": 8,
+            "title": "",
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',3) ? 'gray': 'transparent' "
+            }
+          },
+          "scale": {
+            "type": "linear",
+            "zero": false
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.CategoryRank == 4"
+        }
+      ],
+      "width": 180,
+      "height": 120,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.filasPorCategoria== 1"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "fill": "gray",
+                "opacity": 0.1,
+                "height": 170,
+                "width": 365,
+                "yOffset": 60,
+                "xOffset": -180,
+                "cornerRadiusTopLeft": 15,
+                "cornerRadiusBottomLeft": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "height": 170,
+                "width": 15,
+                "yOffset": 60,
+                "xOffset": 180,
+                "cornerRadiusTopRight": 15,
+                "cornerRadiusBottomRight": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "fontWeight": 700,
+                "fontSize": 15
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "INTERNAL_metricName"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 40
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "color": "black",
+                "fontWeight": 600,
+                "fontSize": 14
+              },
+              "encoding": {
+                "text": {
+                  "field": "__title__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -52
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "align": "left",
+                "fontWeight": 400,
+                "fontSize": 10
+              },
+              "encoding": {
+                "text": {
+                  "field": "__date__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -35
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "fontWeight": 700,
+                "fontSize": 25
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "pbiFormat(datum.totalDeVentas,INTERNAL_formatString,{value: datum.totalDeVentas>=1e12? 1e12: datum.totalDeVentas>=1e9? 1e9: datum.totalDeVentas>= 1e6? 1e6: datum.totalDeVentas>=1e3? 1e3: 1,precision:0 })"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "color": "black",
+            "opacity": 0.7,
+            "tooltip": true,
+            "point": {
+              "stroke": "white",
+              "strokeWidth": 0.5,
+              "size": 20,
+              "fill": "black"
+            }
+          },
+          "encoding": {
+            "y": {
+              "field": "__3__"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "regression": "__3__",
+              "on": "__1__"
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "first_value",
+                  "as": "first_value"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "last_value",
+                  "as": "last_value"
+                }
+              ],
+              "frame": [
+                null,
+                null
+              ]
+            },
+            {
+              "calculate": "datum.last_value-datum.first_value",
+              "as": "SentimentColor"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              4,
+              8
+            ],
+            "color": {
+              "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "__1__",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "__3__",
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "__1__",
+          "timeUnit": "monthdate",
+          "type": "nominal",
+          "axis": {
+            "labelExpr": "pbiFormat(datum.value,'MM')",
+            "title": "",
+            "labelFontSize": 8,
+            "labelSeparation": 1,
+            "tickCount": 10,
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',4) ? 'gray': 'transparent' "
+            }
+          }
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": {
+            "labelFontSize": 8,
+            "title": "",
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',4) ? 'gray': 'transparent' "
+            }
+          },
+          "scale": {
+            "type": "linear",
+            "zero": false
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.CategoryRank == 5"
+        }
+      ],
+      "width": 180,
+      "height": 120,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.filasPorCategoria== 1"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "fill": "gray",
+                "opacity": 0.1,
+                "height": 170,
+                "width": 365,
+                "yOffset": 60,
+                "xOffset": -180,
+                "cornerRadiusTopLeft": 15,
+                "cornerRadiusBottomLeft": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "height": 170,
+                "width": 15,
+                "yOffset": 60,
+                "xOffset": 180,
+                "cornerRadiusTopRight": 15,
+                "cornerRadiusBottomRight": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "fontWeight": 700,
+                "fontSize": 15
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "INTERNAL_metricName"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 40
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "color": "black",
+                "fontWeight": 600,
+                "fontSize": 14
+              },
+              "encoding": {
+                "text": {
+                  "field": "__title__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -52
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "align": "left",
+                "fontWeight": 400,
+                "fontSize": 10
+              },
+              "encoding": {
+                "text": {
+                  "field": "__date__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -35
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "fontWeight": 700,
+                "fontSize": 25
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "pbiFormat(datum.totalDeVentas,INTERNAL_formatString,{value: datum.totalDeVentas>=1e12? 1e12: datum.totalDeVentas>=1e9? 1e9: datum.totalDeVentas>= 1e6? 1e6: datum.totalDeVentas>=1e3? 1e3: 1,precision:0 })"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "color": "black",
+            "opacity": 0.7,
+            "tooltip": true,
+            "point": {
+              "stroke": "white",
+              "strokeWidth": 0.5,
+              "size": 20,
+              "fill": "black"
+            }
+          },
+          "encoding": {
+            "y": {
+              "field": "__3__"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "regression": "__3__",
+              "on": "__1__"
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "first_value",
+                  "as": "first_value"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "last_value",
+                  "as": "last_value"
+                }
+              ],
+              "frame": [
+                null,
+                null
+              ]
+            },
+            {
+              "calculate": "datum.last_value-datum.first_value",
+              "as": "SentimentColor"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              4,
+              8
+            ],
+            "color": {
+              "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "__1__",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "__3__",
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "__1__",
+          "timeUnit": "monthdate",
+          "type": "nominal",
+          "axis": {
+            "labelExpr": "pbiFormat(datum.value,'MM')",
+            "title": "",
+            "labelFontSize": 8,
+            "labelSeparation": 1,
+            "tickCount": 10,
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',5) ? 'gray': 'transparent' "
+            }
+          }
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": {
+            "labelFontSize": 8,
+            "title": "",
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',5) ? 'gray': 'transparent' "
+            }
+          },
+          "scale": {
+            "type": "linear",
+            "zero": false
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.CategoryRank == 6"
+        }
+      ],
+      "width": 180,
+      "height": 120,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.filasPorCategoria== 1"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "fill": "gray",
+                "opacity": 0.1,
+                "height": 170,
+                "width": 365,
+                "yOffset": 60,
+                "xOffset": -180,
+                "cornerRadiusTopLeft": 15,
+                "cornerRadiusBottomLeft": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "rect",
+                "align": "left",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "height": 170,
+                "width": 15,
+                "yOffset": 60,
+                "xOffset": 180,
+                "cornerRadiusTopRight": 15,
+                "cornerRadiusBottomRight": 15
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "fontWeight": 700,
+                "fontSize": 15
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "INTERNAL_metricName"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 40
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "color": "black",
+                "fontWeight": 600,
+                "fontSize": 14
+              },
+              "encoding": {
+                "text": {
+                  "field": "__title__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -52
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": "black",
+                "align": "left",
+                "fontWeight": 400,
+                "fontSize": 10
+              },
+              "encoding": {
+                "text": {
+                  "field": "__date__"
+                },
+                "x": {
+                  "value": -160
+                },
+                "y": {
+                  "value": -35
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "color": {
+                  "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+                },
+                "fontWeight": 700,
+                "fontSize": 25
+              },
+              "encoding": {
+                "text": {
+                  "value": {
+                    "expr": "pbiFormat(datum.totalDeVentas,INTERNAL_formatString,{value: datum.totalDeVentas>=1e12? 1e12: datum.totalDeVentas>=1e9? 1e9: datum.totalDeVentas>= 1e6? 1e6: datum.totalDeVentas>=1e3? 1e3: 1,precision:0 })"
+                  }
+                },
+                "x": {
+                  "value": -100
+                },
+                "y": {
+                  "value": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "color": "black",
+            "opacity": 0.7,
+            "tooltip": true,
+            "point": {
+              "stroke": "white",
+              "strokeWidth": 0.5,
+              "size": 20,
+              "fill": "black"
+            }
+          },
+          "encoding": {
+            "y": {
+              "field": "__3__"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "regression": "__3__",
+              "on": "__1__"
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "first_value",
+                  "as": "first_value"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "field": "__3__",
+                  "op": "last_value",
+                  "as": "last_value"
+                }
+              ],
+              "frame": [
+                null,
+                null
+              ]
+            },
+            {
+              "calculate": "datum.last_value-datum.first_value",
+              "as": "SentimentColor"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              4,
+              8
+            ],
+            "color": {
+              "expr": "INTERNAL_polarity < 0 ? (datum.SentimentColor>0? 'firebrick':'green') : (datum.SentimentColor<0? 'firebrick':'green')"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "__1__",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "__3__",
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "__1__",
+          "timeUnit": "monthdate",
+          "type": "nominal",
+          "axis": {
+            "labelExpr": "pbiFormat(datum.value,'MM')",
+            "title": "",
+            "labelFontSize": 8,
+            "labelSeparation": 1,
+            "tickCount": 10,
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',6) ? 'gray': 'transparent' "
+            }
+          }
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": {
+            "labelFontSize": 8,
+            "title": "",
+            "domainColor": {
+              "expr": "indata('data_0','CategoryRank',6) ? 'gray': 'transparent' "
+            }
+          },
+          "scale": {
+            "type": "linear",
+            "zero": false
+          }
+        }
+      }
     }
-  },
-  "columns": 2,
-  "spacing": {
-    "row": 20,
-    "column": 24
-  },
+  ],
   "resolve": {
     "scale": {
       "y": "shared"
     }
-  },
-  "spec": {
-    "width": 544,
-    "height": 212,
-    "encoding": {
-      "x": {
-        "field": "MonthDate",
-        "type": "temporal",
-        "timeUnit": "yearmonth",
-        "title": null,
-        "scale": {
-          "padding": 16
-        },
-        "axis": {
-          "labelExpr": "(UI_lang == 'en' ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[month(datum.value)]",
-          "tickCount": "month",
-          "grid": false,
-          "labelFontSize": 10,
-          "labelColor": "#5F6368",
-          "domainColor": "#C4C7C5",
-          "tickColor": "#C4C7C5"
-        }
-      },
-      "y": {
-        "field": "__4__",
-        "type": "quantitative",
-        "title": null,
-        "scale": {
-          "domain": {
-            "expr": "[DATA_min - max(DATA_max - DATA_min, abs(DATA_max) * 0.1) * 0.12, DATA_min - max(DATA_max - DATA_min, abs(DATA_max) * 0.1) * 0.12 + max(DATA_max - DATA_min, abs(DATA_max) * 0.1) * 1.18 * 212 / 120]"
-          },
-          "nice": false,
-          "zero": false
-        },
-        "axis": {
-          "values": {
-            "expr": "[DATA_min, DATA_max]"
-          },
-          "labelExpr": "(DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum.value) >= 1e6 ? (UI_lang == 'en' ? format((datum.value) / 1e6, ',.1f') : replace(replace(replace(format((datum.value) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum.value) >= 1e4 ? (UI_lang == 'en' ? format((datum.value) / 1e3, ',.0f') : replace(replace(replace(format((datum.value) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum.value, ',.0f') : replace(replace(replace(format(datum.value, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')))",
-          "labelFontSize": 10,
-          "labelColor": "#5F6368",
-          "grid": true,
-          "gridColor": "#E3E3E3",
-          "domain": false,
-          "ticks": false
-        }
-      }
-    },
-    "layer": [
-      {
-        "name": "Mark_cardEdge",
-        "transform": [
-          {
-            "filter": "datum.MonthNo == 1"
-          }
-        ],
-        "mark": {
-          "type": "rect",
-          "color": {
-            "expr": "datum.Good ? UI_Good : UI_Bad"
-          },
-          "cornerRadiusTopRight": 10,
-          "cornerRadiusBottomRight": 10
-        },
-        "encoding": {
-          "x": {
-            "value": {
-              "expr": "child_width - 6"
-            }
-          },
-          "x2": {
-            "value": {
-              "expr": "child_width"
-            }
-          },
-          "y": {
-            "value": 0
-          },
-          "y2": {
-            "value": 212
-          }
-        }
-      },
-      {
-        "name": "Mark_trend",
-        "transform": [
-          {
-            "regression": "__4__",
-            "on": "MonthDate",
-            "groupby": [
-              "__0__"
-            ]
-          }
-        ],
-        "mark": {
-          "type": "line",
-          "strokeDash": [
-            5,
-            5
-          ],
-          "strokeWidth": 2,
-          "color": {
-            "expr": "datum.Good ? UI_Good : UI_Bad"
-          }
-        }
-      },
-      {
-        "name": "Mark_line",
-        "mark": {
-          "type": "line",
-          "strokeWidth": 2,
-          "color": "#3C4043",
-          "point": false
-        }
-      },
-      {
-        "name": "Mark_points",
-        "params": [
-          {
-            "name": "__select__",
-            "select": {
-              "type": "point",
-              "on": "click"
-            }
-          }
-        ],
-        "mark": {
-          "type": "point",
-          "filled": true,
-          "size": 46,
-          "color": "#3C4043",
-          "stroke": "white",
-          "strokeWidth": 1,
-          "cursor": "pointer",
-          "tooltip": {
-            "expr": "(UI_lang == 'en' ? {'Category': datum['__0__'], 'Month': datum.tt_month, 'Value': datum.tt_value, 'Share of month total': datum.tt_share, 'Trend since first month': datum.tt_trend, 'Category rank in the month': datum.tt_rank} : {'Categoría': datum['__0__'], 'Mes': datum.tt_month, 'Valor': datum.tt_value, '% del total del mes': datum.tt_share, 'Tendencia desde el primer mes': datum.tt_trend, 'Puesto de la categoría en el mes': datum.tt_rank})"
-          }
-        },
-        "encoding": {
-          "opacity": {
-            "condition": {
-              "test": "datum.__selected__ == 'off'",
-              "value": 0.2
-            },
-            "value": 1
-          }
-        }
-      },
-      {
-        "name": "Mark_textTotal",
-        "transform": [
-          {
-            "filter": "datum.MonthNo == 1"
-          }
-        ],
-        "mark": {
-          "type": "text",
-          "align": "left",
-          "baseline": "top",
-          "fontSize": 26,
-          "fontWeight": 700,
-          "color": {
-            "expr": "datum.Good ? UI_Good : UI_Bad"
-          }
-        },
-        "encoding": {
-          "x": {
-            "value": 12
-          },
-          "y": {
-            "value": 10
-          },
-          "text": {
-            "value": {
-              "expr": "(DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum.Total) >= 1e6 ? (UI_lang == 'en' ? format((datum.Total) / 1e6, ',.1f') : replace(replace(replace(format((datum.Total) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum.Total) >= 1e4 ? (UI_lang == 'en' ? format((datum.Total) / 1e3, ',.0f') : replace(replace(replace(format((datum.Total) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum.Total, ',.0f') : replace(replace(replace(format(datum.Total, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')))"
-            }
-          }
-        }
-      },
-      {
-        "name": "Mark_textAverage",
-        "transform": [
-          {
-            "filter": "datum.MonthNo == 1"
-          }
-        ],
-        "mark": {
-          "type": "text",
-          "align": "left",
-          "baseline": "top",
-          "fontSize": 11,
-          "color": "#5F6368"
-        },
-        "encoding": {
-          "x": {
-            "value": 12
-          },
-          "y": {
-            "value": 42
-          },
-          "text": {
-            "value": {
-              "expr": "(UI_lang == 'en' ? 'Monthly average: ' : 'Promedio mensual: ') + (DATA_isMoney ? (UI_lang == 'en' ? '$' : '$ ') : '') + (abs(datum.Total / datum.Months) >= 1e6 ? (UI_lang == 'en' ? format((datum.Total / datum.Months) / 1e6, ',.1f') : replace(replace(replace(format((datum.Total / datum.Months) / 1e6, ',.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'M' : ' M') : abs(datum.Total / datum.Months) >= 1e4 ? (UI_lang == 'en' ? format((datum.Total / datum.Months) / 1e3, ',.0f') : replace(replace(replace(format((datum.Total / datum.Months) / 1e3, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? 'K' : ' mil') : (UI_lang == 'en' ? format(datum.Total / datum.Months, ',.0f') : replace(replace(replace(format(datum.Total / datum.Months, ',.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.'))) + ' · ' + datum.Months + (UI_lang == 'en' ? ' months' : ' meses')"
-            }
-          }
-        }
-      },
-      {
-        "name": "Mark_annotationChange",
-        "transform": [
-          {
-            "filter": "datum.MonthNo == 1"
-          }
-        ],
-        "mark": {
-          "type": "text",
-          "align": "left",
-          "baseline": "top",
-          "fontSize": 12,
-          "fontWeight": 600,
-          "color": {
-            "expr": "datum.Good ? UI_Good : UI_Bad"
-          }
-        },
-        "encoding": {
-          "x": {
-            "value": 12
-          },
-          "y": {
-            "value": 60
-          },
-          "text": {
-            "value": {
-              "expr": "((datum.Change) >= 0 ? '▲ ' : '▼ ') + (UI_lang == 'en' ? format((abs(datum.Change)) * 100, '.1f') : replace(replace(replace(format((abs(datum.Change)) * 100, '.1f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '%' : ' %') + (UI_lang == 'en' ? ' from first to last month · ' : ' del primer al último mes · ') + (UI_lang == 'en' ? format(datum.Share * 100, '.0f') : replace(replace(replace(format(datum.Share * 100, '.0f'), regexp(',', 'g'), '#'), regexp('\\\\.', 'g'), ','), regexp('#', 'g'), '.')) + (UI_lang == 'en' ? '% of total' : ' % del total')"
-            }
-          }
-        }
-      }
-    ]
   }
 }
