@@ -2,23 +2,45 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "CY25SU11",
+      "name": "CY24SU10",
       "reportVersionAtImport": {
-        "visual": "2.10.0",
-        "report": "3.4.0",
-        "page": "2.3.1"
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Theme_1_-_Light_(Contrasting)9122724574908085.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
     "outspacePane": [
       {
         "properties": {
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "true"
+                "Value": "false"
               }
             }
           }
@@ -36,8 +58,8 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "CY25SU11",
-          "path": "BaseThemes/CY25SU11.json",
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
           "type": "BaseTheme"
         }
       ]
@@ -80,11 +102,34 @@
           "name": "Youtube_Blue_Cropped6418143789085649.png",
           "path": "Youtube_Blue_Cropped6418143789085649.png",
           "type": "Image"
+        },
+        {
+          "name": "37735416252538552.png",
+          "path": "37735416252538552.png",
+          "type": "Image"
+        },
+        {
+          "name": "ContosofDataverse_1600x1600_-_5729987410217916.png",
+          "path": "ContosofDataverse_1600x1600_-_5729987410217916.png",
+          "type": "Image"
+        },
+        {
+          "name": "minimalista8315398831791305.jpg",
+          "path": "minimalista8315398831791305.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Theme_1_-_Light_(Contrasting)9122724574908085.json",
+          "path": "Theme_1_-_Light_(Contrasting)9122724574908085.json",
+          "type": "CustomTheme"
         }
       ]
     }
   ],
   "settings": {
-    "useEnhancedTooltips": false
+    "useEnhancedTooltips": true,
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "allowChangeFilterTypes": true
   }
 }

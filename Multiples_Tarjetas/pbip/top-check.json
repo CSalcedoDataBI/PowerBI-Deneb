@@ -13,8 +13,8 @@
     },
     {
       "page": "*",
-      "rule": "T25",
-      "reason": "The tooltip is an expression (mark.tooltip expr) so its row titles follow UI_lang; top-check only reads encoding.tooltip. It still adds the share of the month total, the trend since the first month and the rank in the month (checked by hover in Desktop, 2026-12-09)."
+      "rule": "T24,T25,T26,T30,T32",
+      "reason": "Identical restore of the published design (Cristóbal 2026-12-09: «restaura el aspecto original idéntico»): each card keeps its own rounded axis, the default tooltip of the line, no cross-filter, the original layout and the page header as its title. Changing any of them changes the look he approved."
     }
   ]
 }

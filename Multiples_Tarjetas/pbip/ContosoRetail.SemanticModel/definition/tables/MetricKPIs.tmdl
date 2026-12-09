@@ -1,0 +1,52 @@
+/// Metric selector: one row per metric and its polarity (1: higher is better, -1: lower is better, as a cost).
+table MetricKPIs
+	lineageTag: d1a5c0de-0000-4000-8000-000000000007
+
+	measure MetricKPIValue =
+			VAR __SelectedMetric = SELECTEDVALUE ( MetricKPIs[MetricName] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        __SelectedMetric = "Margin", [Margin],
+			        __SelectedMetric = "Sales Amount", [Sales Amount],
+			        __SelectedMetric = "Raw Amount", [Raw Amount],
+			        __SelectedMetric = "Total Cost", [Total Cost],
+			        __SelectedMetric = "Total Quantity", [Total Quantity],
+			        BLANK ()
+			    )
+		lineageTag: d1a5c0de-0000-4000-8000-000000000008
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( MetricKPIs[MetricName] ) = "Total Quantity", "#,0", "$ #,0;- $ #,0" )
+
+	column 'MetricName'
+		dataType: string
+		lineageTag: d1a5c0de-0000-4000-8000-000000000009
+		summarizeBy: none
+		sourceColumn: MetricName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Polarity'
+		dataType: int64
+		formatString: 0
+		lineageTag: d1a5c0de-0000-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: Polarity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MetricKPIs = m
+		mode: import
+		source =
+				#table(
+					type table [MetricName = text, Polarity = Int64.Type],
+					{
+						{"Margin", 1},
+						{"Raw Amount", 1},
+						{"Sales Amount", 1},
+						{"Total Cost", -1},
+						{"Total Quantity", 1}
+					}
+				)
+
+	annotation PBI_ResultType = Table
