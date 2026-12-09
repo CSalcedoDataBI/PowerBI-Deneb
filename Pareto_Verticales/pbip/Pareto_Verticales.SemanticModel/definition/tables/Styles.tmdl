@@ -1,0 +1,47 @@
+/// The three colour styles of the Pareto (the original report had them as Style 1, 2 and 3).
+table Styles
+	lineageTag: e42ad206-42cd-c345-e2b3-d04fb1c14800
+
+	column Style
+		dataType: int64
+		formatString: 0
+		lineageTag: 00014feb-67bb-673f-e9fe-7577e06f5ac9
+		summarizeBy: none
+		sourceColumn: Style
+
+		annotation SummarizationSetBy = User
+
+	column Estilo
+		dataType: string
+		sortByColumn: Style
+		lineageTag: f62afe6d-0ba5-6522-9635-ca4e8690a29b
+		summarizeBy: none
+		sourceColumn: Estilo
+
+		annotation SummarizationSetBy = User
+
+	column 'Style name'
+		dataType: string
+		sortByColumn: Style
+		lineageTag: ea801760-8759-eefc-cde9-1eee165c6456
+		summarizeBy: none
+		sourceColumn: Style name
+
+		annotation SummarizationSetBy = User
+
+	partition Styles = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Style = Int64.Type, Estilo = text, #"Style name" = text],
+				        {
+				            {1, "Azul y naranja", "Blue and orange"},
+				            {2, "Verde, ámbar y rojo", "Green, amber and red"},
+				            {3, "Grafito y rojo", "Graphite and red"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Pareto_Verticales"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f02af8e3-599c-9e1a-ba0e-6d38eae73d29"
+  }
+}

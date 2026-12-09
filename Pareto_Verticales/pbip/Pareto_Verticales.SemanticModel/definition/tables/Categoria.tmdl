@@ -1,0 +1,62 @@
+/// Category selector of the Spanish page: the slicer shows 'Categoría by', the Pareto groups by the field picked.
+table 'Categoría'
+	lineageTag: 8481352f-14a5-b395-dfb3-ab7f62b3ef1e
+
+	column 'Categoría'
+		dataType: string
+		lineageTag: 43569231-0e39-cca7-760b-a5c7ca7d6a2f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Categoría Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Categoría Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoría Fields'
+		dataType: string
+		isHidden
+		lineageTag: e8defdf2-a78e-b804-72ea-0de181a2f0de
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Categoría Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoría Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 13d6ea07-f819-6f90-3aff-e7d24e07b0be
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoría by'
+		dataType: string
+		lineageTag: 8a38285d-97b2-2eab-b9d2-09183b164afd
+		summarizeBy: none
+		sourceColumn: [Value4]
+		sortByColumn: 'Categoría Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Categoría' = calculated
+		mode: import
+		source =
+				{
+				    ("Categoría", NAMEOF('Financials'[Product]), 0, "Producto"),
+				    ("Categoría", NAMEOF('Financials'[País]), 1, "País"),
+				    ("Categoría", NAMEOF('Financials'[Segmento]), 2, "Segmento"),
+				    ("Categoría", NAMEOF('Financials'[Mes]), 3, "Mes")
+				}
+
+	annotation PBI_Id = f58fc809257624a8badc86da541163fc
