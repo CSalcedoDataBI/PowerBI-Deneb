@@ -32,12 +32,25 @@ Las 4 categorías y 14 subcategorías de Contoso Retail, 2023–2024: `Total Sal
 
 El modelo es una copia del maestro Contoso Retail: carga los Parquet públicos de [SampleDataSets](https://github.com/CSalcedoDataBI/SampleDataSets) desde el parámetro `DataBaseUrl`, sin credenciales. Al abrirlo, pulsa **Actualizar** si las tablas salen vacías.
 
+## Dos idiomas
+
+El informe trae el mismo visual en dos páginas:
+
+- **«Español»**: cifras en formato es-CO, con coma decimal y abreviadas en `mil` y `M`
+  (`$2,0 M`, `$989 mil`, `11,8%`). El spec arma esas etiquetas él mismo, así que salen
+  igual aunque tu Power BI esté en inglés. Los nombres de categorías y subcategorías
+  también salen en español (`Videojuegos y Juguetes`, `Consolas de Videojuegos`): el
+  spec los traduce solo para mostrarlos, y el cross-filter sigue usando los del modelo.
+- **«English»**: todo el texto en inglés, con los nombres tal como vienen del modelo
+  (`Video Games and Toys`, `Video Game Consoles`).
+
 ## Contenido
 
 | | |
 |---|---|
 | `barras-ventas-margen-subcategoria.json` | La plantilla para importar en Deneb |
-| `pbip/` | El informe en texto: la portada «Thank You!!» y la página del visual |
-| `Barras_Ventas_Margen_Subcategoria.zip` | Todo lo anterior en un zip |
+| `pbip/` | El informe en texto: la portada «Thank You!!» y las páginas «Español» y «English» |
+| `social/` | Las imágenes del post: el gráfico en español y en inglés |
+| `Barras_Ventas_Margen_Subcategoria.zip` | El PBIP y la plantilla, empaquetados |
 
 Por CSalcedoDataBI · <https://csalcedodatabi.com/deneb/barras-ventas-margen-subcategoria>

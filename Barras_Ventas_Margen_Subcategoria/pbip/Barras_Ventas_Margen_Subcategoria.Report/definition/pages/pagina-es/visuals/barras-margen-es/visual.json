@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "barras-margen-es",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 1000,
+    "height": 672,
+    "width": 1232,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "CategoryName"
+                }
+              },
+              "queryRef": "DimProduct.CategoryName",
+              "nativeQueryRef": "CategoryName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "SubCategoryName"
+                }
+              },
+              "queryRef": "DimProduct.SubCategoryName",
+              "nativeQueryRef": "SubCategoryName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Total Sales"
+                }
+              },
+              "queryRef": "Metric.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Margin %"
+                }
+              },
+              "queryRef": "Metric.Margin %",
+              "nativeQueryRef": "Margin %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"description\": \"¿Qué categorías venden más y qué subcategorías dentro de ellas venden sin dejar dinero? Cada barra es una categoría, de mayor a menor venta, partida en sus subcategorías: verde si ganan dinero (más oscuro, más margen) y rojo si lo pierden. Por CSalcedoDataBI · https://csalcedodatabi.com/deneb/barras-ventas-margen-subcategoria\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"padding\": 0,\n  \"autosize\": {\n    \"type\": \"none\",\n    \"contains\": \"padding\"\n  },\n  \"config\": {\n    \"text\": {\n      \"font\": \"Segoe UI, Inter, -apple-system, Helvetica Neue, sans-serif\"\n    }\n  },\n  \"signals\": [\n    {\n      \"name\": \"LAYOUT_HeaderHeight\",\n      \"description\": \"Height of the top strip with the heading of the totals column, in px.\",\n      \"value\": 20\n    },\n    {\n      \"name\": \"LAYOUT_FooterHeight\",\n      \"description\": \"Height of the bottom row with the legend and the annotation, in px.\",\n      \"value\": 34\n    },\n    {\n      \"name\": \"LAYOUT_NameWidth\",\n      \"description\": \"Width of the left column with the category names, in px.\",\n      \"update\": \"clamp(width * 0.2, 90, 190)\"\n    },\n    {\n      \"name\": \"LAYOUT_TotalWidth\",\n      \"description\": \"Width of the right column with each category total and margin, in px.\",\n      \"value\": 92\n    },\n    {\n      \"name\": \"LAYOUT_PlotWidth\",\n      \"description\": \"Width left for the bars once both columns are taken.\",\n      \"update\": \"max(40, width - LAYOUT_NameWidth - LAYOUT_TotalWidth - 12)\"\n    },\n    {\n      \"name\": \"LAYOUT_PlotHeight\",\n      \"description\": \"Height left for the bars once the header and the footer are taken.\",\n      \"update\": \"max(40, height - LAYOUT_HeaderHeight - LAYOUT_FooterHeight)\"\n    },\n    {\n      \"name\": \"LAYOUT_MinLabelWidth\",\n      \"description\": \"Narrowest segment, in px, that shows a label; a label also needs its estimated text width, or it is read in the tooltip.\",\n      \"value\": 64\n    },\n    {\n      \"name\": \"LAYOUT_CharWidth\",\n      \"description\": \"Average width of one character of a segment label, in px: a name shows only when it fits whole.\",\n      \"value\": 6.2\n    },\n    {\n      \"name\": \"UI_MarginFullGreen\",\n      \"description\": \"Margin at which a winning segment reaches the darkest green; below it the green fades towards 0 %.\",\n      \"value\": 0.4\n    },\n    {\n      \"name\": \"STATE_Hover\",\n      \"description\": \"Segment under the pointer: the other segments fade.\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@segment:pointerover\",\n          \"update\": \"datum.Item\"\n        },\n        {\n          \"events\": \"@segment:pointerout\",\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"STATE_CrossFilter\",\n      \"description\": \"Click on a segment filters the report by its subcategory, a click on a category name by the whole category; a click elsewhere clears it.\",\n      \"value\": [],\n      \"on\": [\n        {\n          \"events\": {\n            \"source\": \"scope\",\n            \"type\": \"mouseup\",\n            \"markname\": \"segment\"\n          },\n          \"update\": \"pbiCrossFilterApply(event, \\\"datum[''SubCategoryName''] == ''\\\" + datum.Item + \\\"''\\\")\"\n        },\n        {\n          \"events\": {\n            \"source\": \"scope\",\n            \"type\": \"mouseup\",\n            \"markname\": \"catName\"\n          },\n          \"update\": \"pbiCrossFilterApply(event, \\\"datum[''CategoryName''] == ''\\\" + datum.Category + \\\"''\\\")\"\n        },\n        {\n          \"events\": {\n            \"source\": \"view\",\n            \"type\": \"mouseup\",\n            \"filter\": [\n              \"!event.item || (event.item.mark.name != ''segment'' && event.item.mark.name != ''catName'')\"\n            ]\n          },\n          \"update\": \"pbiCrossFilterClear()\"\n        }\n      ]\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"rows\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"Category\",\n          \"expr\": \"datum[''CategoryName'']\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Item\",\n          \"expr\": \"datum[''SubCategoryName'']\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"CategoryLabel\",\n          \"expr\": \"datum.Category === ''Electronics'' ? ''Electrónica'' : datum.Category === ''Home Appliances'' ? ''Electrodomésticos'' : datum.Category === ''Video Games and Toys'' ? ''Videojuegos y Juguetes'' : datum.Category === ''Music, Movies and Media'' ? ''Música, Películas y Medios'' : datum.Category\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ItemLabel\",\n          \"expr\": \"datum.Item === ''Computers'' ? ''Computadoras'' : datum.Item === ''Mobile Phones'' ? ''Teléfonos Móviles'' : datum.Item === ''Cameras and Camcorders'' ? ''Cámaras y Videocámaras'' : datum.Item === ''TV and Video'' ? ''TV y Video'' : datum.Item === ''Large Appliances'' ? ''Electrodomésticos Grandes'' : datum.Item === ''Small Appliances'' ? ''Pequeños Electrodomésticos'' : datum.Item === ''Smart Home'' ? ''Hogar Inteligente'' : datum.Item === ''Video Game Consoles'' ? ''Consolas de Videojuegos'' : datum.Item === ''Video Games'' ? ''Videojuegos'' : datum.Item === ''Toys and Kids'' ? ''Juguetes e Infantil'' : datum.Item === ''Physical Music'' ? ''Música Física'' : datum.Item === ''Movies and Series (Physical)'' ? ''Películas y Series (Físico)'' : datum.Item === ''Streaming Devices'' ? ''Dispositivos de Streaming'' : datum.Item\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Sales\",\n          \"expr\": \"toNumber(datum[''Total Sales''])\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Margin\",\n          \"expr\": \"toNumber(datum[''Margin %''])\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.Sales) && isFinite(datum.Sales) && datum.Sales > 0 && isValid(datum.Margin) && isFinite(datum.Margin)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"SalesFormat\",\n          \"expr\": \"isValid(datum[''Total Sales__format'']) && datum[''Total Sales__format''] != '''' ? datum[''Total Sales__format''] : ''$#,0''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Loss\",\n          \"expr\": \"datum.Margin < 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"GrossMargin\",\n          \"expr\": \"datum.Sales * datum.Margin\"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"fields\": [\n            \"Sales\",\n            \"Sales\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"count\"\n          ],\n          \"as\": [\n            \"Total\",\n            \"N\"\n          ]\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"groupby\": [\n            \"Category\"\n          ],\n          \"fields\": [\n            \"Sales\"\n          ],\n          \"ops\": [\n            \"sum\"\n          ],\n          \"as\": [\n            \"CatSales\"\n          ]\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"Sales\",\n            \"order\": \"descending\"\n          },\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"Rank\"\n          ]\n        },\n        {\n          \"type\": \"stack\",\n          \"groupby\": [\n            \"Category\"\n          ],\n          \"field\": \"Sales\",\n          \"sort\": {\n            \"field\": \"Sales\",\n            \"order\": \"descending\"\n          },\n          \"as\": [\n            \"s0\",\n            \"s1\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Share\",\n          \"expr\": \"datum.Sales / datum.Total\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"OfCategory\",\n          \"expr\": \"datum.Sales / datum.CatSales\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"SalesLabel\",\n          \"expr\": \"datum.Sales >= 1e6 ? ''$'' + replace(format(datum.Sales / 1e6, ''.1f''), ''.'', '','') + '' M'' : datum.Sales >= 1e3 ? ''$'' + format(datum.Sales / 1e3, ''.0f'') + '' mil'' : ''$'' + replace(format(datum.Sales, '',.0f''), regexp('','', ''g''), ''.'')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"MarginLabel\",\n          \"expr\": \"(datum.Loss ? ''▼ '' : ''▲ '') + replace(format(datum.Margin, ''.1%''), ''.'', '','')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"NameWidth\",\n          \"expr\": \"(length(datum.ItemLabel) + (datum.Loss ? 2 : 0)) * LAYOUT_CharWidth + 14\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ValueWidth\",\n          \"expr\": \"(length(datum.SalesLabel) + 9) * LAYOUT_CharWidth * 0.92 + 14\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Dark\",\n          \"expr\": \"datum.Loss || datum.Margin >= UI_MarginFullGreen * 0.45\"\n        }\n      ]\n    },\n    {\n      \"name\": \"cats\",\n      \"source\": \"rows\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"Category\",\n            \"CategoryLabel\"\n          ],\n          \"fields\": [\n            \"Sales\",\n            \"GrossMargin\",\n            \"Item\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"count\"\n          ],\n          \"as\": [\n            \"CatSales\",\n            \"CatGross\",\n            \"Pieces\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"CatMargin\",\n          \"expr\": \"datum.CatGross / datum.CatSales\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"CatSalesLabel\",\n          \"expr\": \"datum.CatSales >= 1e6 ? ''$'' + replace(format(datum.CatSales / 1e6, ''.1f''), ''.'', '','') + '' M'' : ''$'' + format(datum.CatSales / 1e3, ''.0f'') + '' mil''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"CatMarginLabel\",\n          \"expr\": \"(datum.CatMargin < 0 ? ''▼ '' : ''▲ '') + replace(format(datum.CatMargin, ''.1%''), ''.'', '','')\"\n        }\n      ]\n    },\n    {\n      \"name\": \"losers\",\n      \"source\": \"rows\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.Loss\"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"fields\": [\n            \"Item\"\n          ],\n          \"ops\": [\n            \"count\"\n          ],\n          \"as\": [\n            \"LossCount\"\n          ]\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": \"Sales\",\n            \"order\": \"descending\"\n          },\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"LossRank\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.LossRank === 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"legendGreens\",\n      \"values\": [\n        {\n          \"i\": 0,\n          \"f\": 0.05\n        },\n        {\n          \"i\": 1,\n          \"f\": 0.3\n        },\n        {\n          \"i\": 2,\n          \"f\": 0.55\n        },\n        {\n          \"i\": 3,\n          \"f\": 0.8\n        },\n        {\n          \"i\": 4,\n          \"f\": 1\n        }\n      ]\n    },\n    {\n      \"name\": \"emptyState\",\n      \"values\": [\n        {\n          \"text\": \"Sin datos para la selección actual\"\n        }\n      ],\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"length(data(''rows'')) === 0\"\n        }\n      ]\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"y\",\n      \"type\": \"band\",\n      \"domain\": {\n        \"data\": \"cats\",\n        \"field\": \"Category\",\n        \"sort\": {\n          \"field\": \"CatSales\",\n          \"op\": \"max\",\n          \"order\": \"descending\"\n        }\n      },\n      \"range\": [\n        0,\n        {\n          \"signal\": \"LAYOUT_PlotHeight\"\n        }\n      ],\n      \"paddingInner\": 0.32,\n      \"paddingOuter\": 0.12\n    },\n    {\n      \"name\": \"x\",\n      \"type\": \"linear\",\n      \"domain\": {\n        \"data\": \"cats\",\n        \"field\": \"CatSales\"\n      },\n      \"zero\": true,\n      \"nice\": false,\n      \"range\": [\n        0,\n        {\n          \"signal\": \"LAYOUT_PlotWidth\"\n        }\n      ]\n    },\n    {\n      \"name\": \"green\",\n      \"type\": \"linear\",\n      \"domain\": [\n        0,\n        {\n          \"signal\": \"UI_MarginFullGreen\"\n        }\n      ],\n      \"range\": [\n        \"#c6e7d1\",\n        \"#166534\"\n      ],\n      \"clamp\": true,\n      \"interpolate\": \"lab\"\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"group\",\n      \"name\": \"plot\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"LAYOUT_NameWidth\"\n          },\n          \"y\": {\n            \"signal\": \"LAYOUT_HeaderHeight\"\n          },\n          \"width\": {\n            \"signal\": \"LAYOUT_PlotWidth\"\n          },\n          \"height\": {\n            \"signal\": \"LAYOUT_PlotHeight\"\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"type\": \"rect\",\n          \"name\": \"segment\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"scale\": \"x\",\n                \"field\": \"s0\"\n              },\n              \"x2\": {\n                \"scale\": \"x\",\n                \"field\": \"s1\"\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Category\"\n              },\n              \"height\": {\n                \"scale\": \"y\",\n                \"band\": 1\n              },\n              \"fill\": {\n                \"signal\": \"datum.Loss ? ''#B91C1C'' : scale(''green'', datum.Margin)\"\n              },\n              \"stroke\": {\n                \"value\": \"#ffffff\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              },\n              \"opacity\": {\n                \"signal\": \"datum.__selected__ === ''off'' ? 0.3 : (STATE_Hover && STATE_Hover !== datum.Item ? 0.45 : 1)\"\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              },\n              \"tooltip\": {\n                \"signal\": \"{''title'': datum.ItemLabel, ''Categoría'': datum.CategoryLabel, ''Ventas'': ''$'' + replace(format(datum.Sales, '',.0f''), regexp('','', ''g''), ''.''), ''% de su categoría'': replace(format(datum.OfCategory, ''.1%''), ''.'', '',''), ''% del total'': replace(format(datum.Share, ''.1%''), ''.'', '',''), ''Margen'': replace(format(datum.Margin, ''.1%''), ''.'', '',''), ''Margen bruto'': (datum.GrossMargin < 0 ? ''-'' : '''') + ''$'' + replace(format(abs(datum.GrossMargin), '',.0f''), regexp('','', ''g''), ''.''), ''Puesto por ventas'': datum.Rank + '' de '' + datum.N + '' subcategorías''}\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"segmentName\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"scale(''x'', datum.s0) + 7\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.Category) + bandwidth(''y'') / 2 - (bandwidth(''y'') >= 40 ? 8 : 0)\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"scale(''x'', datum.s1) - scale(''x'', datum.s0) >= max(LAYOUT_MinLabelWidth, datum.NameWidth) && bandwidth(''y'') >= 22 ? (datum.Loss ? ''▼ '' : '''') + datum.ItemLabel : ''''\"\n              },\n              \"limit\": {\n                \"signal\": \"scale(''x'', datum.s1) - scale(''x'', datum.s0) - 12\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fontWeight\": {\n                \"signal\": \"datum.Loss ? 700 : 600\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.Dark ? ''#ffffff'' : ''#1f2933''\"\n              },\n              \"opacity\": {\n                \"signal\": \"datum.__selected__ === ''off'' ? 0.45 : 1\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"segmentValue\",\n          \"from\": {\n            \"data\": \"rows\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"scale(''x'', datum.s0) + 7\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.Category) + bandwidth(''y'') / 2 + 9\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"scale(''x'', datum.s1) - scale(''x'', datum.s0) >= max(LAYOUT_MinLabelWidth, datum.ValueWidth) && bandwidth(''y'') >= 40 ? datum.SalesLabel + '' · '' + (datum.Loss ? ''▼ '' : ''▲ '') + format(datum.Margin, ''.0%'') : ''''\"\n              },\n              \"limit\": {\n                \"signal\": \"scale(''x'', datum.s1) - scale(''x'', datum.s0) - 12\"\n              },\n              \"fontSize\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"signal\": \"datum.Dark ? ''#ffffff'' : ''#3e4752''\"\n              },\n              \"opacity\": {\n                \"signal\": \"datum.__selected__ === ''off'' ? 0.45 : 0.95\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"catName\",\n          \"from\": {\n            \"data\": \"cats\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": -10\n              },\n              \"y\": {\n                \"scale\": \"y\",\n                \"field\": \"Category\",\n                \"band\": 0.5\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"field\": \"CategoryLabel\"\n              },\n              \"limit\": {\n                \"signal\": \"LAYOUT_NameWidth - 14\"\n              },\n              \"fontSize\": {\n                \"value\": 12\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"value\": \"#1f2933\"\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              },\n              \"tooltip\": {\n                \"signal\": \"{''title'': datum.CategoryLabel, ''Ventas'': ''$'' + replace(format(datum.CatSales, '',.0f''), regexp('','', ''g''), ''.''), ''Margen'': replace(format(datum.CatMargin, ''.1%''), ''.'', '',''), ''Subcategorías'': datum.Pieces}\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"catTotal\",\n          \"from\": {\n            \"data\": \"cats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"scale(''x'', datum.CatSales) + 8\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.Category) + bandwidth(''y'') / 2 - (bandwidth(''y'') >= 34 ? 7 : 0)\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"bandwidth(''y'') >= 34 ? datum.CatSalesLabel : datum.CatSalesLabel + ''  '' + datum.CatMarginLabel\"\n              },\n              \"fontSize\": {\n                \"value\": 12\n              },\n              \"fontWeight\": {\n                \"value\": 700\n              },\n              \"fill\": {\n                \"value\": \"#1f2933\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"catMargin\",\n          \"from\": {\n            \"data\": \"cats\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"scale(''x'', datum.CatSales) + 8\"\n              },\n              \"y\": {\n                \"signal\": \"scale(''y'', datum.Category) + bandwidth(''y'') / 2 + 9\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"bandwidth(''y'') >= 34 ? datum.CatMarginLabel + '' margen'' : ''''\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"signal\": \"datum.CatMargin < 0 ? ''#B91C1C'' : ''#166534''\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"name\": \"headTotal\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"LAYOUT_PlotWidth + 8\"\n              },\n              \"y\": {\n                \"value\": -6\n              },\n              \"text\": {\n                \"value\": \"Total y margen\"\n              },\n              \"fontSize\": {\n                \"value\": 10\n              },\n              \"fontWeight\": {\n                \"value\": 600\n              },\n              \"fill\": {\n                \"value\": \"#5b6672\"\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"group\",\n      \"name\": \"legend\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 262\"\n          },\n          \"y\": {\n            \"signal\": \"height - LAYOUT_FooterHeight + 12\"\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"type\": \"rect\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"value\": 12\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"cornerRadius\": {\n                \"value\": 2\n              },\n              \"fill\": {\n                \"value\": \"#B91C1C\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 17\n              },\n              \"y\": {\n                \"value\": 5\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"value\": \"▼ Pierde\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"value\": \"#3e4752\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"legendGreens\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"78 + datum.i * 13\"\n              },\n              \"y\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"value\": 12\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"signal\": \"scale(''green'', datum.f * UI_MarginFullGreen)\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 147\n              },\n              \"y\": {\n                \"value\": 5\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"''▲ Gana: 0 % → '' + format(UI_MarginFullGreen, ''.0%'')\"\n              },\n              \"fontSize\": {\n                \"value\": 11\n              },\n              \"fill\": {\n                \"value\": \"#3e4752\"\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"text\",\n      \"name\": \"annotationLosers\",\n      \"from\": {\n        \"data\": \"losers\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"signal\": \"height - LAYOUT_FooterHeight + 17\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"datum.LossCount + '' de '' + datum.N + (datum.LossCount === 1 ? '' pierde dinero: '' : '' pierden; la que más vende: '') + datum.ItemLabel + '', n.º '' + datum.Rank + '' en ventas''\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 280\"\n          },\n          \"fontSize\": {\n            \"value\": 12\n          },\n          \"fontStyle\": {\n            \"value\": \"italic\"\n          },\n          \"fill\": {\n            \"value\": \"#3e4752\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"name\": \"emptyMessage\",\n      \"from\": {\n        \"data\": \"emptyState\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width / 2\"\n          },\n          \"y\": {\n            \"signal\": \"height / 2\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"field\": \"text\"\n          },\n          \"fontSize\": {\n            \"value\": 13\n          },\n          \"fill\": {\n            \"value\": \"#5b6672\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"view\": {\n    \"stroke\": \"transparent\"\n  }\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "enableIncrementalDataUpdates": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "incrementalUpdateThreshold": {
+              "expr": {
+                "Literal": {
+                  "Value": "5000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"CategoryName\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"SubCategoryName\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Total Sales\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":false,\"names\":false},\"Margin %\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'¿Qué categorías venden más y qué subcategorías venden sin dejar dinero?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ventas 2023–2024 por categoría, partidas en subcategorías; verde gana dinero (más oscuro, más margen), rojo lo pierde. Clic para filtrar.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
