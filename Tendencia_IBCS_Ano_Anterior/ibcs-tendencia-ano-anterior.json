@@ -158,16 +158,17 @@
     "bottom": 0,
     "top": 4
   },
-  "spacing": 10,
+  "spacing": 26,
   "vconcat": [
     {
-      "height": 90,
+      "height": 95,
       "width": "container",
       "title": {
         "text": "Δ año anterior %",
         "anchor": "start",
         "fontSize": 10,
-        "color": "#8A8F98"
+        "color": "#8A8F98",
+        "offset": 8
       },
       "transform": [
         {
@@ -179,6 +180,21 @@
         }
       ],
       "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#8A8F98",
+            "strokeWidth": 1,
+            "clip": true
+          },
+          "encoding": {
+            "y": {
+              "datum": 0,
+              "type": "quantitative",
+              "axis": null
+            }
+          }
+        },
         {
           "mark": {
             "type": "rule",
@@ -196,7 +212,7 @@
                 "title": null,
                 "labels": false,
                 "ticks": false,
-                "domain": true
+                "domain": false
               }
             },
             "y": {
@@ -204,7 +220,8 @@
               "type": "quantitative",
               "axis": null,
               "scale": {
-                "nice": false
+                "nice": false,
+                "padding": 16
               }
             },
             "y2": {
@@ -246,12 +263,15 @@
                 "title": null,
                 "labels": false,
                 "ticks": false,
-                "domain": true
+                "domain": false
               }
             },
             "y": {
               "field": "v",
-              "type": "quantitative"
+              "type": "quantitative",
+              "scale": {
+                "padding": 16
+              }
             },
             "color": {
               "condition": {
@@ -305,7 +325,7 @@
             "type": "text",
             "fontSize": 8,
             "baseline": "bottom",
-            "dy": -5
+            "dy": -6
           },
           "encoding": {
             "x": {
@@ -319,12 +339,15 @@
                 "title": null,
                 "labels": false,
                 "ticks": false,
-                "domain": true
+                "domain": false
               }
             },
             "y": {
               "field": "v",
-              "type": "quantitative"
+              "type": "quantitative",
+              "scale": {
+                "padding": 16
+              }
             },
             "text": {
               "field": "deltaPctLabel"
@@ -348,7 +371,7 @@
             "type": "text",
             "fontSize": 8,
             "baseline": "top",
-            "dy": 5
+            "dy": 6
           },
           "encoding": {
             "x": {
@@ -362,12 +385,15 @@
                 "title": null,
                 "labels": false,
                 "ticks": false,
-                "domain": true
+                "domain": false
               }
             },
             "y": {
               "field": "v",
-              "type": "quantitative"
+              "type": "quantitative",
+              "scale": {
+                "padding": 16
+              }
             },
             "text": {
               "field": "deltaPctLabel"
@@ -384,13 +410,14 @@
       ]
     },
     {
-      "height": 110,
+      "height": 115,
       "width": "container",
       "title": {
         "text": "Δ año anterior",
         "anchor": "start",
         "fontSize": 10,
-        "color": "#8A8F98"
+        "color": "#8A8F98",
+        "offset": 8
       },
       "transform": [
         {
@@ -402,6 +429,21 @@
         }
       ],
       "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#8A8F98",
+            "strokeWidth": 1,
+            "clip": true
+          },
+          "encoding": {
+            "y": {
+              "datum": 0,
+              "type": "quantitative",
+              "axis": null
+            }
+          }
+        },
         {
           "mark": {
             "type": "bar",
@@ -419,13 +461,16 @@
                 "title": null,
                 "labels": false,
                 "ticks": false,
-                "domain": true
+                "domain": false
               }
             },
             "y": {
               "field": "v",
               "type": "quantitative",
-              "axis": null
+              "axis": null,
+              "scale": {
+                "padding": 16
+              }
             },
             "color": {
               "condition": {
@@ -493,7 +538,7 @@
             "type": "text",
             "fontSize": 8,
             "baseline": "bottom",
-            "dy": -4
+            "dy": -6
           },
           "encoding": {
             "x": {
@@ -507,12 +552,15 @@
                 "title": null,
                 "labels": false,
                 "ticks": false,
-                "domain": true
+                "domain": false
               }
             },
             "y": {
               "field": "v",
-              "type": "quantitative"
+              "type": "quantitative",
+              "scale": {
+                "padding": 16
+              }
             },
             "text": {
               "field": "deltaBarLabel"
@@ -536,7 +584,7 @@
             "type": "text",
             "fontSize": 8,
             "baseline": "top",
-            "dy": 4
+            "dy": 6
           },
           "encoding": {
             "x": {
@@ -550,12 +598,15 @@
                 "title": null,
                 "labels": false,
                 "ticks": false,
-                "domain": true
+                "domain": false
               }
             },
             "y": {
               "field": "v",
-              "type": "quantitative"
+              "type": "quantitative",
+              "scale": {
+                "padding": 16
+              }
             },
             "text": {
               "field": "deltaBarLabel"
@@ -572,7 +623,7 @@
       ]
     },
     {
-      "height": 300,
+      "height": 320,
       "width": "container",
       "title": {
         "text": "Ventas — real frente a año anterior",
@@ -593,6 +644,10 @@
             "labelAngle": 0,
             "labelFontSize": 10,
             "labelOverlap": true
+          },
+          "scale": {
+            "paddingInner": 0.1,
+            "paddingOuter": 0.05
           }
         },
         "y": {
@@ -613,10 +668,15 @@
           ],
           "mark": {
             "type": "bar",
-            "size": 17,
             "color": "#B8BEC6",
             "opacity": 0.55,
-            "tooltip": true
+            "tooltip": true,
+            "width": {
+              "band": 0.56
+            },
+            "xOffset": {
+              "expr": "-bandwidth('concat_2_x')*0.2"
+            }
           },
           "encoding": {
             "y": {
@@ -654,8 +714,10 @@
         {
           "mark": {
             "type": "bar",
-            "size": 9,
-            "tooltip": true
+            "tooltip": true,
+            "width": {
+              "band": 0.56
+            }
           },
           "encoding": {
             "y": {
