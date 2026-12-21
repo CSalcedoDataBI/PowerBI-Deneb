@@ -32,21 +32,20 @@ El modelo es una sola tabla, `Ventas`, en línea (`#table` en M): no pide creden
 
 El informe trae el mismo visual en dos páginas:
 
-- **«Español»**: título, leyenda (`menos` · `más`) y tooltip (`Estado`, `Ventas`, `% del total`) en español.
-- **«English»**: los mismos textos en inglés (`less` · `more`, `State`, `Sales`, `% of total`).
+- **«Español»**: título, leyenda (`menos` · `más`), tooltip (`Estado`, `Ventas`, `% del total`) en español y cifras en formato es-CO, con coma decimal y abreviadas en `mil` y `M` (`$21,3 M`, `12,5%`). El spec arma esas etiquetas él mismo, así que salen igual aunque tu Power BI esté en inglés.
+- **«English»**: los mismos textos en inglés (`less` · `more`, `State`, `Sales`, `% of total`) y cifras con el formato de la medida, como `$21.3M`.
 
-Las cifras del tooltip salen con el formato de la medida y el idioma de tu Power BI. Los nombres de los estados son los oficiales en inglés en las dos páginas.
+Los nombres de los estados son los oficiales en inglés en las dos páginas.
 
 ## Contenido
 
 | | |
 |---|---|
-| `mapa-estados-unidos-ventas-estado.json` | La plantilla para importar en Deneb, en español |
-| `mapa-estados-unidos-ventas-estado.en.json` | La misma plantilla con los textos en inglés |
+| `mapa-estados-unidos-ventas-estado.json` | La plantilla para importar en Deneb |
 | `pbip/` | El informe en texto: la portada «Thank You!!» y las páginas «Español» y «English» |
 | `preview.png` · `card.png` · `demo.gif` | Las imágenes en español |
 | `preview-en.png` · `card-en.png` · `demo-en.gif` | Las imágenes en inglés |
-| `Mapa_EEUU_Ventas_Estado.zip` | El PBIP y las plantillas, empaquetados |
+| `Mapa_EEUU_Ventas_Estado.zip` | El PBIP y la plantilla, empaquetados |
 
 ## Licencia
 
