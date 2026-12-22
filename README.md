@@ -228,6 +228,8 @@ Found a bug? Have an improvement? We welcome contributions!
 - 📘 **Facebook:** [CSalcedoDataBI](https://www.facebook.com/CSalcedoDataBI)
 - 📺 **YouTube:** [CSalcedoDataBI](https://www.youtube.com/@CSalcedoDataBI)
 
+**Did this help you?** Tell me what worked and what did not: [open an issue](https://github.com/CSalcedoDataBI/PowerBI-Deneb/issues/new/choose) or [start a discussion](https://github.com/CSalcedoDataBI/PowerBI-Deneb/discussions). Spanish is welcome too.
+
 ---
 
 ## 📄 License
