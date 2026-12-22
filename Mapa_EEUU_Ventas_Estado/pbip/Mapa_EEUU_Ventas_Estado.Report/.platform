@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Mapa_EEUU_Ventas_Estado"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "723374b9-6b2f-9fc5-b956-ee0a422c40e0"
+  }
+}
